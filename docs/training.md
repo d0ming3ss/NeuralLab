@@ -1,8 +1,9 @@
 # Training infrastructure (Phase 1B)
 
 This document records how the training infrastructure works, as implemented.
-It covers synthetic data only. MNIST, PyTorch, Core ML / Neural Engine
-inference, IPC and the SwiftUI application are **not implemented** (see
+It covers synthetic data only. Inference is described in
+[inference.md](inference.md). MNIST, Core ML / Neural Engine inference, IPC and
+the SwiftUI application are **not implemented** (see
 [Not implemented](#not-implemented)).
 
 The module docstrings are the detailed reference; this page connects them.
@@ -24,7 +25,8 @@ The module docstrings are the detailed reference; this page connects them.
 Import boundaries (`tests/test_boundaries.py`): `nnlab.data` imports only the
 standard library, NumPy and itself; `nnlab.training` additionally imports
 `nnlab.data`, and never `nnlab.numpy_nn`, `nnlab.backends` or a deep learning
-framework. Only `backends/numpy_backend.py` imports `nnlab.numpy_nn`. The
+framework. Only `backends/numpy_backend.py` (and, since Phase 2B, the inference
+engine `backends/numpy_reference.py`) imports `nnlab.numpy_nn`. The
 entry point `nnlab/train.py` is the one place that joins them.
 
 | Component | Owns | Never does |

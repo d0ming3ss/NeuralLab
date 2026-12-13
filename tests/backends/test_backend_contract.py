@@ -179,9 +179,13 @@ def test_backend_state_rejects_malformed_input(arrays, meta):
 # --- import boundaries ----------------------------------------------------
 
 
-def test_only_the_numpy_backend_module_imports_numpy_nn():
+# The training backend and, since Phase 2B, the reference inference engine.
+NUMPY_NN_IMPORTERS = {("backends", "numpy_backend.py"), ("backends", "numpy_reference.py")}
+
+
+def test_only_the_numpy_backend_modules_import_numpy_nn():
     for path in sorted((SRC / "nnlab").rglob("*.py")):
-        if "numpy_nn" in path.parts or path.name == "numpy_backend.py":
+        if "numpy_nn" in path.parts or path.parts[-2:] in NUMPY_NN_IMPORTERS:
             continue
         tree = ast.parse(path.read_text())
         for node in ast.walk(tree):

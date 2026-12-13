@@ -6,7 +6,8 @@ Batch-first convention. For layer l = 1..L, with A0 = X of shape (N, in):
 The output ZL are logits; no activation is applied to them.
 """
 
-from collections.abc import Sequence
+from collections import namedtuple
+from collections.abc import Mapping, Sequence
 
 import numpy as np
 from numpy.typing import DTypeLike, NDArray
@@ -16,6 +17,15 @@ from nnlab.numpy_nn.activations import Array
 from nnlab.numpy_nn.initializers import he_normal, zeros
 
 DEFAULT_LAYER_SIZES = (784, 128, 64, 10)
+
+ForwardTrace = namedtuple("ForwardTrace", ["inputs", "pre_activations"])
+ForwardTrace.__doc__ = """The arrays of one forward pass (D18).
+
+inputs:          (A0, A1, ..., A(L-1)); A0 is the validated input cast to the
+                 model dtype, Al = ReLU(Zl) for l < L.
+pre_activations: (Z1, ..., ZL); ZL are the logits.
+These are the very arrays `forward` computes; nothing is recomputed.
+"""
 
 
 class MLP:
@@ -53,6 +63,52 @@ class MLP:
             self.params[f"b{layer}"] = zeros(fan_out, self.dtype)
         self.grads: dict[str, Array] = {}
         self._cache: tuple[list[Array], list[Array]] | None = None
+
+    @classmethod
+    def from_params(cls, params: Mapping[str, Array], *, dtype: DTypeLike = np.float32) -> "MLP":
+        """A model with the given parameters and no random initialization (D18).
+
+        `params` must hold exactly W1, b1, ..., WL, bL with chained shapes
+        Wl: (n(l-1), nl), bl: (nl,), all of dtype `dtype` (no silent casts) and
+        finite. The arrays are copied, so the model shares no memory with them.
+        """
+        dtype = np.dtype(dtype)
+        if dtype not in (np.float32, np.float64):
+            raise ValueError(f"dtype must be float32 or float64, got {dtype}")
+        if not isinstance(params, Mapping):
+            raise TypeError(f"params must be a mapping, got {type(params).__name__}")
+        num_layers = len(params) // 2
+        expected = {f"{kind}{layer}" for layer in range(1, num_layers + 1) for kind in "Wb"}
+        if num_layers < 1 or set(params) != expected:
+            raise ValueError(f"params must hold W1, b1, ..., WL, bL; got {sorted(params)}")
+
+        sizes = []
+        for layer in range(1, num_layers + 1):
+            weight, bias = params[f"W{layer}"], params[f"b{layer}"]
+            for name, array, ndim in ((f"W{layer}", weight, 2), (f"b{layer}", bias, 1)):
+                if not isinstance(array, np.ndarray) or array.ndim != ndim or 0 in array.shape:
+                    raise ValueError(f"{name} must be a non-empty {ndim}-D numpy array")
+                if array.dtype != dtype:
+                    raise TypeError(f"{name} has dtype {array.dtype}, expected {dtype}")
+                if not np.isfinite(array).all():
+                    raise ValueError(f"{name} contains NaN or infinity")
+            if layer == 1:
+                sizes.append(weight.shape[0])
+            elif weight.shape[0] != sizes[-1]:
+                raise ValueError(f"W{layer} has {weight.shape[0]} rows, expected {sizes[-1]}")
+            if bias.shape != (weight.shape[1],):
+                raise ValueError(f"b{layer} must have shape ({weight.shape[1]},), got {bias.shape}")
+            sizes.append(weight.shape[1])
+
+        model = cls.__new__(cls)
+        model.dtype = dtype
+        model.layer_sizes = tuple(int(n) for n in sizes)
+        model.num_layers = num_layers
+        model.params = {name: np.array(params[name], dtype=dtype, copy=True, order="C")
+                        for layer in range(1, num_layers + 1) for name in (f"W{layer}", f"b{layer}")}
+        model.grads = {}
+        model._cache = None
+        return model
 
     def _check_input(self, x: Array) -> Array:
         x = np.asarray(x)
@@ -94,6 +150,16 @@ class MLP:
     def logits(self, x: Array) -> Array:
         """Return logits of shape (N, out) like `forward`, without touching the backward cache."""
         return self._propagate(x)[1][-1]
+
+    def forward_trace(self, x: Array) -> ForwardTrace:
+        """Every layer input and pre-activation of one forward pass, without touching the
+        backward cache (D18). Logits are `pre_activations[-1]`, bit-identical to `logits(x)`.
+
+        A0 may be `x` itself when it already has the model dtype; callers that
+        keep the arrays must not modify `x` afterwards.
+        """
+        inputs, pre_activations = self._propagate(x)
+        return ForwardTrace(tuple(inputs), tuple(pre_activations))
 
     def backward(self, dlogits: Array) -> dict[str, Array]:
         """Backpropagate dL/dZL through the most recent `forward` call.

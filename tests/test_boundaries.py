@@ -16,6 +16,7 @@ import ast
 import subprocess
 import sys
 from pathlib import Path
+from typing import Final
 
 import pytest
 
@@ -106,6 +107,56 @@ def test_shared_packages_respect_boundaries(package):
 def test_no_framework_imports_anywhere(path):
     for module in imported_modules(path):
         assert module.split(".")[0] not in FRAMEWORKS, f"{path.relative_to(SRC)} imports {module}"
+
+
+INFERENCE_ALLOWED: Final = ("nnlab.inference", "nnlab.data", "nnlab.training.checkpoint",
+                            "nnlab.training.config", "nnlab.training.seeding",
+                            "nnlab.training.events", "nnlab.training.errors")
+
+
+def test_inference_package_respects_boundaries():
+    """Phase 2B: the trace contract is backend-independent and never reaches into training
+    execution (trainer, run directories, the training entry point) or the math core."""
+    files = package_files("inference")
+    assert files, "src/nnlab/inference contains no modules; the path is wrong"
+    stdlib = sys.stdlib_module_names
+    for path in files:
+        for module in imported_modules(path):
+            top = module.split(".")[0]
+            where = f"{path.relative_to(SRC)} imports {module}"
+            assert top not in FRAMEWORKS, where
+            if top == "nnlab":
+                assert any(within(module, p) for p in INFERENCE_ALLOWED), where
+            else:
+                assert top in stdlib or top == "numpy", f"{where}, an unexpected dependency"
+
+
+def test_only_backends_import_the_math_core():
+    for path in sorted(NNLAB.rglob("*.py")):
+        name = module_name(path)
+        if within(name, "nnlab.numpy_nn") or within(name, "nnlab.backends"):
+            continue
+        for module in imported_modules(path):
+            assert not within(module, "nnlab.numpy_nn"), f"{path.relative_to(SRC)} imports {module}"
+
+
+def test_importing_inference_loads_no_backend_and_no_numpy_nn_at_run_time():
+    modules = [module_name(p) for p in package_files("inference")]
+    code = (
+        "import sys\n"
+        f"for name in {modules!r}:\n"
+        "    __import__(name)\n"
+        "bad = sorted(m for m in sys.modules\n"
+        "             if m.startswith(('nnlab.numpy_nn', 'nnlab.backends', 'nnlab.training.trainer',\n"
+        "                              'nnlab.training.runs')))\n"
+        "print(','.join(bad))\n"
+    )
+    result = subprocess.run(
+        [sys.executable, "-c", code],
+        capture_output=True, text=True, check=True, timeout=60,
+        env={"PYTHONPATH": str(SRC), "PATH": "/usr/bin:/bin"},
+    )
+    assert result.stdout.strip() == "", f"loaded at run time: {result.stdout.strip()}"
 
 
 def test_importing_training_modules_loads_no_backend_at_run_time():

@@ -42,8 +42,10 @@ nnlab/train.py          command line: the only module joining the layers below
 nnlab/training/         config, seeding, backend contract, metrics, events,
                         trainer, early stopping, checkpoint, runs
 nnlab/data/             synthetic data, splits, fingerprints, batching
-nnlab/backends/         numpy_backend.py, the only importer of numpy_nn
-nnlab/numpy_nn/         Phase 1A, unchanged except D1 (MLP.logits)
+nnlab/backends/         numpy_backend.py (training) and numpy_reference.py
+                        (inference, Phase 2B): the only importers of numpy_nn
+nnlab/numpy_nn/         Phase 1A, unchanged except D1 (MLP.logits) and D18
+                        (MLP.forward_trace, MLP.from_params)
 ```
 
 `nnlab.data` imports only the standard library and NumPy; `nnlab.training`
@@ -71,11 +73,34 @@ framework (`tests/test_boundaries.py`).
 | Correction B | after every optimizer step all parameters and optimizer state arrays (Adam m, v) are checked for finiteness; on failure the backend refuses to continue or export state, so nothing corrupted is checkpointed |
 | Stage 6/7 | extending a run is refused when a former final epoch was validated off the `validate_every` schedule; an unfinished last event record is recovered only explicitly, keeping the original file |
 
+## Phase 2B: inference (implemented)
+
+Details: [inference.md](inference.md); design and decisions D18–D23:
+[proposals/phase-2a-architecture.md](proposals/phase-2a-architecture.md).
+
+```
+nnlab/infer.py          command line: one traced inference from a run directory
+nnlab/inference/        ModelSnapshot, inputs, sessions, InferenceTrace v1,
+                        trace bundles, derived values, verification
+nnlab/backends/numpy_reference.py   ReferenceEngine (MLP.from_params + MLP.forward_trace)
+```
+
+| Decision | Implemented as |
+|---|---|
+| D18 | `MLP.forward_trace(x)` returns the arrays of `_propagate` (no cache change); `MLP.from_params(params, dtype)` builds a model without random initialization |
+| D19 | `InferenceTrace` v1: observed / parameter / derived / unavailable values; bundle = canonical `trace.json` + 64-byte-aligned little-endian `tensors.bin`; strict reader |
+| D21 | engines implement `InferenceEngine`; accelerated engines will run natively in the app and produce the same schema |
+| D22 | `backend.device_evidence.level` ∈ none / requested / planned / profiled; the reference engine reports `none` |
+| D23 | no PyTorch backend in Phase 2 |
+
+`nnlab.inference` never imports `numpy_nn`, `backends`, the trainer or run
+directories (`tests/test_boundaries.py`).
+
 ## Planned, not implemented
 
 - MNIST loading and normalization (fitted on the training split only).
-- PyTorch backend behind the same `Backend` contract, with parity tests
-  against NumPy.
+- Neural Engine feasibility spike (Phase 2C), then Core ML / CoreAI export with
+  parity verified by `verify_trace` (Phase 2F). No PyTorch backend (D23).
 - Inference is planned ANE-first: Core ML on the Apple Neural Engine as the
   primary path, CPU/GPU as fallbacks; NumPy stays the reference.
 - IPC and the SwiftUI application (which will read `events.jsonl`).

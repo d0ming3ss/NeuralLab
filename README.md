@@ -1,7 +1,10 @@
 # Neural Network Lab
 
-Neural networks built from the ground up: a NumPy implementation written from
-scratch, and later a PyTorch implementation to compare against.
+A laboratory for seeing what a neural network actually computes: a NumPy
+engine written from scratch, whose real internal values (activations,
+pre-activations, logits, probabilities) are recorded as inference traces, and —
+planned — a native macOS application that displays them, with inference on the
+Apple Neural Engine.
 
 **Status**
 
@@ -9,9 +12,11 @@ scratch, and later a PyTorch implementation to compare against.
 |---|---|---|
 | 1A | NumPy mathematical core: MLP, ReLU, cross-entropy, SGD, Adam, gradient checks | done |
 | 1B | Training infrastructure on synthetic data: configuration, data pipeline, backend contract, trainer, early stopping, events, checkpoints, resume, command line | done |
-| later | MNIST, PyTorch backend, Core ML / Neural Engine inference, SwiftUI app | **not implemented** |
+| 2B | Inference: model snapshots, `InferenceTrace` v1, NumPy reference engine, trace bundles, verification, command line | done |
+| later | Core ML / Neural Engine feasibility, MNIST, Core ML export, SwiftUI app | **not implemented** |
 
-There is no MNIST loader yet, and nothing downloads data. Training runs only
+There is no MNIST loader yet, nothing downloads data, and nothing runs on the
+Neural Engine yet. Training runs only
 when you start it yourself.
 
 ## Setup
@@ -71,6 +76,17 @@ Exit codes: 0 completed or early-stopped, 2 usage, 3 configuration, 4 run or
 resume rejected, 5 training failed, 6 interrupted (resumable), 130 aborted,
 1 internal error.
 
+### Tracing an inference
+
+```bash
+PYTHONPATH=src python -m nnlab.infer --run experiments/runs/<run_id> --split val --index 0
+```
+
+Loads `checkpoints/best.npz`, runs one validation sample through the NumPy
+reference engine and writes a trace bundle (`trace.json` + `tensors.bin`) to
+`experiments/runs/<run_id>/traces/<trace_id>/`, with every layer's real
+pre-activations and activations. See [docs/inference.md](docs/inference.md).
+
 ### Inspecting results
 
 ```bash
@@ -90,12 +106,14 @@ src/nnlab/numpy_nn/   Phase 1A math core (frozen)
 src/nnlab/data/       synthetic generators, splits, fingerprints, batching
 src/nnlab/training/   config, seeds, backend contract, metrics, events, trainer,
                       early stopping, checkpoints, run directories
-src/nnlab/backends/   NumPy backend
-src/nnlab/train.py    command-line entry point
+src/nnlab/inference/  models, inputs, sessions, InferenceTrace, bundles, verification
+src/nnlab/backends/   NumPy training backend, NumPy reference inference engine
+src/nnlab/train.py    training command line
+src/nnlab/infer.py    inference command line
 configs/              example configuration
 tests/                unit and integration tests, import-boundary tests
 docs/                 architecture.md, training.md
 ```
 
-See [docs/architecture.md](docs/architecture.md) and
-[docs/training.md](docs/training.md).
+See [docs/architecture.md](docs/architecture.md), [docs/training.md](docs/training.md)
+and [docs/inference.md](docs/inference.md).
