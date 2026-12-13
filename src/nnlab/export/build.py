@@ -41,6 +41,7 @@ from nnlab.export.manifest import (
     package_digest,
     params_blob,
 )
+from nnlab.export.samples import write_samples
 from nnlab.inference import InferenceSession, array_input, load_model, steps_from_json, verify_trace
 from nnlab.inference.model import ModelSnapshot
 from nnlab.training.seeding import RandomStreams
@@ -53,8 +54,10 @@ def _fsync_tree(root: Path) -> None:
                 os.fsync(file.fileno())
 
 
-def validation_inputs(model: ModelSnapshot, data_dir: str | PathLike[str] | None):
-    """(raw validation inputs, labels, preprocessing JSON, raw input description)."""
+def validation_inputs(model: ModelSnapshot, data_dir: str | PathLike[str] | None, *,
+                      with_rows: bool = False):
+    """(raw validation inputs, labels, preprocessing JSON, raw input description), and
+    with `with_rows` also the dataset rows of the samples and the dataset fingerprint."""
     config = model.source_config
     if config is None:
         raise ExportError("the model has no source configuration")
@@ -70,6 +73,8 @@ def validation_inputs(model: ModelSnapshot, data_dir: str | PathLike[str] | None
         raw = dataset.val.X
         steps = []
         described = {"shape": [model.layer_sizes[0]], "dtype": raw.dtype.name}
+    if with_rows:
+        return raw, dataset.val.y, steps, described, dataset.val.indices, dataset.fingerprint
     return raw, dataset.val.y, steps, described
 
 
@@ -114,9 +119,12 @@ def parity(model: ModelSnapshot, engine: CoreMLPythonEngine, raw: np.ndarray, la
 
 def write_export(model: ModelSnapshot, root: str | PathLike[str], *, raw: np.ndarray,
                  labels: np.ndarray, steps: list[dict[str, Any]], described: dict[str, Any],
+                 samples: dict[str, Any] | None = None,
                  progress: Callable[[str], None] = lambda _: None) -> Path:
     """Export `model` into `<root>/<export_id>`, with parity checked on (raw, labels)
-    through the recorded preprocessing `steps` (flat JSON, as in dataset provenance)."""
+    through the recorded preprocessing `steps` (flat JSON, as in dataset provenance).
+    With `samples` ({"rows", "dataset_fingerprint"}), (raw, labels) are also stored
+    for the app (nnlab.export.samples)."""
     import coremltools as ct
 
     root = Path(root)
@@ -156,6 +164,10 @@ def write_export(model: ModelSnapshot, root: str | PathLike[str], *, raw: np.nda
             "compute_plan": plan, "device_evidence": evidence, "parity": result,
         }
         (scratch / MANIFEST_FILE).write_bytes(canonical(manifest))
+        if samples is not None:
+            write_samples(scratch, raw=raw, labels=labels, rows=samples["rows"],
+                          dataset_fingerprint=samples["dataset_fingerprint"],
+                          model_id=model.model_id)
         _fsync_tree(scratch)
         if target.exists():
             raise ExportError("the export directory already exists")
@@ -173,7 +185,9 @@ def export_run(run: str | PathLike[str], *, kind: str = "best",
     """Export a run's model, parity on its validation split; returns `<out>/<export_id>`
     (default out: `<run>/exports`)."""
     model = load_model(run, kind=kind)
-    raw, labels, steps, described = validation_inputs(model, data_dir)
+    raw, labels, steps, described, rows, fingerprint = validation_inputs(model, data_dir,
+                                                                       with_rows=True)
     return write_export(model, Path(out) if out is not None else Path(run) / "exports",
                         raw=raw, labels=labels, steps=steps, described=described,
+                        samples={"rows": rows, "dataset_fingerprint": fingerprint},
                         progress=progress)

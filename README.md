@@ -4,7 +4,7 @@ A laboratory for seeing what a neural network actually computes: a NumPy
 engine written from scratch, whose real internal values (activations,
 pre-activations, logits, probabilities) are recorded as inference traces; a Swift
 engine that runs the trained model on the Apple Neural Engine and records the
-same traces; and — planned — a native macOS application that displays them.
+same traces; and a native macOS application that displays them.
 
 **Status**
 
@@ -17,10 +17,11 @@ same traces; and — planned — a native macOS application that displays them.
 | 2D | MNIST: verified download, strict IDX reading, 55k/5k/10k split, train-only normalization, traces from raw pixels | done |
 | 2E | MNIST reference run: 784-128-64-10, test accuracy 0.9733 ([results](docs/results/mnist-reference.md)) | done |
 | 2F | Core ML export with parity, Swift `NNLabCore` (trace reader/writer, Neural Engine engine), Instruments evidence ([results](docs/results/mnist-ane.md)) | done |
-| 3 | SwiftUI application | **not implemented** |
+| 3A | SwiftUI app: library, inference lab (drawing, validation samples, trace files), evidence badge, trace saving, Polish localisation; the app process profiled on the Neural Engine ([app](docs/app.md), [results](docs/results/app-ane.md)) | done, awaiting acceptance |
+| 3B–3D | network view and neuron inspector, step replay and compare view, live training lab ([proposal](docs/proposals/phase-3-app.md)) | **not implemented** |
 
-The MNIST model runs on the Neural Engine from Swift, profiled with Instruments,
-and its traces pass the Python verifier. There is no app yet. Training runs only
+The MNIST model runs on the Neural Engine from Swift and inside the app, profiled
+with Instruments in both cases, and its traces pass the Python verifier. Training runs only
 when you start it yourself; data is downloaded only by `nnlab.fetch_mnist`.
 
 ## Setup
@@ -115,6 +116,21 @@ from Swift on the Neural Engine, writing InferenceTrace v1 bundles. See
 [docs/export.md](docs/export.md), including how to record the Instruments
 evidence.
 
+### The app
+
+```bash
+cd apple/NeuralLab
+xcodebuild -project NeuralLab.xcodeproj -scheme NeuralLab -configuration Debug \
+  -derivedDataPath build/DerivedData build
+open build/DerivedData/Build/Products/Debug/NeuralLab.app --args -runsFolder "$PWD/../../experiments/runs"
+```
+
+Draw a digit or pick a validation sample. The app runs it on the Neural Engine
+and shows every recorded stage and the output. Save Trace writes a bundle that
+the Python verifier accepts. See [docs/app.md](docs/app.md).
+
+![The app](docs/images/app-draw.jpg)
+
 ### Inspecting results
 
 ```bash
@@ -139,14 +155,16 @@ src/nnlab/backends/   NumPy training backend, NumPy reference inference engine
 src/nnlab/export/     Core ML export, parity, Instruments profiling (coremltools)
 src/nnlab/train.py    training command line
 src/nnlab/infer.py    inference command line
-apple/NNLabCore/      Swift package: trace bundles, exports, Neural Engine engine
+apple/NNLabCore/      Swift package: trace bundles, exports, Neural Engine engine,
+                      drawing rasteriser, library scanning
+apple/NeuralLab/      SwiftUI app (Xcode project)
 configs/              example configuration
 tests/                unit and integration tests, import-boundary tests
-docs/                 architecture.md, training.md, inference.md, export.md, results/
+docs/                 architecture.md, training.md, inference.md, export.md, app.md, results/
 ```
 
 See [docs/architecture.md](docs/architecture.md), [docs/training.md](docs/training.md),
-[docs/inference.md](docs/inference.md) and [docs/export.md](docs/export.md).
+[docs/inference.md](docs/inference.md), [docs/export.md](docs/export.md) and [docs/app.md](docs/app.md).
 
 ## License
 

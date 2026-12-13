@@ -121,9 +121,22 @@ directories (`tests/test_boundaries.py`).
   `nnlab.export` imports coremltools only inside functions; `inference`,
   `training`, `data`, `numpy_nn` and `backends` never import `nnlab.export`.
 
+## Phase 3A
+
+- `apple/NeuralLab` (D27): a SwiftUI app on top of `NNLabCore`. Exchange with
+  Python is files only (D28): run directories, exports with `samples.json`, and
+  trace bundles.
+- Drawn input is built with `mnist-com-v1` (D31). This is input construction,
+  recorded in `input.source`, not a preprocessing step.
+- The app process itself is profiled on the Neural Engine (D30,
+  [results](results/app-ane.md)).
+- English and Polish strings live in a String Catalog (D32).
+- See [app.md](app.md).
+
 ## Planned, not implemented
 
-- The SwiftUI application (Phase 3) on top of `NNLabCore`, and IPC with the
-  Python side (it will read `events.jsonl`). No PyTorch backend (D23).
+- Phase 3B–3D: network view and neuron inspector, step replay and compare view,
+  and the live training lab (it will read `events.jsonl`). No IPC and no PyTorch
+  backend (D23, D28).
 - Inference stays ANE-first: Core ML on the Apple Neural Engine as the primary
   path, CPU as the control; NumPy stays the reference.

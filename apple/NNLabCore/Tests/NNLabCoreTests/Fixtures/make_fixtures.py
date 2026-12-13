@@ -3,7 +3,8 @@
     PYTHONPATH=src python apple/NNLabCore/Tests/NNLabCoreTests/Fixtures/make_fixtures.py
 
 - export/          a 6-5-4-3 MLP with fixed weights exported by nnlab.export (2x3 uint8
-                   images; flatten, to_float 1/255, normalize), parity on 24 samples
+                   images; flatten, to_float 1/255, normalize), parity on 24 samples,
+                   which are also stored as its validation samples
 - traces/          Python reference-engine traces of those samples (batches 1, 3, 8)
 - images.u8        the 24 images; labels.u8 their labels
 - reference.json   NumPy float64 logits per sample and the preprocessed model input
@@ -44,7 +45,9 @@ def main() -> None:
     scratch = HERE / ".exports"
     shutil.rmtree(scratch, ignore_errors=True)
     built = write_export(model, scratch, raw=images, labels=labels, steps=STEPS,
-                         described={"shape": [2, 3], "dtype": "uint8"})
+                         described={"shape": [2, 3], "dtype": "uint8"},
+                         samples={"rows": np.arange(len(images)) + 1000,
+                                  "dataset_fingerprint": "sha256:" + "0" * 64})
     built.rename(HERE / "export")
     shutil.rmtree(scratch)
 

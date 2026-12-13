@@ -27,7 +27,257 @@
  €
 z3
 *
- €ªpredict²¥+Ø
+ €ªpredict²¥+Å
+predict¹
+
+x
+
+
+CoreML8”
+CoreML8ˆz3f
+const
+x_to_fp16_dtype_0
+*'
+name
+
+"
+x_to_fp16_dtype_0*
+val
+
+
+"
+fp16ž
+const)
+z1_weight_0_to_fp16
+
+
+
+*)
+name!
+
+"
+z1_weight_0_to_fp16*?
+val8
+
+
+
+*"
+@model_path/weights/weight.bin@|
+const!
+z1_bias_0_to_fp16
+
+
+
+*'
+name
+
+"
+z1_bias_0_to_fp16*'
+val 
+
+
+
+
+:
+
+|³S4V1H3«±q
+cast
+dtype
+
+x_to_fp16_dtype_0
+
+x
+
+x
+	x_to_fp16
+
+
+
+*
+name
+
+
+"
+cast_1¦
+linear!
+weight
+
+z1_weight_0_to_fp16
+x
+
+	x_to_fp16
+bias
+
+z1_bias_0_to_fp16"
+z1_cast_fp16
+
+
+
+*"
+name
+
+"
+z1_cast_fp16e
+relu
+x
+
+z1_cast_fp16"
+a1_cast_fp16
+
+
+
+*"
+name
+
+"
+a1_cast_fp16Ÿ
+const)
+z2_weight_0_to_fp16
+
+
+
+*)
+name!
+
+"
+z2_weight_0_to_fp16*@
+val9
+
+
+
+*#
+@model_path/weights/weight.binÀz
+const!
+z2_bias_0_to_fp16
+
+
+
+*'
+name
+
+"
+z2_bias_0_to_fp16*%
+val
+
+
+
+
+:
+
+oœo«D+4©
+linear!
+weight
+
+z2_weight_0_to_fp16
+x
+
+a1_cast_fp16
+bias
+
+z2_bias_0_to_fp16"
+z2_cast_fp16
+
+
+
+*"
+name
+
+"
+z2_cast_fp16e
+relu
+x
+
+z2_cast_fp16"
+a2_cast_fp16
+
+
+
+*"
+name
+
+"
+a2_cast_fp16Ÿ
+const)
+z3_weight_0_to_fp16
+
+
+
+*)
+name!
+
+"
+z3_weight_0_to_fp16*@
+val9
+
+
+
+*#
+@model_path/weights/weight.binÀx
+const!
+z3_bias_0_to_fp16
+
+
+
+*'
+name
+
+"
+z3_bias_0_to_fp16*#
+val
+
+
+
+
+
+:
+y°77v¯©
+linear!
+weight
+
+z3_weight_0_to_fp16
+x
+
+a2_cast_fp16
+bias
+
+z3_bias_0_to_fp16"
+z3_cast_fp16
+
+
+
+*"
+name
+
+"
+z3_cast_fp16|
+const$
+z3_cast_fp16_to_fp32_dtype_0
+*2
+name*
+"
+ "
+z3_cast_fp16_to_fp32_dtype_0*
+val
+
+
+"
+fp32€
+cast)
+dtype 
+
+z3_cast_fp16_to_fp32_dtype_0
+x
+
+z3_cast_fp16
+z3
+
+
+*
+name
+
+
+"
+cast_0Ø
 traceÎ
 
 x
@@ -111,16 +361,16 @@
 
 "
 cast_6¦
-linear
+linear!
+weight
+
+z1_weight_0_to_fp16
 x
 
 	x_to_fp16
 bias
 
-z1_bias_0_to_fp16!
-weight
-
-z1_weight_0_to_fp16"
+z1_bias_0_to_fp16"
 z1_cast_fp16
 
 
@@ -201,16 +451,16 @@
 :
 
 oœo«D+4©
-linear
+linear!
+weight
+
+z2_weight_0_to_fp16
 x
 
 a1_cast_fp16
 bias
 
-z2_bias_0_to_fp16!
-weight
-
-z2_weight_0_to_fp16"
+z2_bias_0_to_fp16"
 z2_cast_fp16
 
 
@@ -291,16 +541,16 @@
 
 :
 y°77v¯©
-linear
+linear!
+weight
+
+z3_weight_0_to_fp16
 x
 
 a2_cast_fp16
 bias
 
-z3_bias_0_to_fp16!
-weight
-
-z3_weight_0_to_fp16"
+z3_bias_0_to_fp16"
 z3_cast_fp16
 
 
@@ -417,254 +667,4 @@
 
 
 "
-cast_5Å
-predict¹
-
-x
-
-
-CoreML8”
-CoreML8ˆz3f
-const
-x_to_fp16_dtype_0
-*'
-name
-
-"
-x_to_fp16_dtype_0*
-val
-
-
-"
-fp16ž
-const)
-z1_weight_0_to_fp16
-
-
-
-*)
-name!
-
-"
-z1_weight_0_to_fp16*?
-val8
-
-
-
-*"
-@model_path/weights/weight.bin@|
-const!
-z1_bias_0_to_fp16
-
-
-
-*'
-name
-
-"
-z1_bias_0_to_fp16*'
-val 
-
-
-
-
-:
-
-|³S4V1H3«±q
-cast
-dtype
-
-x_to_fp16_dtype_0
-
-x
-
-x
-	x_to_fp16
-
-
-
-*
-name
-
-
-"
-cast_1¦
-linear
-x
-
-	x_to_fp16
-bias
-
-z1_bias_0_to_fp16!
-weight
-
-z1_weight_0_to_fp16"
-z1_cast_fp16
-
-
-
-*"
-name
-
-"
-z1_cast_fp16e
-relu
-x
-
-z1_cast_fp16"
-a1_cast_fp16
-
-
-
-*"
-name
-
-"
-a1_cast_fp16Ÿ
-const)
-z2_weight_0_to_fp16
-
-
-
-*)
-name!
-
-"
-z2_weight_0_to_fp16*@
-val9
-
-
-
-*#
-@model_path/weights/weight.binÀz
-const!
-z2_bias_0_to_fp16
-
-
-
-*'
-name
-
-"
-z2_bias_0_to_fp16*%
-val
-
-
-
-
-:
-
-oœo«D+4©
-linear
-x
-
-a1_cast_fp16
-bias
-
-z2_bias_0_to_fp16!
-weight
-
-z2_weight_0_to_fp16"
-z2_cast_fp16
-
-
-
-*"
-name
-
-"
-z2_cast_fp16e
-relu
-x
-
-z2_cast_fp16"
-a2_cast_fp16
-
-
-
-*"
-name
-
-"
-a2_cast_fp16Ÿ
-const)
-z3_weight_0_to_fp16
-
-
-
-*)
-name!
-
-"
-z3_weight_0_to_fp16*@
-val9
-
-
-
-*#
-@model_path/weights/weight.binÀx
-const!
-z3_bias_0_to_fp16
-
-
-
-*'
-name
-
-"
-z3_bias_0_to_fp16*#
-val
-
-
-
-
-
-:
-y°77v¯©
-linear
-x
-
-a2_cast_fp16
-bias
-
-z3_bias_0_to_fp16!
-weight
-
-z3_weight_0_to_fp16"
-z3_cast_fp16
-
-
-
-*"
-name
-
-"
-z3_cast_fp16|
-const$
-z3_cast_fp16_to_fp32_dtype_0
-*2
-name*
-"
- "
-z3_cast_fp16_to_fp32_dtype_0*
-val
-
-
-"
-fp32€
-cast)
-dtype 
-
-z3_cast_fp16_to_fp32_dtype_0
-x
-
-z3_cast_fp16
-z3
-
-
-*
-name
-
-
-"
-cast_0
+cast_5

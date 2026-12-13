@@ -36,7 +36,9 @@ renamed into place when complete. It is never overwritten.
 | `export.json` | canonical JSON manifest, format `nnlab-model-export` version 1 |
 | `params.bin` | W1..WL, b1..bL: little-endian float32, C order, `in_out` layout, sorted by name, each at a multiple of 64 bytes with its SHA-256 |
 | `model.mlpackage` | ML program with two functions sharing one weight file |
+| `samples.json`, `samples.u8` | the validation split's raw inputs and labels, for the app (see below) |
 | `profile.json` | optional; written by `nnlab.export.profile` |
+| `profile-app.json` | optional; the app process's record (`--app`) |
 
 The package follows D24:
 
@@ -75,6 +77,45 @@ gives each build a fresh program UUID. Two exports of the same model therefore
 have different digests, and evidence recorded for one build does not carry over
 to another.
 
+## Validation samples
+
+`samples.json` is a canonical JSON manifest. Its fields:
+
+- `format`: `nnlab-export-samples`, version 1;
+- `split`: `"val"`;
+- `count`, `shape`, `dtype`;
+- `file` and its `sha256`;
+- `labels`;
+- `source_rows`: rows in the MNIST training file;
+- `dataset_fingerprint`;
+- `model_id`.
+
+`samples.u8` holds the raw pixels in split order. The export writes both files.
+For exports made before 3A, run:
+
+```bash
+PYTHONPATH=src python -m nnlab.export.samples <export> [--data-dir DIR]
+```
+
+That command writes them atomically and never replaces existing files.
+
+The Swift reader `ValidationSamples.open` checks:
+
+- the canonical form;
+- the sizes;
+- the SHA-256.
+
+A trace of sample `i` records:
+
+- `kind: "dataset_sample"`;
+- `split: "val"`;
+- `index: i`;
+- the source row;
+- the dataset fingerprint.
+
+These are the same fields as a trace written by `nnlab.infer`. Only the
+validation split is exported; the test split stays out of the app.
+
 ## Parity
 
 The export runs every validation sample through the package's `trace` function
@@ -112,7 +153,9 @@ package before the two are merged. The merge copies the programs unchanged. The
 Swift engine computes the plan of the merged package's `trace` function itself
 every time it loads the model, and that plan decides the trace's level.
 
-`nnlab.export.profile` records `nnlab-trace bench` with `xctrace` three times:
+`nnlab.export.profile` records `nnlab-trace bench` with `xctrace` three times.
+With `--app`, it records the app's automation mode instead and writes
+`--output profile-app.json` ([app.md](app.md)):
 
 1. Neural Engine and Core ML instruments: the Neural Engine must load this
    model's `trace` program.

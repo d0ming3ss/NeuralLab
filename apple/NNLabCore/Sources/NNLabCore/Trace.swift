@@ -118,12 +118,12 @@ public struct InferenceTrace: Sendable {
 // MARK: - values and summaries
 
 func doubles(data: Data, dtype: DType) -> [Double] {
-    data.withUnsafeBytes { raw -> [Double] in
+    data.withUnsafeBytes { (raw: UnsafeRawBufferPointer) -> [Double] in
         let n = raw.count / dtype.size
         switch dtype {
         case .uint8: return raw.bindMemory(to: UInt8.self).map { Double($0) }
         case .float16:
-            return (0..<n).map { Double(Float16(bitPattern: UInt16(littleEndian: raw.loadUnaligned(fromByteOffset: $0 * 2, as: UInt16.self)))) }
+            return (0..<n).map { Double(halfToFloat(UInt16(littleEndian: raw.loadUnaligned(fromByteOffset: $0 * 2, as: UInt16.self)))) }
         case .float32:
             return (0..<n).map { Double(Float(bitPattern: UInt32(littleEndian: raw.loadUnaligned(fromByteOffset: $0 * 4, as: UInt32.self)))) }
         case .float64:
@@ -131,6 +131,17 @@ func doubles(data: Data, dtype: DType) -> [Double] {
         case .int64:
             return (0..<n).map { Double(Int64(littleEndian: raw.loadUnaligned(fromByteOffset: $0 * 8, as: Int64.self))) }
         }
+    }
+}
+
+/// IEEE 754 binary16 to Float, exactly (portable: Float16 is unavailable on x86_64 macOS).
+public func halfToFloat(_ bits: UInt16) -> Float {
+    let sign: Float = bits & 0x8000 != 0 ? -1 : 1
+    let exponent = Int((bits >> 10) & 0x1F), fraction = Float(bits & 0x3FF)
+    switch exponent {
+    case 0: return sign * fraction * 0x1p-24
+    case 31: return fraction == 0 ? sign * .infinity : .nan
+    default: return sign * (1 + fraction / 1024) * Float(sign: .plus, exponent: exponent - 15, significand: 1)
     }
 }
 

@@ -6,7 +6,10 @@ The Swift side of Neural Network Lab (macOS 15+, Swift 6):
   `nnlab.inference.bundle`;
 - model exports from `python -m nnlab.export`, verified on opening;
 - `CoreMLEngine`, which runs an export's `trace` function on the Apple Neural
-  Engine and records every layer's real values as a trace, with device evidence.
+  Engine and records every layer's real values as a trace, with device evidence;
+- `DigitRasterizer` (`mnist-com-v1`) for drawn digits, and `Library`, which
+  scans run folders and reads an export's validation samples. Both are used by
+  the app in `apple/NeuralLab`.
 
 ```bash
 swift build -c release

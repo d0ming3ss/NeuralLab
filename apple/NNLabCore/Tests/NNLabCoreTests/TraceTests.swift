@@ -80,3 +80,13 @@ func copyBundle(_ bundle: URL) throws -> URL {
     #expect(throws: TraceError.self) { try PreprocessStep(json: .object(["name": .string("normalize")])) }
     #expect(throws: TraceError.self) { try PreprocessStep(json: .object(["name": .string("blur")])) }
 }
+
+@Test func halfPrecisionConversionIsExact() {
+    for bits in stride(from: 0, through: 0xFFFF, by: 1) {
+        let half = UInt16(bits)
+        let exponent = (half >> 10) & 0x1F
+        let expected = Float(Float16(bitPattern: half))
+        let got = halfToFloat(half)
+        if exponent == 31 && half & 0x3FF != 0 { #expect(got.isNaN) } else { #expect(got.bitPattern == expected.bitPattern) }
+    }
+}

@@ -22,6 +22,7 @@ from nnlab.export import build as export_build
 from nnlab.export import profile as export_profile
 from nnlab.export.coreml import plan_evidence, trace_outputs
 from nnlab.export.manifest import ALIGNMENT, canonical, package_digest, params_blob
+from nnlab.export.samples import read_samples
 from nnlab.inference import snapshot_from_params
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -225,6 +226,10 @@ def test_export_cli_on_an_mnist_run(tmp_path, monkeypatch):
     assert [s["name"] for s in manifest["input"]["preprocessing"]] == ["flatten", "to_float",
                                                                        "normalize"]
     assert snapshot.provenance["run_id"] == run_dir.name
+    samples, inputs = read_samples(directory)
+    assert samples["count"] == VAL and inputs.shape == (VAL, 28, 28) and inputs.dtype == np.uint8
+    assert samples["model_id"] == snapshot.model_id
+    assert samples["dataset_fingerprint"] == snapshot.provenance["dataset_fingerprint"]
 
     code = export_cli.main([str(run_dir), "--data-dir", str(tmp_path / "absent")],
                            out=io.StringIO(), err=(err := io.StringIO()))
@@ -285,3 +290,35 @@ def test_swift_engine_traces_pass_the_python_reader_and_verifier(exported, tmp_p
         expected = batches.pop(trace.input["source"]["sha256"])
         assert np.array_equal(trace.values("input"), expected)
     assert not batches
+
+
+def test_profile_workloads_for_the_cli_and_the_app(tmp_path):
+    cli = export_profile.workload(Path("/x/nnlab-trace"), tmp_path, 3.0, "cpuOnly", app=False)
+    assert cli == ["/x/nnlab-trace", "bench", str(tmp_path), "3.0", "cpuOnly"]
+    app = export_profile.workload(Path("/x/NeuralLab"), tmp_path, 3.0, "cpuAndNeuralEngine", app=True)
+    assert app == ["/x/NeuralLab", "-automationExport", str(tmp_path), "-automationBench", "3.0",
+                   "-automationUnits", "cpuAndNeuralEngine"]
+    err = io.StringIO()
+    assert export_profile.main([str(tmp_path), "/bin/true", "--output", "../x.json"], out=io.StringIO(),
+                               err=err) == 2
+
+
+def test_profile_reaps_only_processes_started_during_the_recording(tmp_path):
+    import subprocess
+    import sys
+    from nnlab.export import profile
+
+    script = tmp_path / "sleeper.py"
+    script.write_text("import time\ntime.sleep(60)\n")
+    binary = Path(sys.executable)
+    old = subprocess.Popen([sys.executable, str(script)])
+    try:
+        before = profile._processes(binary)
+        assert old.pid in before
+        new = subprocess.Popen([sys.executable, str(script)])
+        profile._reap(binary, before)
+        assert new.wait(timeout=10) == -9
+        assert old.poll() is None
+    finally:
+        old.kill()
+        old.wait()

@@ -30,9 +30,9 @@ public let profileFormat = "nnlab-ane-profile"
 public func machineModel() -> String {
     var size = 0
     sysctlbyname("hw.model", nil, &size, nil, 0)
-    var buffer = [CChar](repeating: 0, count: max(size, 1))
+    var buffer = [UInt8](repeating: 0, count: max(size, 1))
     sysctlbyname("hw.model", &buffer, &size, nil, 0)
-    return String(cString: buffer)
+    return String(decoding: buffer.prefix { $0 != 0 }, as: UTF8.self)
 }
 
 public func macOSVersion() -> String {
@@ -172,17 +172,18 @@ public final class CoreMLEngine: @unchecked Sendable {
         let rowStride = shape.count == 1 ? 0 : strides[strides.count - 2]
         let colStride = strides.last ?? 1
         precondition(shape.count <= 2, "expected at most two dimensions")
-        var values = [Float](repeating: 0, count: rows * cols)
-        func copy<T: MLShapedArrayScalar>(_ type: T.Type, _ convert: (T) -> Float) {
-            array.withUnsafeBufferPointer(ofType: type) { p in
-                for r in 0..<rows { for c in 0..<cols { values[r * cols + c] = convert(p[r * rowStride + c * colStride]) } }
-            }
-        }
+        let size: Int, load: (UnsafeRawBufferPointer, Int) -> Float
         switch array.dataType {
-        case .float32: copy(Float.self) { $0 }
-        case .float16: copy(Float16.self) { Float($0) }
-        case .double: copy(Double.self) { Float($0) }
+        case .float32: size = 4; load = { Float(bitPattern: $0.loadUnaligned(fromByteOffset: $1, as: UInt32.self)) }
+        case .float16: size = 2; load = { halfToFloat($0.loadUnaligned(fromByteOffset: $1, as: UInt16.self)) }
+        case .double: size = 8; load = { Float(Double(bitPattern: $0.loadUnaligned(fromByteOffset: $1, as: UInt64.self))) }
         default: preconditionFailure("unsupported output type \(array.dataType)")
+        }
+        var values = [Float](repeating: 0, count: rows * cols)
+        array.withUnsafeBytes { raw in
+            for r in 0..<rows {
+                for c in 0..<cols { values[r * cols + c] = load(raw, (r * rowStride + c * colStride) * size) }
+            }
         }
         return values
     }

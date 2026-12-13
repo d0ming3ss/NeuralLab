@@ -1,0 +1,762 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Best epoch %lld of %lld": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najlepsza epoka %1$lld z %2$lld"
+          }
+        }
+      }
+    },
+    "CPU only": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tylko CPU"
+          }
+        }
+      }
+    },
+    "Choose": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz"
+          }
+        }
+      }
+    },
+    "Choose Runs Folder…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz folder przebiegów…"
+          }
+        }
+      }
+    },
+    "Choose a trace bundle (a folder with trace.json and tensors.bin).": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz pakiet śladu (folder z trace.json i tensors.bin)."
+          }
+        }
+      }
+    },
+    "Choose the folder that holds the training runs (experiments/runs).": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz folder z przebiegami treningu (experiments/runs)."
+          }
+        }
+      }
+    },
+    "Choose the folder that holds the training runs, usually experiments/runs in the repository.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz folder z przebiegami treningu, zwykle experiments/runs w repozytorium."
+          }
+        }
+      }
+    },
+    "Class": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klasa"
+          }
+        }
+      }
+    },
+    "Clear": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyczyść"
+          }
+        }
+      }
+    },
+    "Completed": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zakończony"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Correct (label %lld)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poprawnie (etykieta %lld)"
+          }
+        }
+      }
+    },
+    "Could not open the trace: %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się otworzyć śladu: %@"
+          }
+        }
+      }
+    },
+    "Could not save the trace: %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się zapisać śladu: %@"
+          }
+        }
+      }
+    },
+    "Crashed": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przerwany awaryjnie"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Draw": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rysuj"
+          }
+        }
+      }
+    },
+    "Draw a digit": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Narysuj cyfrę"
+          }
+        }
+      }
+    },
+    "Draw a digit or pick a validation sample.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Narysuj cyfrę albo wybierz próbkę walidacyjną."
+          }
+        }
+      }
+    },
+    "Drawing": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rysunek"
+          }
+        }
+      }
+    },
+    "Every image shows the trace's own values; only the grey scale (black = min, white = max of the image) is chosen for display. a0 is the input as the float16 program received it.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Każdy obraz pokazuje wartości zapisane w śladzie; do wyświetlenia dobrana jest tylko skala szarości (czarny = minimum, biały = maksimum obrazu). a0 to wejście w postaci, w jakiej otrzymał je program float16."
+          }
+        }
+      }
+    },
+    "Export %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksport %@"
+          }
+        }
+      }
+    },
+    "Export a trained run for the app first:": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najpierw wyeksportuj wytrenowany przebieg dla aplikacji:"
+          }
+        }
+      }
+    },
+    "Failed": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieudany"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "From pixels to the model input": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Od pikseli do wejścia modelu"
+          }
+        }
+      }
+    },
+    "Inference failed: %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wnioskowanie nie powiodło się: %@"
+          }
+        }
+      }
+    },
+    "Input": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wejście"
+          }
+        }
+      }
+    },
+    "Instruments record matches this Mac and macOS version.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapis z Instruments pasuje do tego Maca i wersji macOS."
+          }
+        }
+      }
+    },
+    "Interrupted": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przerwany"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Label %lld": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etykieta %lld"
+          }
+        }
+      }
+    },
+    "Loading the model on the Neural Engine…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ładowanie modelu na Neural Engine…"
+          }
+        }
+      }
+    },
+    "Logit (z3)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Logit (z3)"
+          }
+        }
+      }
+    },
+    "Model pass %@ µs · preprocessing %@ µs · postprocessing %@ µs": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przebieg modelu %1$@ µs · preprocessing %2$@ µs · postprocessing %3$@ µs"
+          }
+        }
+      }
+    },
+    "Neural Engine requested (not confirmed)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zażądano Neural Engine (niepotwierdzone)"
+          }
+        }
+      }
+    },
+    "Neural Network Lab": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neural Network Lab"
+          }
+        }
+      }
+    },
+    "Next error": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Następny błąd"
+          }
+        }
+      }
+    },
+    "No Instruments record; run python -m nnlab.export.profile to establish profiled evidence.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak zapisu z Instruments; uruchom python -m nnlab.export.profile, aby uzyskać dowód „profiled”."
+          }
+        }
+      }
+    },
+    "No inference yet": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeszcze bez wnioskowania"
+          }
+        }
+      }
+    },
+    "No misclassified validation sample found.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie znaleziono błędnie sklasyfikowanej próbki walidacyjnej."
+          }
+        }
+      }
+    },
+    "No model export": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak eksportu modelu"
+          }
+        }
+      }
+    },
+    "No runs folder": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak folderu przebiegów"
+          }
+        }
+      }
+    },
+    "No training runs in this folder.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W tym folderze nie ma przebiegów treningu."
+          }
+        }
+      }
+    },
+    "No validation samples: python -m nnlab.export.samples": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak próbek walidacyjnych: python -m nnlab.export.samples"
+          }
+        }
+      }
+    },
+    "Not exported yet:": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeszcze nie wyeksportowano:"
+          }
+        }
+      }
+    },
+    "OK": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "Open": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz"
+          }
+        }
+      }
+    },
+    "Open Trace Bundle…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz pakiet śladu…"
+          }
+        }
+      }
+    },
+    "Output": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyjście"
+          }
+        }
+      }
+    },
+    "Parity: %lld val · %lld failures · %lld agree": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zgodność: %1$lld wal. · %2$lld błędów · %3$lld zgodnych"
+          }
+        }
+      }
+    },
+    "Planned for the Neural Engine (not profiled)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaplanowane na Neural Engine (bez profilowania)"
+          }
+        }
+      }
+    },
+    "Prediction": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przewidywanie"
+          }
+        }
+      }
+    },
+    "Probability": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prawdopodobieństwo"
+          }
+        }
+      }
+    },
+    "Random": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Losowa"
+          }
+        }
+      }
+    },
+    "Rank": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miejsce"
+          }
+        }
+      }
+    },
+    "Reload Library": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odśwież bibliotekę"
+          }
+        }
+      }
+    },
+    "Running": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trwa"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "Runs on the Neural Engine (profiled)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Działa na Neural Engine (sprofilowane)"
+          }
+        }
+      }
+    },
+    "Sample %lld of %lld": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Próbka %1$lld z %2$lld"
+          }
+        }
+      }
+    },
+    "Sample %lld of %lld in this trace": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Próbka %1$lld z %2$lld w tym śladzie"
+          }
+        }
+      }
+    },
+    "Save Trace": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisz ślad"
+          }
+        }
+      }
+    },
+    "Saved to %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisano w %@"
+          }
+        }
+      }
+    },
+    "Shows a saved trace as recorded, from Python (NumPy reference) or from this app. Nothing is recomputed.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokazuje zapisany ślad dokładnie tak, jak go zapisano, z Pythona (referencja NumPy) albo z tej aplikacji. Nic nie jest przeliczane."
+          }
+        }
+      }
+    },
+    "Test accuracy %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dokładność testowa %@"
+          }
+        }
+      }
+    },
+    "The Instruments record was made for another build, Mac or macOS version; run nnlab.export.profile again.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapis z Instruments dotyczy innego buildu, Maca lub wersji macOS; uruchom ponownie nnlab.export.profile."
+          }
+        }
+      }
+    },
+    "The drawing is scaled into a 20×20 box and centred by its centre of mass in 28×28, like MNIST digits (mnist-com-v1). Drawn digits are not MNIST samples, so expect lower accuracy.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rysunek jest skalowany do pola 20×20 i centrowany środkiem masy w 28×28, jak cyfry MNIST (mnist-com-v1). Rysowane cyfry nie są próbkami MNIST, więc dokładność może być niższa."
+          }
+        }
+      }
+    },
+    "The export could not be loaded": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się wczytać eksportu"
+          }
+        }
+      }
+    },
+    "This export has no validation samples. Add them with:": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ten eksport nie ma próbek walidacyjnych. Dodaj je poleceniem:"
+          }
+        }
+      }
+    },
+    "Trace file": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plik śladu"
+          }
+        }
+      }
+    },
+    "Unknown device evidence": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieznany dowód urządzenia"
+          }
+        }
+      }
+    },
+    "Validation": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Walidacja"
+          }
+        }
+      }
+    },
+    "Validation sample %lld": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Próbka walidacyjna %lld"
+          }
+        }
+      }
+    },
+    "Validation split only; the test split is never shown in the app.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tylko zbiór walidacyjny; zbiór testowy nigdy nie jest pokazywany w aplikacji."
+          }
+        }
+      }
+    },
+    "Wrong (label %lld)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Błędnie (etykieta %lld)"
+          }
+        }
+      }
+    },
+    "model input (%@)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wejście modelu (%@)"
+          }
+        }
+      }
+    },
+    "planned": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zaplanowane"
+          }
+        }
+      }
+    },
+    "profiled": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sprofilowane"
+          }
+        }
+      }
+    },
+    "requested": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zażądane"
+          }
+        }
+      },
+      "extractionState": "manual"
+    }
+  },
+  "version": "1.0"
+}

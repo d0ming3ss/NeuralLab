@@ -1,0 +1,293 @@
+import AppKit
+import Foundation
+import NNLabCore
+import Observation
+
+/// The app's state: the library folder, the selected export and its engine, and the
+/// most recent traces. Inference runs off the main actor; drawing updates coalesce so
+/// that at most one inference is in flight and the latest drawing is always classified.
+@MainActor
+@Observable
+final class AppModel {
+    enum EngineState {
+        case none
+        case loading(ExportSummary)
+        case ready(ExportSummary, CoreMLEngine, ValidationSamples?)
+        case failed(ExportSummary, String)
+    }
+
+    enum InputSource: Hashable {
+        case drawing, sample, traceFile
+    }
+
+    private(set) var runsRoot: URL?
+    private(set) var runs: [RunSummary] = []
+    var selectedExport: ExportSummary? {
+        didSet { if oldValue != selectedExport { Task { await loadSelectedExport() } } }
+    }
+    private(set) var engineState: EngineState = .none
+    var inputSource: InputSource = .drawing
+
+    /// The trace on screen and the label of its input, if known.
+    private(set) var trace: InferenceTrace?
+    private(set) var traceLabel: Int?
+    private(set) var traceOrigin: String?
+    private(set) var recent: [InferenceTrace] = []
+    private(set) var message: String?
+    private(set) var savedBundle: URL?
+
+    var strokes: [[Point2D]] = []
+    var currentStroke: [Point2D] = []
+    var allStrokes: [[Point2D]] { (strokes + [currentStroke]).filter { !$0.isEmpty } }
+    var canvasSize = (width: 280.0, height: 280.0)
+    var sampleIndex = 0
+    let rasterizer = DigitRasterizer()
+    static let recentLimit = 256
+
+    private var inFlight = false
+    private var pendingDrawing = false
+    var computeUnits: ComputeUnits = .cpuAndNeuralEngine
+
+    init() {
+        let defaults = UserDefaults.standard
+        if let units = defaults.string(forKey: "automationUnits").flatMap(ComputeUnits.init) { computeUnits = units }
+        if let path = defaults.string(forKey: "runsFolder") {
+            setRunsRoot(URL(fileURLWithPath: (path as NSString).expandingTildeInPath))
+        }
+    }
+
+    var run: RunSummary? {
+        guard let export = selectedExport else { return nil }
+        return runs.first { $0.exports.contains(export) }
+    }
+
+    var engine: CoreMLEngine? {
+        if case let .ready(_, engine, _) = engineState { return engine }
+        return nil
+    }
+
+    var samples: ValidationSamples? {
+        if case let .ready(_, _, samples) = engineState { return samples }
+        return nil
+    }
+
+    // MARK: library
+
+    func chooseRunsFolder() {
+        let panel = NSOpenPanel()
+        panel.canChooseDirectories = true
+        panel.canChooseFiles = false
+        panel.prompt = String(localized: "Choose")
+        panel.message = String(localized: "Choose the folder that holds the training runs (experiments/runs).")
+        if panel.runModal() == .OK, let url = panel.url { setRunsRoot(url) }
+    }
+
+    func setRunsRoot(_ url: URL) {
+        runsRoot = url
+        UserDefaults.standard.set(url.path, forKey: "runsFolder")
+        rescan()
+    }
+
+    func rescan() {
+        guard let runsRoot else { return }
+        runs = Library.scan(runsRoot)
+        if let selected = selectedExport {
+            selectedExport = runs.flatMap(\.exports).first { $0.directory == selected.directory }
+        }
+        if selectedExport == nil { selectedExport = runs.flatMap(\.exports).first }
+    }
+
+    // MARK: engine
+
+    private func loadSelectedExport() async {
+        trace = nil
+        traceLabel = nil
+        savedBundle = nil
+        guard let summary = selectedExport else { engineState = .none; return }
+        engineState = .loading(summary)
+        let units = computeUnits
+        do {
+            let (engine, samples) = try await Task.detached(priority: .userInitiated) {
+                let export = try ModelExport.open(summary.directory)
+                let engine = try await CoreMLEngine.load(export, units: units)
+                let samples = try? ValidationSamples.open(summary.directory)
+                return (engine, samples)
+            }.value
+            guard selectedExport == summary else { return }
+            engineState = .ready(summary, engine, samples)
+            sampleIndex = min(sampleIndex, max((samples?.count ?? 1) - 1, 0))
+            switch inputSource {
+            case .drawing: classifyDrawing()
+            case .sample: classifySample()
+            case .traceFile: break
+            }
+        } catch {
+            guard selectedExport == summary else { return }
+            engineState = .failed(summary, "\(error)")
+        }
+    }
+
+    // MARK: inference
+
+    func classifyDrawing() {
+        guard engine != nil else { return }
+        let drawn = allStrokes
+        if drawn.isEmpty {
+            trace = nil; traceLabel = nil; traceOrigin = nil
+            return
+        }
+        if inFlight { pendingDrawing = true; return }
+        guard let image = rasterizer.rasterize(drawn, canvas: canvasSize) else { return }
+        let source = rasterizer.source(strokes: drawn, canvas: canvasSize)
+        Task { await classify(image: image, source: source, label: nil, origin: String(localized: "Drawing")) }
+    }
+
+    func classifySample() {
+        guard let samples else { return }
+        let index = sampleIndex
+        guard let input = try? samples.input(index) else { return }
+        let label = samples.labels[index]
+        Task {
+            await run(input: input, source: samples.source(index), label: label,
+                      origin: String(localized: "Validation sample \(index)"))
+        }
+    }
+
+    func clearDrawing() {
+        strokes = []
+        currentStroke = []
+        classifyDrawing()
+    }
+
+    func randomSample() {
+        guard let samples else { return }
+        sampleIndex = Int.random(in: 0..<samples.count)
+        classifySample()
+    }
+
+    func nextMisclassified() {
+        // Walks forward through validation samples until the model disagrees with the label.
+        guard let samples, let engine else { return }
+        let start = sampleIndex
+        Task {
+            let found: Int? = await Task.detached(priority: .userInitiated) {
+                var index = start
+                for _ in 0..<samples.count {
+                    index = (index + 1) % samples.count
+                    guard let input = try? samples.input(index),
+                          let trace = try? engine.run(input) else { continue }
+                    if trace.predictedClass != samples.labels[index] { return index }
+                }
+                return nil
+            }.value
+            if let found {
+                sampleIndex = found
+                classifySample()
+            } else {
+                message = String(localized: "No misclassified validation sample found.")
+            }
+        }
+    }
+
+    private func classify(image: [UInt8], source: [String: JSONValue], label: Int?, origin: String) async {
+        guard let input = try? InputArray.images(image, count: 1, height: 28, width: 28) else { return }
+        await run(input: input, source: source, label: label, origin: origin)
+        if pendingDrawing {
+            pendingDrawing = false
+            classifyDrawing()
+        }
+    }
+
+    private func run(input: InputArray, source: [String: JSONValue], label: Int?, origin: String) async {
+        guard let engine else { return }
+        inFlight = true
+        defer { inFlight = false }
+        do {
+            let result = try await Task.detached(priority: .userInitiated) {
+                try engine.run(input, source: source, label: label)
+            }.value
+            show(result, label: label, origin: origin)
+        } catch {
+            message = String(localized: "Inference failed: \(String(describing: error))")
+        }
+    }
+
+    private func show(_ result: InferenceTrace, label: Int?, origin: String) {
+        trace = result
+        traceLabel = label
+        traceOrigin = origin
+        savedBundle = nil
+        recent.insert(result, at: 0)
+        if recent.count > Self.recentLimit { recent.removeLast(recent.count - Self.recentLimit) }
+    }
+
+    // MARK: trace files
+
+    func openTraceBundle() {
+        let panel = NSOpenPanel()
+        panel.canChooseDirectories = true
+        panel.canChooseFiles = false
+        panel.prompt = String(localized: "Open")
+        panel.message = String(localized: "Choose a trace bundle (a folder with trace.json and tensors.bin).")
+        if let run { panel.directoryURL = run.directory.appendingPathComponent("traces") }
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        do {
+            let opened = try TraceBundle.read(url)
+            inputSource = .traceFile
+            show(opened, label: opened.input["source"]?["label"]?.intValue, origin: String(localized: "Trace file"))
+        } catch {
+            message = String(localized: "Could not open the trace: \(String(describing: error))")
+        }
+    }
+
+    func saveTrace() {
+        guard let trace, let run else { return }
+        do {
+            savedBundle = try TraceBundle.write(trace, to: run.directory.appendingPathComponent("traces"))
+            rescan()
+        } catch {
+            message = String(localized: "Could not save the trace: \(String(describing: error))")
+        }
+    }
+
+    func dismissMessage() { message = nil }
+
+    // MARK: automation (profiling the app process, D30)
+
+    /// With `-automationExport <export> -automationBench <seconds>`, the app loads the
+    /// export and classifies validation samples through the same path as the UI for the
+    /// given time, prints a JSON line with the counts and quits.
+    func runAutomationIfRequested() {
+        let defaults = UserDefaults.standard
+        guard let path = defaults.string(forKey: "automationExport") else { return }
+        let seconds = max(defaults.double(forKey: "automationBench"), 1)
+        let url = URL(fileURLWithPath: (path as NSString).expandingTildeInPath)
+        guard let summary = Library.export(url) else {
+            FileHandle.standardError.write(Data("automation: not an export: \(path)\n".utf8))
+            exit(2)
+        }
+        inputSource = .sample
+        selectedExport = summary
+        Task {
+            while case .loading = engineState { try? await Task.sleep(for: .milliseconds(20)) }
+            guard let engine, let samples else {
+                FileHandle.standardError.write(Data("automation: the export could not be loaded or has no samples\n".utf8))
+                exit(1)
+            }
+            let deadline = Date().addingTimeInterval(seconds)
+            var calls = 0, correct = 0
+            while Date() < deadline {
+                sampleIndex = calls % samples.count
+                guard let input = try? samples.input(sampleIndex) else { break }
+                await run(input: input, source: samples.source(sampleIndex), label: samples.labels[sampleIndex],
+                          origin: "automation")
+                if trace?.predictedClass == samples.labels[sampleIndex] { correct += 1 }
+                calls += 1
+            }
+            let level = engine.evidence["level"]?.stringValue ?? "?"
+            print("{\"calls\":\(calls),\"correct\":\(correct),\"units\":\"\(engine.units.rawValue)\",\"evidence\":\"\(level)\"}")
+            fflush(stdout)
+            exit(0)
+        }
+    }
+}
