@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "seed": 2026,
+  "run_name": "mnist-reference",
+  "data": {"kind": "mnist", "dtype": "float32"},
+  "model": {"layer_sizes": [784, 128, 64, 10]},
+  "optimizer": {"name": "adam", "learning_rate": 0.001},
+  "training": {
+    "epochs": 10,
+    "batch_size": 128,
+    "validate_every": 1,
+    "log_every_n_batches": 43
+  },
+  "early_stopping": {"monitor": "val_loss", "patience": null},
+  "checkpoint": {"root_dir": "experiments/runs"}
+}
