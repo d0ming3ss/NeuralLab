@@ -31,6 +31,7 @@ import hashlib
 import json
 import math
 from collections.abc import Mapping, Sequence
+from os import PathLike
 from fractions import Fraction
 from typing import Any, Final, Protocol
 
@@ -56,13 +57,16 @@ SPLIT_SUM_TOLERANCE: Final = 1e-9
 
 
 class DataSpec(Protocol):
-    """The settings `build_dataset` reads. `nnlab.training.config.DataConfig` fits."""
+    """The settings `build_dataset` reads. `nnlab.training.config.DataConfig` fits.
+
+    For kind "mnist" only `kind`, `num_classes` and `dtype` are read.
+    """
 
     kind: str
     num_samples: int
     num_features: int
     num_classes: int
-    noise: float
+    noise: float | None
     separation: float | None
     split_fractions: tuple[float, float, float]
     dtype: str
@@ -279,7 +283,8 @@ class Dataset:
 # --- provenance and fingerprint -------------------------------------------
 
 
-def _canonical(data: Any) -> str:
+def canonical_json(data: Any) -> str:
+    """Canonical JSON: sorted keys, no whitespace, ASCII, finite numbers only."""
     return json.dumps(data, sort_keys=True, separators=(",", ":"), ensure_ascii=True,
                       allow_nan=False)
 
@@ -289,7 +294,7 @@ def _canonical_provenance(text: Any) -> str:
         data = json.loads(text)
         if not isinstance(data, dict):
             raise ValueError("not a JSON object")
-        return _canonical(data)
+        return canonical_json(data)
     except (TypeError, ValueError) as error:
         raise DataError(f"provenance_json must be a JSON object with finite numbers: {error}")
 
@@ -308,7 +313,7 @@ def _fingerprint(dataset: Dataset) -> str:
             {"name": name, "start": start, "stop": start + len(split), "arrays": arrays}
         )
         start += len(split)
-    header = _canonical({
+    header = canonical_json({
         "format": FINGERPRINT_FORMAT,
         "num_classes": dataset.num_classes,
         "split_fractions": dataset.split_fractions,
@@ -351,12 +356,33 @@ def _generate(spec: DataSpec, rng: np.random.Generator) -> tuple[np.ndarray, np.
     raise DataError(f"data.kind must be one of {sorted(GENERATOR_VERSIONS)}, got {spec.kind!r}")
 
 
-def build_dataset(spec: DataSpec, streams: DataStreams) -> Dataset:
-    """Generate and split a synthetic dataset.
+def pipeline_meta(kind: str) -> tuple[int, str]:
+    """(version, split algorithm) of the pipeline that makes data of `kind`.
+
+    Synthetic kinds: the generator version and SPLIT_ALGORITHM. MNIST: the MNIST
+    pipeline version and its split algorithm. Recorded in checkpoints.
+    """
+    if kind == "mnist":
+        from nnlab.data import mnist
+
+        return mnist.PIPELINE_VERSION, mnist.SPLIT_ALGORITHM
+    if kind not in GENERATOR_VERSIONS:
+        raise DataError(f"unknown data kind {kind!r}")
+    return GENERATOR_VERSIONS[kind], SPLIT_ALGORITHM
+
+
+def build_dataset(spec: DataSpec, streams: DataStreams, *,
+                  data_dir: "str | PathLike[str] | None" = None) -> Dataset:
+    """Generate and split a synthetic dataset, or load and split MNIST.
 
     Uses only the "data" stream (generation) and the "split" stream (splitting),
-    both rooted in `data_seed`, so the training seed has no effect.
+    both rooted in `data_seed`, so the training seed has no effect. `data_dir`
+    holds the MNIST files (default `data/mnist/raw`); synthetic kinds ignore it.
     """
+    if spec.kind == "mnist":
+        from nnlab.data.mnist import build_mnist_dataset
+
+        return build_mnist_dataset(spec, streams, data_dir)
     X, y, settings = _generate(spec, streams.data())
     parts = stratified_split_indices(
         y, num_classes=spec.num_classes, fractions=spec.split_fractions, rng=streams.split()
@@ -392,5 +418,5 @@ def build_dataset(spec: DataSpec, streams: DataStreams) -> Dataset:
         test=test,
         num_classes=spec.num_classes,
         split_fractions=spec.split_fractions,
-        provenance_json=_canonical(provenance),
+        provenance_json=canonical_json(provenance),
     )

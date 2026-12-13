@@ -13,11 +13,13 @@ Apple Neural Engine.
 | 1A | NumPy mathematical core: MLP, ReLU, cross-entropy, SGD, Adam, gradient checks | done |
 | 1B | Training infrastructure on synthetic data: configuration, data pipeline, backend contract, trainer, early stopping, events, checkpoints, resume, command line | done |
 | 2B | Inference: model snapshots, `InferenceTrace` v1, NumPy reference engine, trace bundles, verification, command line | done |
-| later | Core ML / Neural Engine feasibility, MNIST, Core ML export, SwiftUI app | **not implemented** |
+| 2C | Neural Engine feasibility spike: Core ML placement, profiling, parity ([report](spikes/ane_feasibility/REPORT.md)) | done (GO) |
+| 2D | MNIST: verified download, strict IDX reading, 55k/5k/10k split, train-only normalization, traces from raw pixels | done |
+| later | MNIST reference training (2E), Core ML export and Swift backend (2F), SwiftUI app (3) | **not implemented** |
 
-There is no MNIST loader yet, nothing downloads data, and nothing runs on the
-Neural Engine yet. Training runs only
-when you start it yourself.
+No MNIST model has been trained yet and the product does not run on the Neural
+Engine yet. Training runs only when you start it yourself; data is downloaded
+only by `nnlab.fetch_mnist`.
 
 ## Setup
 
@@ -37,6 +39,17 @@ python -m pytest -s -k gradients     # print gradient-check errors
 ```
 
 The tests run a few tiny synthetic training sessions (60–600 samples).
+
+## MNIST data
+
+```bash
+PYTHONPATH=src python -m nnlab.fetch_mnist        # 4 files, about 11 MB, into data/mnist/raw
+```
+
+Each file is verified by size and SHA-256 before it is kept (`data/` is
+git-ignored). A configuration selects MNIST with `"data": {"kind": "mnist"}` and
+`model.layer_sizes` from 784 to 10; `--data-dir DIR` points `nnlab.train` and
+`nnlab.infer` elsewhere. Details: [docs/training.md](docs/training.md#mnist-datamnistpy-phase-2d).
 
 ## Training a synthetic run
 

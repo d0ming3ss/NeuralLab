@@ -74,8 +74,7 @@ from typing import Any, Final
 
 import numpy as np
 
-from nnlab.data.dataset import FINGERPRINT_FORMAT, SPLIT_ALGORITHM
-from nnlab.data.synthetic import GENERATOR_VERSIONS
+from nnlab.data.dataset import FINGERPRINT_FORMAT, pipeline_meta
 from nnlab.training.backend import Backend, BackendState, BackendStateError
 from nnlab.training.config import TRAJECTORY_EXCLUDED, RunConfig
 from nnlab.training.early_stopping import ModelSelector
@@ -286,8 +285,8 @@ def _dataset_meta(fingerprint: str, sizes: Mapping[str, int], config: RunConfig)
         "fingerprint": fingerprint,
         "sizes": {name: int(sizes[name]) for name in ("train", "val", "test")},
         "fingerprint_format": FINGERPRINT_FORMAT,
-        "generator_version": GENERATOR_VERSIONS[config.data.kind],
-        "split_algorithm": SPLIT_ALGORITHM,
+        "generator_version": pipeline_meta(config.data.kind)[0],
+        "split_algorithm": pipeline_meta(config.data.kind)[1],
     }
 
 

@@ -32,7 +32,14 @@ CONFIG_SCHEMA_VERSION: Final = 1
 # Seeds must also fit a signed 64-bit integer, so other JSON readers (Swift) can hold them.
 MAX_SEED: Final = 2**63 - 1
 
-DATA_KINDS: Final = ("gaussian_blobs", "spirals")
+DATA_KINDS: Final = ("gaussian_blobs", "spirals", "mnist")
+SYNTHETIC_DEFAULT_SPLIT: Final = (0.7, 0.15, 0.15)
+# Fixed by the MNIST pipeline (nnlab.data.mnist.MNIST_LAYOUT; a test keeps them equal).
+# Written out here because this package must not import NumPy at import time.
+MNIST_NUM_SAMPLES: Final = 70000
+MNIST_NUM_FEATURES: Final = 784
+MNIST_NUM_CLASSES: Final = 10
+MNIST_SPLIT_FRACTIONS: Final = (55000 / 70000, 5000 / 70000, 10000 / 70000)
 DTYPES: Final = ("float32", "float64")
 OPTIMIZERS: Final = ("sgd", "adam")
 MONITORS: Final = ("val_loss", "val_accuracy")
@@ -131,33 +138,51 @@ class _Section:
 
 @dataclasses.dataclass(frozen=True, kw_only=True)
 class DataConfig(_Section):
-    """Synthetic classification data, split into train, validation and test.
+    """Classification data, split into train, validation and test.
 
-    `separation` scales the distance between class centres of `gaussian_blobs`
-    and must be omitted for `spirals`, which are two-dimensional.
+    Synthetic kinds (`gaussian_blobs`, `spirals`) need `num_samples`,
+    `num_features`, `num_classes` and `noise`. `separation` scales the distance
+    between class centres of `gaussian_blobs` and must be omitted for `spirals`,
+    which are two-dimensional. `split_fractions` defaults to (0.7, 0.15, 0.15).
+
+    `mnist` reads the verified MNIST files. Its sizes and split are fixed
+    (70 000 samples of 784 pixels, 10 classes; 55 000 / 5 000 / 10 000):
+    `num_samples`, `num_features`, `num_classes` and `split_fractions` may be
+    omitted or given with exactly those values, and after construction hold them;
+    `noise` and `separation` must be omitted. Only `dtype` is a choice.
     """
 
     _SECTION: ClassVar[str] = "data"
 
-    kind: Literal["gaussian_blobs", "spirals"]
-    num_samples: int
-    num_features: int
-    num_classes: int
-    noise: float
+    kind: Literal["gaussian_blobs", "spirals", "mnist"]
+    num_samples: int | None = None
+    num_features: int | None = None
+    num_classes: int | None = None
+    noise: float | None = None
     separation: float | None = None
-    split_fractions: tuple[float, float, float] = (0.7, 0.15, 0.15)
+    split_fractions: tuple[float, float, float] | None = None
     dtype: Literal["float32", "float64"] = "float32"
 
     def __post_init__(self) -> None:
         n = self._name
         self._set("kind", _choice(self.kind, n("kind"), DATA_KINDS))
+        self._set("dtype", _choice(self.dtype, n("dtype"), DTYPES))
+        if self.kind == "mnist":
+            self._post_init_mnist()
+            return
+
+        missing = [key for key in ("num_samples", "num_features", "num_classes", "noise")
+                   if getattr(self, key) is None]
+        if missing:
+            raise ConfigError(f"data: missing required key(s) {missing} for {self.kind}")
+        if self.split_fractions is None:
+            self._set("split_fractions", SYNTHETIC_DEFAULT_SPLIT)
         self._set("num_classes", _int(self.num_classes, n("num_classes"), minimum=2))
         self._set("num_features", _int(self.num_features, n("num_features"), minimum=1))
         self._set(
             "num_samples", _int(self.num_samples, n("num_samples"), minimum=self.num_classes)
         )
         self._set("noise", _float(self.noise, n("noise"), minimum=0.0))
-        self._set("dtype", _choice(self.dtype, n("dtype"), DTYPES))
 
         if self.kind == "gaussian_blobs":
             if self.separation is None:
@@ -193,6 +218,29 @@ class DataConfig(_Section):
                     f"fewer than num_classes ({self.num_classes}); increase {n('num_samples')}"
                 )
         self._set("split_fractions", fractions)
+
+    def _post_init_mnist(self) -> None:
+        # Omitted and equal to the fixed value give the same configuration (as with
+        # data_seed), so a saved configuration, which holds the resolved values, loads.
+        n = self._name
+        for key in ("noise", "separation"):
+            if getattr(self, key) is not None:
+                raise ConfigError(f"{n(key)} is not used by mnist; omit it")
+        fixed = {"num_samples": MNIST_NUM_SAMPLES, "num_features": MNIST_NUM_FEATURES,
+                 "num_classes": MNIST_NUM_CLASSES}
+        for key, value in fixed.items():
+            given = getattr(self, key)
+            if given is not None and _int(given, n(key)) != value:
+                raise ConfigError(f"{n(key)} is fixed for mnist ({value}); omit it, got {given}")
+            self._set(key, value)
+        if self.split_fractions is not None:
+            given = tuple(_float(f, n("split_fractions")) for f in
+                          _tuple(self.split_fractions, n("split_fractions")))
+            if given != MNIST_SPLIT_FRACTIONS:
+                raise ConfigError(
+                    f"{n('split_fractions')} is fixed for mnist (55000/5000/10000); omit it"
+                )
+        self._set("split_fractions", MNIST_SPLIT_FRACTIONS)
 
 
 @dataclasses.dataclass(frozen=True, kw_only=True)

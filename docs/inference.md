@@ -6,10 +6,12 @@ verification and the `nnlab.infer` command line. Design and decisions:
 [proposals/phase-2a-architecture.md](proposals/phase-2a-architecture.md)
 (D18–D23, accepted 2026-12-13).
 
-Implemented: the NumPy reference engine only. **Not implemented:** MNIST, Core
-ML / CoreAI export, Neural Engine execution, the Swift trace reader, the SwiftUI
-application, IPC. No trace made so far involved the Neural Engine, and every
-reference trace says so (`device_evidence.level = "none"`).
+Implemented: the NumPy reference engine, synthetic and MNIST inputs (MNIST
+traces start from the raw 28×28 pixels, Phase 2D). The Neural Engine was
+evaluated in the Phase 2C spike (`spikes/ane_feasibility/REPORT.md`, D24–D26).
+**Not implemented:** the product Core ML export, Neural Engine execution in the
+product, the Swift trace reader, the SwiftUI application, IPC. Every reference
+trace says it did not involve the Neural Engine (`device_evidence.level = "none"`).
 
 ## Principle
 
@@ -30,7 +32,7 @@ unavailable and must label `derived` values as derived.
 ```
 nnlab/inference/trace.py     TensorRecord, Stage, InferenceTrace: the contract and its validation
 nnlab/inference/model.py     ModelSnapshot, model_id, load_model (from checkpoints)
-nnlab/inference/inputs.py    InputSample, dataset_sample, array_input; ToFloat, Normalize, Flatten
+nnlab/inference/inputs.py    InputSample, dataset_input, dataset_sample, array_input; ToFloat, Normalize, Flatten
 nnlab/inference/session.py   stage plan, InferenceEngine protocol, InferenceSession, StepRun
 nnlab/inference/derived.py   neuron_contributions (derived values)
 nnlab/inference/verify.py    verify_trace: independent float64 check with rounding bounds
@@ -64,10 +66,17 @@ initialization, parameters copied.
 
 ## Inputs and preprocessing
 
-- `dataset_sample(config, split, index, expected_fingerprint=...)` regenerates
-  the run's dataset from its stored configuration and checks that its
-  fingerprint equals the model's. The source records split, index, source row
-  and fingerprint. `val` is the CLI default; `test` must be asked for explicitly.
+- `dataset_input(config, split, index, data_dir=..., expected_fingerprint=...)`
+  rebuilds the run's dataset from its stored configuration and checks that its
+  fingerprint equals the model's. It returns the sample and its preprocessing:
+  for synthetic data the sample is the model input and there is none; for MNIST
+  the sample is the raw `(1, 28, 28)` uint8 image and the preprocessing is the
+  dataset's recorded pipeline (`flatten`, `to_float` ×1/255, `normalize` with the
+  train-split statistics), so `a0` is bit-identical to the training row. The
+  source records split, index, source row and fingerprint (and `"dataset":
+  "mnist"`). `dataset_sample(...)` returns only the sample. `val` is the CLI
+  default; `test` must be asked for explicitly.
+- `steps_from_json(steps)` builds steps from their JSON description.
 - `array_input(x)` wraps a given array (a drawing, later); its source is the
   SHA-256 of the bytes, never a path.
 - Preprocessing steps (`ToFloat(dtype, scale)`, `Normalize(mean, std)`,
@@ -159,10 +168,14 @@ tensor viewed in place.
 
 ```bash
 PYTHONPATH=src python -m nnlab.infer --run experiments/runs/<run_id> \
-    [--checkpoint best|latest] [--split val|train|test] [--index N] [--out DIR] [--quiet]
+    [--checkpoint best|latest] [--split val|train|test] [--index N] [--data-dir DIR] \
+    [--out DIR] [--quiet]
 ```
 
-Loads the model, regenerates the sample, runs the reference engine, writes the
+`--data-dir` is the directory with the MNIST files (default `data/mnist/raw`).
+
+Loads the model, regenerates the sample, runs the reference engine (with the
+dataset's preprocessing), writes the
 bundle to `<out>/<trace_id>/` (default `<run>/traces/`) and prints each stage
 with its shape and statistics, the logits, the ranking with probabilities, the
 prediction against the label and the model-pass time. Absolute paths are
@@ -170,13 +183,13 @@ printed as `<path>`. Exit codes: 0 success, 1 internal error, 2 usage, 3 input
 rejected, 4 model rejected. It never trains and changes nothing but the new bundle.
 
 ```python
-from nnlab.inference import load_model, dataset_sample, InferenceSession, verify_trace
+from nnlab.inference import load_model, dataset_input, InferenceSession, verify_trace
 from nnlab.backends.numpy_reference import ReferenceEngine
 
 model = load_model("experiments/runs/<run_id>")
-sample = dataset_sample(model.source_config, "val", 0,
-                        expected_fingerprint=model.provenance["dataset_fingerprint"])
-trace = InferenceSession(ReferenceEngine(model)).run(sample)
+given = dataset_input(model.source_config, "val", 0,
+                      expected_fingerprint=model.provenance["dataset_fingerprint"])
+trace = InferenceSession(ReferenceEngine(model), preprocessing=given.preprocessing).run(given.sample)
 trace.values("a1"), trace.predicted_class, verify_trace(trace, model).passed
 ```
 
@@ -186,5 +199,6 @@ trace.values("a1"), trace.predicted_class, verify_trace(trace, model).passed
 - Step mode reveals the stages of one model pass; it does not pause between layers.
 - Model and postprocessing stages have no per-stage timing (one pass each).
 - Only MLPs with ReLU hidden layers (the architecture of Phases 1–2).
-- `dataset_sample` regenerates the whole synthetic dataset for each call.
+- `dataset_input` rebuilds the whole dataset for each call (MNIST: about 0.6 s, the files
+  are verified each time).
 - Directory fsync after writing a bundle is best effort.

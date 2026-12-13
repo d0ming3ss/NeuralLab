@@ -17,7 +17,8 @@ abort immediately (KeyboardInterrupt; the state may be half-updated, nothing
 is saved).
 
 Exit codes (EXIT_*): 0 completed or early-stopped, 1 internal error, 2 usage
-error, 3 configuration error, 4 run or resume rejected, 5 training failed,
+error, 3 configuration error (or its MNIST files missing or not verified), 4 run or
+resume rejected, 5 training failed,
 6 interrupted (resumable), 130 aborted.
 
 Output: a readable summary on stdout, errors and warnings on stderr, never an
@@ -77,6 +78,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--recover-event-log", action="store_true",
                         help="with --resume: if events.jsonl ends in an unfinished record, keep "
                              "a copy of the file and drop that record (see docs/training.md)")
+    parser.add_argument("--data-dir", metavar="DIR",
+                        help="directory with the MNIST files (default: data/mnist/raw); "
+                             "synthetic data ignores it")
     parser.add_argument("--quiet", action="store_true", help="no per-epoch progress lines")
     parser.add_argument("--traceback", action="store_true",
                         help="print full tracebacks for internal errors (may contain paths)")
@@ -254,7 +258,7 @@ def main(argv: list[str] | None = None, *, out: TextIO | None = None,
 
 
 def _main(args: argparse.Namespace, console: _Console) -> int:
-    from nnlab.data import build_dataset
+    from nnlab.data import DataError, build_dataset
     from nnlab.training.backend import BackendStateError
     from nnlab.training.checkpoint import read_checkpoint
     from nnlab.training.config import load_config
@@ -276,7 +280,12 @@ def _main(args: argparse.Namespace, console: _Console) -> int:
         console.error(f"invalid configuration: {_shown_path(error)}")
         return EXIT_CONFIG
 
-    dataset = build_dataset(config.data, RandomStreams.from_config(config))
+    try:
+        dataset = build_dataset(config.data, RandomStreams.from_config(config),
+                                data_dir=args.data_dir)
+    except DataError as error:
+        console.error(f"data unavailable: {_shown_path(error)}")
+        return EXIT_CONFIG
     backend = _make_backend(config)
     environment = describe_environment()
     _describe(console, config, dataset, backend, environment)

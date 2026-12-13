@@ -96,11 +96,22 @@ nnlab/backends/numpy_reference.py   ReferenceEngine (MLP.from_params + MLP.forwa
 `nnlab.inference` never imports `numpy_nn`, `backends`, the trainer or run
 directories (`tests/test_boundaries.py`).
 
+## Phase 2C–2D
+
+- **2C** (spike, `spikes/ane_feasibility/`): GO for Core ML on the Neural Engine
+  with float16, 2-D `linear` layers and a fixed batch of 8 (D24); device evidence
+  levels per run and per build (D25); CoreAI optional (D26).
+- **2D** (`nnlab/data/mnist.py`, `nnlab/fetch_mnist.py`): verified MNIST files,
+  official test set, stratified 5k validation split, train-only normalization;
+  `RunConfig` gains `data.kind = "mnist"` without changing the hashes of
+  synthetic configurations; inference traces start from the raw pixels.
+  `nnlab.data.mnist` imports only NumPy and the standard library.
+
 ## Planned, not implemented
 
-- MNIST loading and normalization (fitted on the training split only).
-- Neural Engine feasibility spike (Phase 2C), then Core ML / CoreAI export with
-  parity verified by `verify_trace` (Phase 2F). No PyTorch backend (D23).
-- Inference is planned ANE-first: Core ML on the Apple Neural Engine as the
-  primary path, CPU/GPU as fallbacks; NumPy stays the reference.
+- Reference MNIST training run (Phase 2E, started by the owner).
+- Core ML export with parity verified by `verify_trace` and the Swift
+  `NNLabCore` backend (Phase 2F). No PyTorch backend (D23).
+- Inference is ANE-first: Core ML on the Apple Neural Engine as the primary
+  path, CPU/GPU as fallbacks; NumPy stays the reference.
 - IPC and the SwiftUI application (which will read `events.jsonl`).

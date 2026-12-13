@@ -1,7 +1,7 @@
 """Command line: run one inference with the NumPy reference engine and write its trace.
 
     PYTHONPATH=src python -m nnlab.infer --run experiments/runs/<run_id> \
-        [--checkpoint best|latest] [--split val|train|test] [--index N] [--out DIR] [--quiet]
+        [--checkpoint best|latest] [--split val|train|test] [--index N] [--data-dir DIR] [--out DIR] [--quiet]
 
 The model comes from the run's checkpoint; the input is sample N of a split,
 regenerated deterministically from the configuration stored in the checkpoint
@@ -51,6 +51,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--split", choices=("train", "val", "test"), default="val",
                         help="split to take the input sample from (default: val)")
     parser.add_argument("--index", type=int, default=0, help="sample index in the split")
+    parser.add_argument("--data-dir", metavar="DIR",
+                        help="directory with the MNIST files (default: data/mnist/raw)")
     parser.add_argument("--out", metavar="DIR", help="where to write the trace (default: RUN_DIR/traces)")
     parser.add_argument("--quiet", action="store_true", help="print only the trace location")
     parser.add_argument("--traceback", action="store_true",
@@ -93,7 +95,7 @@ def _main(args: argparse.Namespace, out: TextIO, err: TextIO) -> int:
         InferenceSession,
         InputError,
         ModelError,
-        dataset_sample,
+        dataset_input,
         load_model,
         write_trace,
     )
@@ -109,13 +111,15 @@ def _main(args: argparse.Namespace, out: TextIO, err: TextIO) -> int:
         print(f"error: model rejected: {_shown(error)}", file=err)
         return EXIT_MODEL
     try:
-        sample = dataset_sample(model.source_config, args.split, args.index,
-                                expected_fingerprint=model.provenance["dataset_fingerprint"])
+        given = dataset_input(model.source_config, args.split, args.index, data_dir=args.data_dir,
+                              expected_fingerprint=model.provenance["dataset_fingerprint"])
     except (InputError, TrainingError) as error:
         print(f"error: input rejected: {_shown(error)}", file=err)
         return EXIT_INPUT
 
-    trace = InferenceSession(ReferenceEngine(model), retain=0).run(sample)
+    sample = given.sample
+    trace = InferenceSession(ReferenceEngine(model), preprocessing=given.preprocessing,
+                             retain=0).run(sample)
     target = write_trace(trace, Path(args.out) if args.out else run / "traces")
     if args.quiet:
         print(_shown(target), file=out)

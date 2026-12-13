@@ -328,7 +328,7 @@ def test_sections_must_be_objects(section):
         ("run_name", "a/b", "run_name must be"),
         ("run_name", "-lead", "run_name must be"),
         ("run_name", "x" * 65, "run_name must be"),
-        ("data.kind", "mnist", "data.kind must be one of"),
+        ("data.kind", "cifar10", "data.kind must be one of"),
         ("data.num_samples", 3, "data.num_samples must be >= 4"),
         ("data.num_samples", 26, "the val split would get about 3.9 samples"),
         ("data.num_features", 0, "data.num_features must be >= 1"),

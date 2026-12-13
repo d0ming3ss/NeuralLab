@@ -1,10 +1,10 @@
 # Training infrastructure (Phase 1B)
 
 This document records how the training infrastructure works, as implemented.
-It covers synthetic data only. Inference is described in
-[inference.md](inference.md). MNIST, Core ML / Neural Engine inference, IPC and
-the SwiftUI application are **not implemented** (see
-[Not implemented](#not-implemented)).
+It covers synthetic data and, since Phase 2D, MNIST ([MNIST](#mnist-datamnistpy-phase-2d)).
+Inference is described in [inference.md](inference.md). Core ML / Neural Engine
+inference in the product, IPC and the SwiftUI application are **not
+implemented** (see [Not implemented](#not-implemented)).
 
 The module docstrings are the detailed reference; this page connects them.
 
@@ -13,7 +13,7 @@ The module docstrings are the detailed reference; this page connects them.
 ```
  configs/*.json ──► python -m nnlab.train (nnlab/train.py)
                       ├─ RunConfig            training/config.py      strict JSON, hashes
-                      ├─ build_dataset        data/                   synthetic data, splits, fingerprint
+                      ├─ build_dataset        data/                   synthetic data or MNIST, splits, fingerprint
                       ├─ create_backend       backends/               NumpyBackend (MLP + SGD/Adam)
                       ├─ RunDirectory         training/runs.py        run directory, manifest, lock
                       └─ Trainer.fit          training/trainer.py     epochs, validation, stop/rollback
@@ -52,11 +52,11 @@ required in files.
 | `data_seed` | `seed` | root of the `data` and `split` streams |
 | `run_name` | null | part of the run id: 1–64 of `A-Za-z0-9._-` |
 | `backend` | `"numpy"` | the only backend so far |
-| `data.kind` | required | `gaussian_blobs` or `spirals` (2-D) |
-| `data.num_samples`, `num_features`, `num_classes` | required | sizes |
-| `data.noise` | required | Gaussian noise standard deviation |
-| `data.separation` | required for blobs, omitted for spirals | minimum distance between class centres |
-| `data.split_fractions` | `[0.7, 0.15, 0.15]` | train, val, test; must sum to 1 |
+| `data.kind` | required | `gaussian_blobs`, `spirals` (2-D) or `mnist` |
+| `data.num_samples`, `num_features`, `num_classes` | required (synthetic); fixed 70000 / 784 / 10 (mnist) | sizes |
+| `data.noise` | required (synthetic); omitted (mnist) | Gaussian noise standard deviation |
+| `data.separation` | required for blobs, omitted otherwise | minimum distance between class centres |
+| `data.split_fractions` | `[0.7, 0.15, 0.15]`; fixed 55000/5000/10000 for mnist | train, val, test; must sum to 1 |
 | `data.dtype`, `model.dtype` | `float32` | `float32` or `float64` |
 | `model.layer_sizes` | required | input size … output size, matching the data |
 | `optimizer.name`, `learning_rate` | required | `sgd` or `adam` |
@@ -98,6 +98,38 @@ state.
 
 `fit()` receives only the train and validation splits: the test split is never
 evaluated by training.
+
+### MNIST (`data/mnist.py`, Phase 2D)
+
+`{"kind": "mnist"}` needs no other data setting (only `dtype` is a choice; the
+fixed sizes may be written out, as saved configurations do, but not changed).
+
+- **Files.** The four original gzip files, from `data/mnist/raw` (git-ignored)
+  or `--data-dir DIR`. Each is checked by size and SHA-256 before use; the IDX
+  reader checks every header field and the exact length. `python -m
+  nnlab.fetch_mnist [--dir DIR]` downloads them over HTTPS from the mirror used
+  by torchvision, verifies them before renaming them into place and never
+  overwrites a file that does not verify. The published MD5 checksums are
+  recorded too.
+- **Rows.** Official training images are source rows 0–59 999, official test
+  images 60 000–69 999.
+- **Split** (`mnist-official-test-stratified-val-v1`): test is the official test
+  set in its original order; val is 5 000 training rows, stratified by class
+  (largest remainder, ties to the smaller class) and chosen with the `split`
+  stream; train is the other 55 000. The `data` stream is not used.
+- **Preprocessing**, recorded in the dataset provenance and replayed as trace
+  stages by `nnlab.inference`: flatten to 784, cast to `dtype` and multiply by
+  1/255, normalize with scalar mean and std **fitted on the train split only**,
+  computed exactly from integer pixel sums. Training data and inference `a0` are
+  bit-identical (tested).
+- **Fingerprint** as for synthetic data; the provenance holds the file
+  checksums, split, statistics and seeds, never a path. Checkpoints record the
+  MNIST pipeline version (1) and its split algorithm in the fields used for the
+  generator version and split algorithm of synthetic data.
+- Missing or unverified files: `nnlab.train` exits 3, `nnlab.infer` exits 3.
+
+Tests use small synthetic files in the same format (`tests/mnist_fixture.py`);
+tests marked for the real files run only when they have been downloaded.
 
 ## Backend contract (`training/backend.py`)
 
@@ -317,6 +349,7 @@ PYTHONPATH=src python -m nnlab.train --config configs/synthetic_smoke.json \
 | `--config FILE` | required, also when resuming (re-validated; its trajectory hash must match) |
 | `--resume RUN_DIR` | continue that run from `checkpoints/latest.npz` |
 | `--recover-event-log` | with `--resume`: recover an identified unfinished last event record |
+| `--data-dir DIR` | directory with the MNIST files (default `data/mnist/raw`); synthetic data ignores it |
 | `--quiet` | no per-epoch lines |
 | `--traceback` | full traceback for internal errors (may contain paths) |
 
@@ -341,7 +374,7 @@ whose end was not recorded is marked `crashed` when the run is opened again.
 | 0 | completed or early-stopped |
 | 1 | internal error (reported with its type and message) |
 | 2 | usage error |
-| 3 | configuration file missing, unreadable or invalid |
+| 3 | configuration file missing, unreadable or invalid, or its MNIST files missing or not verified |
 | 4 | run or resume rejected: invalid run directory, manifest, event log or checkpoint; incompatible configuration or data; run in use |
 | 5 | training failed (also: a sink or the manifest could not record a successful end) |
 | 6 | interrupted cooperatively, resumable |
@@ -379,10 +412,10 @@ print({k: v.shape for k, v in c.state.arrays.items()})"
   across network file systems.
 - Event-log recovery drops the unfinished record even when it was complete
   JSON that only lacked its newline (it is kept in the preserved copy).
-- Only synthetic data and the NumPy backend.
+- Only the NumPy backend.
 
 ## Not implemented
 
-MNIST loading, the PyTorch backend, Core ML export and Neural Engine
-inference (planned as the primary inference path), IPC and the SwiftUI
-application are future phases. Nothing in this phase downloads data.
+The PyTorch backend (out of scope, D23), Core ML export and Neural Engine
+inference (Phase 2F), IPC and the SwiftUI application are future phases.
+Training never downloads data; only `nnlab.fetch_mnist` does, when run.

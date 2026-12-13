@@ -10,12 +10,13 @@ becomes a trace stage of its own, so every intermediate image/vector is observed
 
 import dataclasses
 import hashlib
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
+from os import PathLike
 from typing import Any, ClassVar, Protocol
 
 import numpy as np
 
-from nnlab.data import build_dataset
+from nnlab.data import DataError, build_dataset, mnist
 from nnlab.data.dataset import SPLIT_NAMES
 from nnlab.inference.trace import DTYPES, freeze
 from nnlab.training.config import RunConfig
@@ -63,18 +64,35 @@ def array_input(x: np.ndarray, *, label: int | None = None, kind: str = "array")
                            "dtype": x.dtype.name}, label)
 
 
-def dataset_sample(config: RunConfig, split: str, index: int, *,
-                   expected_fingerprint: str | None = None) -> InputSample:
-    """Sample `index` of `split`, regenerated deterministically from the run configuration.
+@dataclasses.dataclass(frozen=True)
+class DatasetInput:
+    """A dataset sample and the preprocessing that turns it into the model's input."""
 
-    With `expected_fingerprint` (a model's dataset fingerprint), the regenerated
+    sample: InputSample
+    preprocessing: tuple["PreprocessStep", ...]
+
+
+def dataset_input(config: RunConfig, split: str, index: int, *,
+                  data_dir: str | PathLike[str] | None = None,
+                  expected_fingerprint: str | None = None) -> DatasetInput:
+    """Sample `index` of `split`, rebuilt deterministically from the run configuration.
+
+    Synthetic data: the sample is the model's input itself (no preprocessing).
+    MNIST: the sample is the raw (1, 28, 28) uint8 image and the preprocessing is
+    the recorded pipeline (flatten, to_float, normalize with the training
+    statistics), so the trace shows every step from pixels to `a0`.
+
+    With `expected_fingerprint` (a model's dataset fingerprint), the rebuilt
     dataset must be byte-identical to the one the model was trained on.
     """
     if not isinstance(config, RunConfig):
         raise TypeError(f"config must be a RunConfig, got {type(config).__name__}")
     if split not in SPLIT_NAMES:
         raise InputError(f"split must be one of {SPLIT_NAMES}, got {split!r}")
-    dataset = build_dataset(config.data, RandomStreams.from_config(config))
+    try:
+        dataset = build_dataset(config.data, RandomStreams.from_config(config), data_dir=data_dir)
+    except DataError as error:
+        raise InputError(str(error)) from None
     if expected_fingerprint is not None and dataset.fingerprint != expected_fingerprint:
         raise InputError("the regenerated dataset does not match the model's dataset fingerprint")
     part = getattr(dataset, split)
@@ -82,10 +100,22 @@ def dataset_sample(config: RunConfig, split: str, index: int, *,
             or not 0 <= index < len(part):
         raise InputError(f"index must be in [0, {len(part)}) for the {split} split, got {index!r}")
     index = int(index)
-    return InputSample(part.X[index:index + 1], {
-        "kind": "dataset_sample", "split": split, "index": index,
-        "source_row": int(part.indices[index]), "dataset_fingerprint": dataset.fingerprint,
-    }, int(part.y[index]))
+    source = {"kind": "dataset_sample", "split": split, "index": index,
+              "source_row": int(part.indices[index]), "dataset_fingerprint": dataset.fingerprint}
+    label = int(part.y[index])
+    if config.data.kind != "mnist":
+        return DatasetInput(InputSample(part.X[index:index + 1], source, label), ())
+    raw = mnist.raw_image(data_dir, source["source_row"])
+    steps = steps_from_json(dataset.provenance["preprocessing"])
+    return DatasetInput(InputSample(raw, {**source, "dataset": "mnist"}, label), steps)
+
+
+def dataset_sample(config: RunConfig, split: str, index: int, *,
+                   data_dir: str | PathLike[str] | None = None,
+                   expected_fingerprint: str | None = None) -> InputSample:
+    """The sample of `dataset_input` without its preprocessing."""
+    return dataset_input(config, split, index, data_dir=data_dir,
+                         expected_fingerprint=expected_fingerprint).sample
 
 
 # --- preprocessing ----------------------------------------------------------------
@@ -154,3 +184,21 @@ class Normalize:
             raise InputError("Normalize needs a floating-point input; add ToFloat first")
         t = x.dtype.type
         return (x - t(self.mean)) / t(self.std)
+
+
+STEP_TYPES: dict[str, type] = {"flatten": Flatten, "to_float": ToFloat, "normalize": Normalize}
+
+
+def steps_from_json(steps: Sequence[Mapping[str, Any]]) -> tuple[PreprocessStep, ...]:
+    """Preprocessing steps from their JSON description ({"name": ..., **params})."""
+    result = []
+    for step in steps:
+        params = dict(step)
+        name = params.pop("name", None)
+        if name not in STEP_TYPES:
+            raise InputError(f"unknown preprocessing step {name!r}")
+        try:
+            result.append(STEP_TYPES[name](**params))
+        except TypeError as error:
+            raise InputError(f"invalid parameters for preprocessing step {name!r}: {error}") from None
+    return tuple(result)
