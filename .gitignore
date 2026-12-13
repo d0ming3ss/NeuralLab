@@ -1,0 +1,35 @@
+# Datasets, checkpoints, experiment outputs
+/data/
+/checkpoints/
+/experiments/runs/
+*.npz
+*.npy
+*.pt
+*.pth
+*.idx*-ubyte
+*.gz
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Environments and secrets
+.venv/
+venv/
+env/
+.conda/
+.env
+
+# Temporary and local files
+*.log
+*.tmp
+tmp/
+.DS_Store
+.vscode/
+.idea/
+.claude/settings.local.json

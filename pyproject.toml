@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nnlab"
+version = "0.1.0"
+description = "Neural networks from scratch (NumPy) and in PyTorch"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.4,<2.5"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+addopts = ["--strict-markers", "--strict-config"]
+# Numerical warnings (overflow, divide by zero, invalid value) fail the tests.
+filterwarnings = ["error"]
