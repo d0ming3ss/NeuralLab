@@ -1,0 +1,34 @@
+{
+ "ne_b8": {
+  "config": "linear_fp16_b8 predict, cpuAndNeuralEngine",
+  "samples": {
+   "outside_prediction": 368,
+   "ane_request": 492,
+   "other": 336
+  }
+ },
+ "cpu_b8": {
+  "config": "linear_fp16_b8 predict, cpuOnly",
+  "samples": {
+   "outside_prediction": 1177,
+   "other": 1083,
+   "cpu_kernels": 416
+  }
+ },
+ "ne_b1": {
+  "config": "linear_fp16 (batch 1) predict, cpuAndNeuralEngine",
+  "samples": {
+   "outside_prediction": 1222,
+   "cpu_kernels": 158,
+   "other": 1217
+  }
+ },
+ "trace_ne_b8": {
+  "config": "linear_fp16_b8 trace, cpuAndNeuralEngine",
+  "samples": {
+   "outside_prediction": 352,
+   "other": 577,
+   "ane_request": 461
+  }
+ }
+}

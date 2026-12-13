@@ -9,7 +9,7 @@ import pytest
 from inference_helpers import make_input, make_model
 
 from nnlab.backends.numpy_reference import ReferenceEngine
-from nnlab.inference import InferenceSession, ModelPass, verify_trace
+from nnlab.inference import InferenceSession, ModelPass, array_input, verify_trace
 from nnlab.numpy_nn.model import MLP
 
 
@@ -130,3 +130,48 @@ def test_the_unmutated_engine_passes_on_many_inputs():
     for seed in range(50):
         sample = make_input(n=3, seed=seed)
         assert verify_trace(session.run(sample), model).passed, seed
+
+
+# --- reduced-precision engines (Phase 2C finding) ---------------------------------
+
+
+class Float16Engine(ReferenceEngine):
+    """Reports a0 rounded to float16 with exact ties rounded away from zero (as the
+    Neural Engine does) or, with `bad=True`, off by one float16 ulp."""
+
+    def __init__(self, model, bad=False):
+        super().__init__(model)
+        self.bad = bad
+
+    def describe(self):
+        return {**super().describe(), "precision": "float16"}
+
+    def run_model(self, x):
+        result = super().run_model(x)
+        nearest = x.astype(np.float16)
+        up = np.nextafter(nearest, np.float16(np.inf))
+        tie = (up.astype(np.float64) - x) == (x - nearest.astype(np.float64))
+        a0 = np.where(tie & (x > 0), up, nearest)
+        if self.bad:
+            a0 = np.nextafter(a0, np.float16(np.inf))
+        tensors = dict(result.tensors)
+        tensors["a0"] = a0.astype(np.float32)
+        return ModelPass(tensors=tensors, unavailable={}, duration_ns=result.duration_ns)
+
+
+def ties_input():
+    x = np.full((1, 6), 0.18731689453125, np.float32)  # exactly between two float16 values
+    return array_input(x)
+
+
+def test_float16_input_with_ties_rounded_away_from_zero_passes():
+    model = make_model(seed=2)
+    trace = InferenceSession(Float16Engine(model)).run(ties_input())
+    check = next(c for c in verify_trace(trace, model).checks if c.stage == "model.input")
+    assert check.passed and "ties" in check.note
+
+
+def test_float16_input_off_by_one_ulp_fails():
+    model = make_model(seed=2)
+    trace = InferenceSession(Float16Engine(model, bad=True)).run(ties_input())
+    assert "model.input" in {c.stage for c in verify_trace(trace, model).failures}

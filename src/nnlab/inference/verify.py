@@ -7,7 +7,9 @@ so a fault is attributed to the stage where it happens. This is a check, not a
 second source of values: nothing it computes is put into a trace.
 
 Bounds (u = unit roundoff of the backend precision, γ_k = k·u / (1 − k·u)):
-- model input   a0 == input (after preprocessing) cast to a0's dtype, exactly
+- model input   a0 == input (after preprocessing) as the backend precision represents
+                it: exactly the cast, or (narrower precision) representable and within
+                half an ulp — only the rounding of exact ties may differ
 - linear        |z − (a·W + b)| ≤ γ_(n+2) · (|a|·|W| + |b|) + tiny, n = fan-in;
                 n + 2 also covers rounding the float64 parameters / FMA paths
 - relu          a == max(z, 0), exactly
@@ -67,6 +69,32 @@ def _get(trace: InferenceTrace, tensor_id: str) -> np.ndarray | None:
     return None if record is None or record.data is None else record.data
 
 
+def _check_model_input(source: np.ndarray, a0: np.ndarray, precision: str) -> Check:
+    """a0 must be the input as the engine's precision represents it.
+
+    Equal to the input cast to the precision (NumPy rounds ties to even) passes.
+    Otherwise, when the precision is narrower than the input, a0 must still be a
+    correctly rounded value: representable in the precision and within half a
+    unit in the last place of the input. Only the tie rule may differ (the Neural
+    Engine rounds exact ties away from zero, NumPy to even).
+    """
+    if source.shape != a0.shape:
+        return Check("model.input", False, note=f"a0 has shape {a0.shape}, input {source.shape}")
+    dtype = np.dtype(precision)
+    if np.array_equal(source.astype(dtype).astype(a0.dtype), a0):
+        return Check("model.input", True)
+    if not np.issubdtype(source.dtype, np.floating) or dtype.itemsize >= source.dtype.itemsize:
+        return Check("model.input", False, note="a0 differs from the preprocessed input")
+    representable = np.array_equal(a0.astype(dtype).astype(a0.dtype), a0)
+    x = source.astype(np.float64)
+    half_ulp = np.spacing(np.abs(source.astype(dtype))).astype(np.float64) / 2
+    error = np.abs(a0.astype(np.float64) - x)
+    ok = representable and bool((error <= half_ulp).all())
+    return Check("model.input", ok, float(error.max()), float(half_ulp.max()),
+                 "correctly rounded; exact ties rounded differently from NumPy" if ok
+                 else "a0 is not the input rounded to the backend precision")
+
+
 def verify_trace(trace: InferenceTrace, model: ModelSnapshot) -> Verification:
     if trace.model_id != model.model_id:
         raise TraceError("the trace was not made with this model")
@@ -80,9 +108,7 @@ def verify_trace(trace: InferenceTrace, model: ModelSnapshot) -> Verification:
         if source is None or a0 is None:
             checks.append(Check("model.input", None, note="input or a0 unavailable"))
         else:
-            same = source.shape == a0.shape and np.array_equal(source.astype(a0.dtype), a0)
-            checks.append(Check("model.input", bool(same), note="" if same else
-                                "a0 differs from the preprocessed input"))
+            checks.append(_check_model_input(source, a0, trace.backend["precision"]))
 
     last = model.num_layers
     for layer in range(1, last + 1):

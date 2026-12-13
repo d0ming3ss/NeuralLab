@@ -354,3 +354,20 @@ is not a product contract until accepted.
 MNIST download or training, Core ML/CoreAI code, package installation, any
 Swift/SwiftUI code, IPC, changes to the training, checkpoint or event contracts,
 changes to the signal-handling scope, commits or pushes without approval.
+
+## 14. Addendum — Phase 2C outcome (accepted 2026-12-13)
+
+The ANE feasibility spike (`spikes/ane_feasibility/REPORT.md`) ended with **GO** for
+the Core ML path. It overrides the assumption in §8 that a 1×1 conv on `(1,C,1,1)` helps
+ANE placement: measured, that layout and batch sizes 1–4 run on the CPU. Accepted by the
+owner:
+
+| # | Decision |
+|---|---|
+| D24 | ANE export target: float16 ML program, 2-D `linear` layers, fixed batch 8 with zero-row padding (a single sample is row 0), two functions `predict` and `trace` in one package. |
+| D25 | Device evidence: every run records `planned` (MLComputePlan at load). `profiled` belongs to a model build, established by a scripted xctrace check: an ANE program load in the Neural Engine instrument, plus Time Profiler stacks of predictions on the ANE request path with zero CPU-kernel samples. Instruments shows no per-request ANE interval on macOS 27.2, so evidence is CPU-side attribution. A run never claims more than its build's evidence. |
+| D26 | CoreAI stays optional. It needs the Metal Toolchain download, which is not approved; revisit only if Core ML regresses. |
+
+Also accepted: `verify_trace` checks the model input against the backend precision.
+The ANE rounds exact float32→float16 ties away from zero, so a correctly rounded `a0`
+passes; a float32 engine is still checked bit-exactly.

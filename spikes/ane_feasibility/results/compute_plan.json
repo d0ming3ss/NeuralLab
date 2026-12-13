@@ -1,0 +1,503 @@
+{
+ "conv_fp16": {
+  "CPU_AND_NE": {
+   "trace": [],
+   "predict": [
+    {
+     "op": "ios18.cast",
+     "outputs": [
+      "x_to_fp16"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "ANE",
+      "CPU"
+     ],
+     "cost": 0.0095
+    },
+    {
+     "op": "ios18.conv",
+     "outputs": [
+      "z1_cast_fp16"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "ANE",
+      "CPU"
+     ],
+     "cost": 0.9092
+    },
+    {
+     "op": "ios18.relu",
+     "outputs": [
+      "a1_cast_fp16"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "ANE",
+      "CPU"
+     ],
+     "cost": 0.0006
+    },
+    {
+     "op": "ios18.conv",
+     "outputs": [
+      "z2_cast_fp16"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "ANE",
+      "CPU"
+     ],
+     "cost": 0.0745
+    },
+    {
+     "op": "ios18.relu",
+     "outputs": [
+      "a2_cast_fp16"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "ANE",
+      "CPU"
+     ],
+     "cost": 0.0003
+    },
+    {
+     "op": "ios18.conv",
+     "outputs": [
+      "z3_cast_fp16"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "ANE",
+      "CPU"
+     ],
+     "cost": 0.0058
+    },
+    {
+     "op": "ios18.cast",
+     "outputs": [
+      "z3"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "ANE",
+      "CPU"
+     ],
+     "cost": 0.0001
+    }
+   ]
+  },
+  "ALL": {
+   "trace": [],
+   "predict": [
+    {
+     "op": "ios18.cast",
+     "outputs": [
+      "x_to_fp16"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "ANE",
+      "CPU",
+      "GPU"
+     ],
+     "cost": 0.0095
+    },
+    {
+     "op": "ios18.conv",
+     "outputs": [
+      "z1_cast_fp16"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "ANE",
+      "CPU",
+      "GPU"
+     ],
+     "cost": 0.9092
+    },
+    {
+     "op": "ios18.relu",
+     "outputs": [
+      "a1_cast_fp16"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "ANE",
+      "CPU",
+      "GPU"
+     ],
+     "cost": 0.0006
+    },
+    {
+     "op": "ios18.conv",
+     "outputs": [
+      "z2_cast_fp16"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "ANE",
+      "CPU",
+      "GPU"
+     ],
+     "cost": 0.0745
+    },
+    {
+     "op": "ios18.relu",
+     "outputs": [
+      "a2_cast_fp16"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "ANE",
+      "CPU",
+      "GPU"
+     ],
+     "cost": 0.0003
+    },
+    {
+     "op": "ios18.conv",
+     "outputs": [
+      "z3_cast_fp16"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "ANE",
+      "CPU",
+      "GPU"
+     ],
+     "cost": 0.0058
+    },
+    {
+     "op": "ios18.cast",
+     "outputs": [
+      "z3"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "ANE",
+      "CPU",
+      "GPU"
+     ],
+     "cost": 0.0001
+    }
+   ]
+  }
+ },
+ "linear_fp16": {
+  "CPU_AND_NE": {
+   "trace": [],
+   "predict": [
+    {
+     "op": "ios18.cast",
+     "outputs": [
+      "x_to_fp16"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "ANE",
+      "CPU"
+     ],
+     "cost": 0.0042
+    },
+    {
+     "op": "ios18.linear",
+     "outputs": [
+      "z1_cast_fp16"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "ANE",
+      "CPU"
+     ],
+     "cost": 0.9632
+    },
+    {
+     "op": "ios18.relu",
+     "outputs": [
+      "a1_cast_fp16"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "ANE",
+      "CPU"
+     ],
+     "cost": 0.0003
+    },
+    {
+     "op": "ios18.linear",
+     "outputs": [
+      "z2_cast_fp16"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "ANE",
+      "CPU"
+     ],
+     "cost": 0.0257
+    },
+    {
+     "op": "ios18.relu",
+     "outputs": [
+      "a2_cast_fp16"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "ANE",
+      "CPU"
+     ],
+     "cost": 0.0001
+    },
+    {
+     "op": "ios18.linear",
+     "outputs": [
+      "z3_cast_fp16"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "ANE",
+      "CPU"
+     ],
+     "cost": 0.0064
+    },
+    {
+     "op": "ios18.cast",
+     "outputs": [
+      "z3"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "ANE",
+      "CPU"
+     ],
+     "cost": 0.0001
+    }
+   ]
+  },
+  "ALL": {
+   "trace": [],
+   "predict": [
+    {
+     "op": "ios18.cast",
+     "outputs": [
+      "x_to_fp16"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "ANE",
+      "CPU",
+      "GPU"
+     ],
+     "cost": 0.0042
+    },
+    {
+     "op": "ios18.linear",
+     "outputs": [
+      "z1_cast_fp16"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "ANE",
+      "CPU",
+      "GPU"
+     ],
+     "cost": 0.9632
+    },
+    {
+     "op": "ios18.relu",
+     "outputs": [
+      "a1_cast_fp16"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "ANE",
+      "CPU",
+      "GPU"
+     ],
+     "cost": 0.0003
+    },
+    {
+     "op": "ios18.linear",
+     "outputs": [
+      "z2_cast_fp16"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "ANE",
+      "CPU",
+      "GPU"
+     ],
+     "cost": 0.0257
+    },
+    {
+     "op": "ios18.relu",
+     "outputs": [
+      "a2_cast_fp16"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "ANE",
+      "CPU",
+      "GPU"
+     ],
+     "cost": 0.0001
+    },
+    {
+     "op": "ios18.linear",
+     "outputs": [
+      "z3_cast_fp16"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "ANE",
+      "CPU",
+      "GPU"
+     ],
+     "cost": 0.0064
+    },
+    {
+     "op": "ios18.cast",
+     "outputs": [
+      "z3"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "ANE",
+      "CPU",
+      "GPU"
+     ],
+     "cost": 0.0001
+    }
+   ]
+  }
+ },
+ "linear_fp32": {
+  "CPU_AND_NE": {
+   "trace": [],
+   "predict": [
+    {
+     "op": "ios18.linear",
+     "outputs": [
+      "z1"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "CPU"
+     ],
+     "cost": 0.9673
+    },
+    {
+     "op": "ios18.relu",
+     "outputs": [
+      "a1"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "CPU"
+     ],
+     "cost": 0.0003
+    },
+    {
+     "op": "ios18.linear",
+     "outputs": [
+      "z2"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "CPU"
+     ],
+     "cost": 0.0258
+    },
+    {
+     "op": "ios18.relu",
+     "outputs": [
+      "a2"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "CPU"
+     ],
+     "cost": 0.0001
+    },
+    {
+     "op": "ios18.linear",
+     "outputs": [
+      "z3"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "CPU"
+     ],
+     "cost": 0.0065
+    }
+   ]
+  },
+  "ALL": {
+   "trace": [],
+   "predict": [
+    {
+     "op": "ios18.linear",
+     "outputs": [
+      "z1"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "CPU",
+      "GPU"
+     ],
+     "cost": 0.9673
+    },
+    {
+     "op": "ios18.relu",
+     "outputs": [
+      "a1"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "CPU",
+      "GPU"
+     ],
+     "cost": 0.0003
+    },
+    {
+     "op": "ios18.linear",
+     "outputs": [
+      "z2"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "CPU",
+      "GPU"
+     ],
+     "cost": 0.0258
+    },
+    {
+     "op": "ios18.relu",
+     "outputs": [
+      "a2"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "CPU",
+      "GPU"
+     ],
+     "cost": 0.0001
+    },
+    {
+     "op": "ios18.linear",
+     "outputs": [
+      "z3"
+     ],
+     "preferred": "CPU",
+     "supported": [
+      "CPU",
+      "GPU"
+     ],
+     "cost": 0.0065
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "linear_fp16": {
+  "verify_failures": 0,
+  "example_failure": null,
+  "max_abs_logit_diff_vs_fp32_reference": 0.010072827339172363,
+  "class_agreement": "499/500",
+  "predict_latency_us_cpu_and_ne": 31.458,
+  "predict_latency_us_cpu_only": 31.625
+ },
+ "conv_fp16": {
+  "verify_failures": 0,
+  "example_failure": null,
+  "max_abs_logit_diff_vs_fp32_reference": 0.010072827339172363,
+  "class_agreement": "499/500",
+  "predict_latency_us_cpu_and_ne": 31.667,
+  "predict_latency_us_cpu_only": 29.1455
+ },
+ "linear_fp32": {
+  "verify_failures": 0,
+  "example_failure": null,
+  "max_abs_logit_diff_vs_fp32_reference": 2.8014183044433594e-06,
+  "class_agreement": "500/500",
+  "predict_latency_us_cpu_and_ne": 31.8955,
+  "predict_latency_us_cpu_only": 31.4585
+ },
+ "linear_fp16_b8": {
+  "verify_failures": 0,
+  "example_failure": null,
+  "max_abs_logit_diff_vs_fp32_reference": 0.0018955469131469727,
+  "class_agreement": "500/500",
+  "predict_latency_us_cpu_and_ne": 152.64600000000002,
+  "predict_latency_us_cpu_only": 33.7915
+ },
+ "numpy_reference_model_pass_us": 10.542
+}

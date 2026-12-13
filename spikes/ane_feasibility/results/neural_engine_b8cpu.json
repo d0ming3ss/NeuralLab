@@ -1,0 +1,6 @@
+{
+ "name": "b8cpu",
+ "units": "cpuOnly",
+ "batch": 8,
+ "ane_hw_intervals": []
+}

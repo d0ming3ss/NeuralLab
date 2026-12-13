@@ -117,7 +117,7 @@ own observed inputs and the model's parameters:
 
 | Stage | Check |
 |---|---|
-| model.input | `a0` equals the preprocessed input cast to `a0`'s dtype, exactly |
+| model.input | `a0` is the preprocessed input as the backend precision represents it: exactly the cast, or, for a narrower precision, representable and within half an ulp (the Neural Engine rounds exact ties away from zero, NumPy to even) |
 | Lℓ.linear | `|z − (a·W + b)| ≤ γ_(n+2) · (|a|·|W| + |b|)`, u = unit roundoff of the backend precision, n = fan-in |
 | Lℓ.relu | `a == max(z, 0)` exactly |
 | post.softmax | `|p − softmax64(z)| ≤ 32u`; rows sum to 1 within `C·4u` |

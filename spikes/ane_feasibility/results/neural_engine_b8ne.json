@@ -1,0 +1,27 @@
+{
+ "name": "b8ne",
+ "units": "cpuAndNeuralEngine",
+ "batch": 8,
+ "ane_hw_intervals": [
+  {
+   "start": "00:00.658.266",
+   "duration": "20.57 ms",
+   "label": "Neural Engine Compile (QoS=Default)"
+  },
+  {
+   "start": "00:00.683.716",
+   "duration": "44.83 ms",
+   "label": "linear_fp16_b8_<uuid>_predict__Op0_AneInference Load: cached"
+  },
+  {
+   "start": "00:00.748.255",
+   "duration": "19.92 ms",
+   "label": "Neural Engine Compile (QoS=User-interactive)"
+  },
+  {
+   "start": "00:00.769.647",
+   "duration": "4.34 ms",
+   "label": "program load (repeat)"
+  }
+ ]
+}
