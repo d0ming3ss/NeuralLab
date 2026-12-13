@@ -1,0 +1,670 @@
+	¡¢,
+predict
+x
+*
+†Ä
+z3
+*
+†Ä¢Ñ
+trace
+x
+*
+†Ä
+a0
+*
+†Ä
+z1
+*
+†Ä
+a1
+*
+†Ä
+z2
+*
+†Ä
+a2
+*
+†Ä
+z3
+*
+†Ä™predict≤•+ÿ
+traceŒ
+
+x
+
+
+CoreML8©
+CoreML8ùa0z1a1z2a2z3f
+const
+x_to_fp16_dtype_0
+*'
+name
+
+"
+x_to_fp16_dtype_0*
+val
+
+
+"
+fp16|
+const$
+a0_cast_fp16_to_fp32_dtype_0
+*2
+name*
+"
+ "
+a0_cast_fp16_to_fp32_dtype_0*
+val
+
+
+"
+fp32û
+const)
+z1_weight_0_to_fp16
+
+
+
+*)
+name!
+
+"
+z1_weight_0_to_fp16*?
+val8
+
+
+
+*"
+@model_path/weights/weight.bin@|
+const!
+z1_bias_0_to_fp16
+
+
+
+*'
+name
+
+"
+z1_bias_0_to_fp16*'
+val 
+
+
+
+
+:
+
+|≥S4V1H3´±q
+cast
+dtype
+
+x_to_fp16_dtype_0
+
+x
+
+x
+	x_to_fp16
+
+
+
+*
+name
+
+
+"
+cast_6¶
+linear
+x
+
+	x_to_fp16
+bias
+
+z1_bias_0_to_fp16!
+weight
+
+z1_weight_0_to_fp16"
+z1_cast_fp16
+
+
+
+*"
+name
+
+"
+z1_cast_fp16|
+const$
+z1_cast_fp16_to_fp32_dtype_0
+*2
+name*
+"
+ "
+z1_cast_fp16_to_fp32_dtype_0*
+val
+
+
+"
+fp32e
+relu
+x
+
+z1_cast_fp16"
+a1_cast_fp16
+
+
+
+*"
+name
+
+"
+a1_cast_fp16|
+const$
+a1_cast_fp16_to_fp32_dtype_0
+*2
+name*
+"
+ "
+a1_cast_fp16_to_fp32_dtype_0*
+val
+
+
+"
+fp32ü
+const)
+z2_weight_0_to_fp16
+
+
+
+*)
+name!
+
+"
+z2_weight_0_to_fp16*@
+val9
+
+
+
+*#
+@model_path/weights/weight.bin¿z
+const!
+z2_bias_0_to_fp16
+
+
+
+*'
+name
+
+"
+z2_bias_0_to_fp16*%
+val
+
+
+
+
+:
+
+oúo´D+4©
+linear
+x
+
+a1_cast_fp16
+bias
+
+z2_bias_0_to_fp16!
+weight
+
+z2_weight_0_to_fp16"
+z2_cast_fp16
+
+
+
+*"
+name
+
+"
+z2_cast_fp16|
+const$
+z2_cast_fp16_to_fp32_dtype_0
+*2
+name*
+"
+ "
+z2_cast_fp16_to_fp32_dtype_0*
+val
+
+
+"
+fp32e
+relu
+x
+
+z2_cast_fp16"
+a2_cast_fp16
+
+
+
+*"
+name
+
+"
+a2_cast_fp16|
+const$
+a2_cast_fp16_to_fp32_dtype_0
+*2
+name*
+"
+ "
+a2_cast_fp16_to_fp32_dtype_0*
+val
+
+
+"
+fp32ü
+const)
+z3_weight_0_to_fp16
+
+
+
+*)
+name!
+
+"
+z3_weight_0_to_fp16*@
+val9
+
+
+
+*#
+@model_path/weights/weight.bin¿x
+const!
+z3_bias_0_to_fp16
+
+
+
+*'
+name
+
+"
+z3_bias_0_to_fp16*#
+val
+
+
+
+
+
+:
+y∞77vØ©
+linear
+x
+
+a2_cast_fp16
+bias
+
+z3_bias_0_to_fp16!
+weight
+
+z3_weight_0_to_fp16"
+z3_cast_fp16
+
+
+
+*"
+name
+
+"
+z3_cast_fp16|
+const$
+z3_cast_fp16_to_fp32_dtype_0
+*2
+name*
+"
+ "
+z3_cast_fp16_to_fp32_dtype_0*
+val
+
+
+"
+fp32Ä
+cast)
+dtype 
+
+z3_cast_fp16_to_fp32_dtype_0
+x
+
+z3_cast_fp16
+z3
+
+
+*
+name
+
+
+"
+cast_0Ä
+cast)
+dtype 
+
+a2_cast_fp16_to_fp32_dtype_0
+x
+
+a2_cast_fp16
+a2
+
+
+*
+name
+
+
+"
+cast_1Ä
+cast)
+dtype 
+
+z2_cast_fp16_to_fp32_dtype_0
+x
+
+z2_cast_fp16
+z2
+
+
+*
+name
+
+
+"
+cast_2Ä
+cast)
+dtype 
+
+a1_cast_fp16_to_fp32_dtype_0
+x
+
+a1_cast_fp16
+a1
+
+
+*
+name
+
+
+"
+cast_3Ä
+cast)
+dtype 
+
+z1_cast_fp16_to_fp32_dtype_0
+x
+
+z1_cast_fp16
+z1
+
+
+*
+name
+
+
+"
+cast_4}
+cast)
+dtype 
+
+a0_cast_fp16_to_fp32_dtype_0
+x
+
+	x_to_fp16
+a0
+
+
+*
+name
+
+
+"
+cast_5≈
+predictπ
+
+x
+
+
+CoreML8î
+CoreML8àz3f
+const
+x_to_fp16_dtype_0
+*'
+name
+
+"
+x_to_fp16_dtype_0*
+val
+
+
+"
+fp16û
+const)
+z1_weight_0_to_fp16
+
+
+
+*)
+name!
+
+"
+z1_weight_0_to_fp16*?
+val8
+
+
+
+*"
+@model_path/weights/weight.bin@|
+const!
+z1_bias_0_to_fp16
+
+
+
+*'
+name
+
+"
+z1_bias_0_to_fp16*'
+val 
+
+
+
+
+:
+
+|≥S4V1H3´±q
+cast
+dtype
+
+x_to_fp16_dtype_0
+
+x
+
+x
+	x_to_fp16
+
+
+
+*
+name
+
+
+"
+cast_1¶
+linear
+x
+
+	x_to_fp16
+bias
+
+z1_bias_0_to_fp16!
+weight
+
+z1_weight_0_to_fp16"
+z1_cast_fp16
+
+
+
+*"
+name
+
+"
+z1_cast_fp16e
+relu
+x
+
+z1_cast_fp16"
+a1_cast_fp16
+
+
+
+*"
+name
+
+"
+a1_cast_fp16ü
+const)
+z2_weight_0_to_fp16
+
+
+
+*)
+name!
+
+"
+z2_weight_0_to_fp16*@
+val9
+
+
+
+*#
+@model_path/weights/weight.bin¿z
+const!
+z2_bias_0_to_fp16
+
+
+
+*'
+name
+
+"
+z2_bias_0_to_fp16*%
+val
+
+
+
+
+:
+
+oúo´D+4©
+linear
+x
+
+a1_cast_fp16
+bias
+
+z2_bias_0_to_fp16!
+weight
+
+z2_weight_0_to_fp16"
+z2_cast_fp16
+
+
+
+*"
+name
+
+"
+z2_cast_fp16e
+relu
+x
+
+z2_cast_fp16"
+a2_cast_fp16
+
+
+
+*"
+name
+
+"
+a2_cast_fp16ü
+const)
+z3_weight_0_to_fp16
+
+
+
+*)
+name!
+
+"
+z3_weight_0_to_fp16*@
+val9
+
+
+
+*#
+@model_path/weights/weight.bin¿x
+const!
+z3_bias_0_to_fp16
+
+
+
+*'
+name
+
+"
+z3_bias_0_to_fp16*#
+val
+
+
+
+
+
+:
+y∞77vØ©
+linear
+x
+
+a2_cast_fp16
+bias
+
+z3_bias_0_to_fp16!
+weight
+
+z3_weight_0_to_fp16"
+z3_cast_fp16
+
+
+
+*"
+name
+
+"
+z3_cast_fp16|
+const$
+z3_cast_fp16_to_fp32_dtype_0
+*2
+name*
+"
+ "
+z3_cast_fp16_to_fp32_dtype_0*
+val
+
+
+"
+fp32Ä
+cast)
+dtype 
+
+z3_cast_fp16_to_fp32_dtype_0
+x
+
+z3_cast_fp16
+z3
+
+
+*
+name
+
+
+"
+cast_0

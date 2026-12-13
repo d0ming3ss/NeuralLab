@@ -107,11 +107,23 @@ directories (`tests/test_boundaries.py`).
   synthetic configurations; inference traces start from the raw pixels.
   `nnlab.data.mnist` imports only NumPy and the standard library.
 
+## Phase 2E–2F
+
+- **2E**: reference MNIST run (`configs/mnist_reference.json`), test accuracy
+  0.9733 ([results](results/mnist-reference.md)).
+- **2F** (`nnlab/export/`, `apple/NNLabCore/`): the export writes a Core ML
+  package (D24), the parameters and a manifest tied to `model_id`, after checking
+  parity with `verify_trace` on the whole validation split. The Swift package
+  reads and writes InferenceTrace v1 byte-compatibly with Python and runs the
+  package's `trace` function on the Neural Engine. Every trace records its device
+  evidence (D25); `profiled` needs a matching Instruments record for the build
+  ([export.md](export.md), [results](results/mnist-ane.md)).
+  `nnlab.export` imports coremltools only inside functions; `inference`,
+  `training`, `data`, `numpy_nn` and `backends` never import `nnlab.export`.
+
 ## Planned, not implemented
 
-- Reference MNIST training run (Phase 2E, started by the owner).
-- Core ML export with parity verified by `verify_trace` and the Swift
-  `NNLabCore` backend (Phase 2F). No PyTorch backend (D23).
-- Inference is ANE-first: Core ML on the Apple Neural Engine as the primary
-  path, CPU/GPU as fallbacks; NumPy stays the reference.
-- IPC and the SwiftUI application (which will read `events.jsonl`).
+- The SwiftUI application (Phase 3) on top of `NNLabCore`, and IPC with the
+  Python side (it will read `events.jsonl`). No PyTorch backend (D23).
+- Inference stays ANE-first: Core ML on the Apple Neural Engine as the primary
+  path, CPU as the control; NumPy stays the reference.

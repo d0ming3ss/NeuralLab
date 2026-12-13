@@ -38,5 +38,6 @@ tmp/
 .build/
 .swiftpm/
 *.mlpackage/
+!apple/NNLabCore/Tests/NNLabCoreTests/Fixtures/export/model.mlpackage/
 *.mlmodelc/
 *.trace/
