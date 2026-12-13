@@ -117,3 +117,7 @@ docs/                 architecture.md, training.md
 
 See [docs/architecture.md](docs/architecture.md), [docs/training.md](docs/training.md)
 and [docs/inference.md](docs/inference.md).
+
+## License
+
+MIT — see [LICENSE](LICENSE).
