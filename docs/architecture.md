@@ -153,9 +153,18 @@ directories (`tests/test_boundaries.py`).
   a second trace of the same input (normally the NumPy reference in
   `<run>/traces`) and their elementwise differences.
 
+## Phase 3D
+
+- The training lab reads `events.jsonl` and nothing else of a training run. It
+  never writes, locks or signals the run (D28: files only).
+- `NNLabCore/Events.swift` ports `read_events` with all of its rules. Tests run
+  hand-written and random logs through both readers and require the same verdicts.
+- `EventLogFollower` validates each line as it is completed. It holds back an
+  unfinished record, and it starts again when the log is replaced (event-log
+  recovery).
+
 ## Planned, not implemented
 
-- Phase 3D: the live training lab (it will
-  read `events.jsonl`). No IPC and no PyTorch backend (D23, D28).
+- No IPC and no PyTorch backend (D23, D28).
 - Inference stays ANE-first: Core ML on the Apple Neural Engine as the primary
   path, CPU as the control; NumPy stays the reference.

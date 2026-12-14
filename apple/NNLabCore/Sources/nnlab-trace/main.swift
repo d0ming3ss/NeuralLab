@@ -8,6 +8,9 @@
 //   nnlab-trace bench <export> <seconds> [cpuAndNeuralEngine|cpuOnly]
 //                                   call the trace function on full batches for the
 //                                   given time (the workload nnlab.export.profile records)
+//   nnlab-trace events <events.jsonl>...
+//                                   read each log strictly (port of read_events); one
+//                                   JSON line each: events read, or the failing line
 //   nnlab-trace verify <export> <bundle>...
 //                                   verify each trace against the export's parameters
 //                                   (port of verify_trace); one canonical JSON line each
@@ -97,6 +100,21 @@ case "bench":
         print("{\"calls\":\(calls),\"median_ns\":\(durations[durations.count / 2]),\"units\":\"\(units.rawValue)\",\"evidence\":\"\(engine.evidence["level"]!.stringValue!)\"}")
     } catch {
         fail("\(error)")
+    }
+case "events":
+    guard args.count >= 2 else { fail("usage: nnlab-trace events <events.jsonl>...", code: 2) }
+    for path in args.dropFirst() {
+        var result: [String: JSONValue] = ["events": .null, "error_line": .null, "error": .null]
+        do {
+            let events = try readEvents(Data(contentsOf: URL(fileURLWithPath: path)))
+            result["events"] = .int(Int64(events.count))
+        } catch let error as EventError {
+            result["error_line"] = error.line.map { .int(Int64($0)) } ?? .null
+            result["error"] = .string(error.message)
+        } catch {
+            fail("\(error)")
+        }
+        print(try CanonicalJSON.encodeString(.object(result)))
     }
 case "verify":
     guard args.count >= 3 else { fail("usage: nnlab-trace verify <export> <bundle>...", code: 2) }

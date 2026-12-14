@@ -6,7 +6,7 @@ struct LibrarySidebar: View {
 
     var body: some View {
         @Bindable var model = model
-        List(selection: $model.selectedExport) {
+        List(selection: $model.sidebarSelection) {
             if model.runs.isEmpty, model.runsRoot != nil {
                 Text("No training runs in this folder.")
                     .foregroundStyle(.secondary)
@@ -14,6 +14,8 @@ struct LibrarySidebar: View {
             ForEach(model.runs) { run in
                 Section {
                     RunHeader(run: run)
+                    Label("Training history", systemImage: "chart.xyaxis.line")
+                        .tag(AppModel.SidebarItem.training(run))
                     if run.exports.isEmpty {
                         VStack(alignment: .leading, spacing: 4) {
                             Text("Not exported yet:").font(.caption).foregroundStyle(.secondary)
@@ -24,7 +26,7 @@ struct LibrarySidebar: View {
                         .selectionDisabled()
                     }
                     ForEach(run.exports) { export in
-                        ExportRow(export: export).tag(export)
+                        ExportRow(export: export).tag(AppModel.SidebarItem.export(export))
                     }
                 } header: {
                     Text(verbatim: run.name)

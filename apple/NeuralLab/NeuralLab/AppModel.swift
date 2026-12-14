@@ -25,12 +25,23 @@ final class AppModel {
         case lab, network, replay, compare
     }
 
+    /// What the sidebar shows in the detail column: an export (the inference lab) or a
+    /// run's training history (the training lab).
+    enum SidebarItem: Hashable {
+        case export(ExportSummary)
+        case training(RunSummary)
+    }
+
     private(set) var runsRoot: URL?
     private(set) var runs: [RunSummary] = []
     var selectedExport: ExportSummary? {
         didSet { if oldValue != selectedExport { Task { await loadSelectedExport() } } }
     }
     private(set) var engineState: EngineState = .none
+    /// The run whose training lab is on screen; the selected export stays loaded meanwhile.
+    var trainingRun: RunSummary?
+    private var folderNames: [String] = []
+    private var folderWatch: Task<Void, Never>?
     var inputSource: InputSource = .drawing
     var detailMode: DetailMode = .lab
     /// The sample (row) of the trace on screen; traces from files can hold a batch.
@@ -64,6 +75,17 @@ final class AppModel {
         if let units = defaults.string(forKey: "automationUnits").flatMap(ComputeUnits.init) { computeUnits = units }
         if let path = defaults.string(forKey: "runsFolder") {
             setRunsRoot(URL(fileURLWithPath: (path as NSString).expandingTildeInPath))
+        }
+    }
+
+    var sidebarSelection: SidebarItem? {
+        get { trainingRun.map(SidebarItem.training) ?? selectedExport.map(SidebarItem.export) }
+        set {
+            switch newValue {
+            case let .training(run)?: trainingRun = run
+            case let .export(export)?: trainingRun = nil; selectedExport = export
+            case nil: trainingRun = nil
+            }
         }
     }
 
@@ -102,10 +124,31 @@ final class AppModel {
     func rescan() {
         guard let runsRoot else { return }
         runs = Library.scan(runsRoot)
+        folderNames = Self.names(in: runsRoot)
+        if let training = trainingRun { trainingRun = runs.first { $0.directory == training.directory } }
+        watchFolder()
         if let selected = selectedExport {
             selectedExport = runs.flatMap(\.exports).first { $0.directory == selected.directory }
         }
         if selectedExport == nil { selectedExport = runs.flatMap(\.exports).first }
+    }
+
+    nonisolated static func names(in folder: URL) -> [String] {
+        ((try? FileManager.default.contentsOfDirectory(atPath: folder.path)) ?? []).sorted()
+    }
+
+    /// New run directories (a training run started after the library was read) appear
+    /// in the sidebar without a manual reload: the folder listing is checked every 2 s.
+    private func watchFolder() {
+        guard folderWatch == nil else { return }
+        folderWatch = Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(2))
+                guard let self, let root = self.runsRoot else { continue }
+                let names = await Task.detached { Self.names(in: root) }.value
+                if names != self.folderNames { self.rescan() }
+            }
+        }
     }
 
     // MARK: engine

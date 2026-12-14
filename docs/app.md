@@ -206,6 +206,81 @@ quits. The checks are those of `profile.json`:
 The result is written to `profile-app.json` next to `profile.json`. Results:
 [results/app-ane.md](results/app-ane.md).
 
+## Training lab (3D)
+
+Each run in the sidebar has a **Training history** row. It shows the run's
+`events.jsonl`, and it follows the file while `nnlab.train` writes it. The lab is
+read-only. Python and the app share files only, no IPC (D28).
+
+- **Header:** run name, architecture, optimizer and learning rate, batch size,
+  the epochs planned at the start, and the dataset sizes (from `run_started`).
+  - A status badge: Completed, Early stopped, Interrupted, Aborted or Failed, from
+    the last session's terminal event.
+  - While the last session has no terminal event: "Training · last record N s ago"
+    if the file grew in the last 15 s. Otherwise it says there is no terminal event:
+    the run is still going elsewhere, or the session ended without one (a crash).
+  - The app does not take the run's lock to find out, so it cannot disturb a
+    running trainer.
+  - The progress of the open epoch uses the last logged batch.
+- **Charts:**
+  - Loss (on a log scale when every value is positive) and accuracy over the epoch
+    axis.
+  - Each logged batch sits at `epoch − 1 + batch/num_batches`, the training mean at
+    its epoch, and validation at its epoch (epoch 0 is before training).
+  - Lines are drawn per session, so a resumed session does not join the earlier one.
+  - The best epoch and each resume are marked.
+- **Epochs table:** training and validation loss and accuracy, ★ where validation
+  improved, bad rounds, duration and samples/s. The early-stopping decision is shown
+  below it.
+- **Sessions and checkpoints:** each session with how it started (or the epoch and
+  checkpoint it resumed from) and how it ended. The last 12 checkpoints are listed
+  with kind, epoch, path and size.
+
+![Training lab following events.jsonl as it grows (a recorded log appended line by line)](images/app-training-live.jpg)
+
+![A run resumed from epoch 6 (Polish)](images/app-training-sessions-pl.jpg)
+
+### Reading events.jsonl
+
+`NNLabCore.readEvents` ports `nnlab.training.events.read_events`, with every rule:
+
+- the envelope keys, schema 1, `run_id` and `time` formats (a real date), and
+  `session`, `seq` and `elapsed_s`;
+- each event type's payload keys and value checks, and `accuracy = correct / samples`;
+- the 32-level nesting limit and the user-path guard on strings;
+- the order rules of `check_order`.
+
+A bad line fails the read at its line number.
+
+`tests/training/test_swift_event_reader.py` runs `nnlab-trace events` on 97
+hand-written logs and 400 seeded random mutations of a log that has every event
+type. It checks that Swift and Python accept the same logs and fail at the same
+lines.
+
+`EventLogFollower` reads only the bytes appended since the last poll (every 0.5 s,
+off the main thread) and validates each newly completed line.
+
+- A record without its newline yet is held back as pending. The view shows its size.
+- If the file is replaced, as an event-log recovery does, or if it shrinks, it is
+  read again from the start.
+- After an invalid line nothing more is read, and the view says where it stopped:
+
+![An invalid line stops the reader](images/app-training-invalid.jpg)
+
+New run directories appear in the sidebar without a reload: the runs folder is
+listed every 2 s.
+
+The screenshots were taken on a copy of the runs in a temporary folder. For the
+live one, the recorded MNIST log was appended to an empty `events.jsonl` one
+record at a time, each record in two writes. No training ran for them.
+
+A real run, started with `python -m nnlab.train --config configs/synthetic_smoke.json`
+while the app was open, appeared in the sidebar on its own. The run took 0.3 s, so
+it had finished before the lab was opened. The lab shows its 48 events, best epoch 6
+and val_loss 0.4600, as the console printed:
+
+![A smoke run trained while the app was open](images/app-training-real.jpg)
+
 ## Offscreen rendering
 
 When no window can be captured (for example while the screen is locked),
@@ -228,12 +303,15 @@ the user interface.
 | `NNLabCore/Drawing.swift` | `DigitRasterizer` (`mnist-com-v1`), `centerOfMass` |
 | `NNLabCore/Derived.swift` | `neuronContributions`, `Contributions.ranked`, `layerValues` |
 | `NNLabCore/Verify.swift` | `verifyTrace` (port of `verify_trace`), `floatToHalf`, `compareTraces` |
+| `NNLabCore/Events.swift` | `readEvents` (port of `read_events`), `checkOrder`, `EventLogFollower` |
+| `NNLabCore/TrainingHistory.swift` | sessions, logged batches, epochs, validations, checkpoints, outcome |
 | `NNLabCore/Library.swift` | `Library.scan`, `RunSummary`, `ExportSummary`, `ValidationSamples` (strict reader of `samples.json` + `samples.u8`) |
 | `NeuralLab/AppModel.swift` | `@Observable` state, the engine (loaded off the main thread), inference, trace saving, automation |
+| `NeuralLab/TrainingLabView.swift` | `TrainingMonitor` (polling), header and status, charts, epoch table, sessions, checkpoints |
 | `NeuralLab/ReplayView.swift` | step replay: controls, stage list, stage card |
 | `NeuralLab/CompareView.swift` | reference lookup, verification table, ratio bars |
 | `NeuralLab/NetworkView.swift` | network canvas (layout, hit testing, connections), neuron inspector, contribution table, history chart |
 | `NeuralLab/*View.swift` | SwiftUI views; they display trace values and do not compute model values |
 
 The logic lives in `NNLabCore` and is covered by its unit tests
-(`DrawingTests`, `LibraryTests`, `DerivedTests`, `VerifyTests`).
+(`DrawingTests`, `LibraryTests`, `DerivedTests`, `VerifyTests`, `EventsTests`).

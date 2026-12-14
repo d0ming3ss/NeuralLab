@@ -31,12 +31,98 @@
         }
       }
     },
+    "%lld bytes of an unfinished record held back": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wstrzymano %lld B niedokończonego rekordu"
+          }
+        }
+      }
+    },
+    "%lld epochs planned at the start": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "epoki zaplanowane na starcie: %lld"
+          }
+        }
+      }
+    },
+    "%lld events": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zdarzenia: %lld"
+          }
+        }
+      }
+    },
+    "%lld events · seq %lld · session %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld events · seq %2$lld · session %3$lld"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zdarzenia: %1$lld · seq %2$lld · sesja %3$lld"
+          }
+        }
+      }
+    },
     "A NumPy reference can be written by Python for dataset samples only. For this input, the table below shows this trace's own verification.": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "Referencję NumPy Python może zapisać tylko dla próbek ze zbioru danych. Dla tego wejścia tabela poniżej pokazuje weryfikację samego tego śladu."
+          }
+        }
+      }
+    },
+    "Aborted": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przerwany awaryjnie"
+          }
+        }
+      }
+    },
+    "Accuracy": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dokładność"
+          }
+        }
+      }
+    },
+    "Bad rounds": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Złe rundy"
+          }
+        }
+      }
+    },
+    "Best": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najlepsza"
           }
         }
       }
@@ -57,6 +143,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tylko CPU"
+          }
+        }
+      }
+    },
+    "Checkpoints": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Punkty kontrolne"
           }
         }
       }
@@ -323,6 +419,78 @@
         }
       }
     },
+    "Duration": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Czas"
+          }
+        }
+      }
+    },
+    "Early stopped": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zatrzymany wcześnie"
+          }
+        }
+      }
+    },
+    "Early stopping after epoch %lld: no improvement for %lld validations since epoch %lld (best %@).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Early stopping after epoch %1$lld: no improvement for %2$lld validations since epoch %3$lld (best %4$@)."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wczesne zatrzymanie po epoce %1$lld: brak poprawy przez %2$lld walidacji od epoki %3$lld (najlepsza %4$@)."
+          }
+        }
+      }
+    },
+    "Epoch": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Epoka"
+          }
+        }
+      }
+    },
+    "Epoch %lld · last logged batch %lld of %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Epoch %1$lld · last logged batch %2$lld of %3$lld"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Epoka %1$lld · ostatnia zapisana partia %2$lld z %3$lld"
+          }
+        }
+      }
+    },
+    "Epochs": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Epoki"
+          }
+        }
+      }
+    },
     "Errors and bounds are from the Swift port of verify_trace; they equal Python's to about 1e-8 relative.": {
       "localizations": {
         "pl": {
@@ -475,6 +643,16 @@
         }
       }
     },
+    "Invalid events.jsonl": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niepoprawny events.jsonl"
+          }
+        }
+      }
+    },
     "L%lld (%lld)": {
       "localizations": {
         "pl": {
@@ -535,6 +713,16 @@
         }
       }
     },
+    "Line": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Linia"
+          }
+        }
+      }
+    },
     "Loading the model on the Neural Engine…": {
       "localizations": {
         "pl": {
@@ -551,6 +739,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Logit (z3)"
+          }
+        }
+      }
+    },
+    "Loss": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strata"
           }
         }
       }
@@ -625,6 +823,16 @@
         }
       }
     },
+    "No events yet": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak zdarzeń"
+          }
+        }
+      }
+    },
     "No inference yet": {
       "localizations": {
         "pl": {
@@ -691,6 +899,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "W folderze śladów przebiegu nie ma drugiego śladu tego wejścia."
+          }
+        }
+      }
+    },
+    "No terminal event: still running elsewhere, or the session ended without one": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak zdarzenia końcowego: trening trwa gdzie indziej albo sesja skończyła się bez niego"
           }
         }
       }
@@ -885,6 +1103,16 @@
         }
       }
     },
+    "Read-only: the lab reads the run's events.jsonl, which nnlab.train writes. Every line is validated like nnlab.training.events.read_events; nothing is interpolated.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tylko do odczytu: laboratorium czyta events.jsonl przebiegu, który zapisuje nnlab.train. Każda linia jest sprawdzana jak w nnlab.training.events.read_events; nic nie jest interpolowane."
+          }
+        }
+      }
+    },
     "Reload Library": {
       "localizations": {
         "pl": {
@@ -956,6 +1184,16 @@
         }
       }
     },
+    "Samples/s": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Próbki/s"
+          }
+        }
+      }
+    },
     "Save Trace": {
       "localizations": {
         "pl": {
@@ -982,6 +1220,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seria"
+          }
+        }
+      }
+    },
+    "Session": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesja"
+          }
+        }
+      }
+    },
+    "Sessions": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesje"
           }
         }
       }
@@ -1092,6 +1350,16 @@
         }
       }
     },
+    "This run has no events.jsonl.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ten przebieg nie ma pliku events.jsonl."
+          }
+        }
+      }
+    },
     "This trace does not describe its layers": {
       "localizations": {
         "pl": {
@@ -1122,12 +1390,72 @@
         }
       }
     },
+    "Train accuracy": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dokładność treningu"
+          }
+        }
+      }
+    },
+    "Train loss": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strata treningu"
+          }
+        }
+      }
+    },
+    "Training history": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historia treningu"
+          }
+        }
+      }
+    },
+    "Training · last record %lld s ago": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trening · ostatni rekord %lld s temu"
+          }
+        }
+      }
+    },
     "Unknown device evidence": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "Nieznany dowód urządzenia"
+          }
+        }
+      }
+    },
+    "Val accuracy": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dokładność walidacji"
+          }
+        }
+      }
+    },
+    "Val loss": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strata walidacji"
           }
         }
       }
@@ -1232,6 +1560,16 @@
         }
       }
     },
+    "aborted": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "przerwana awaryjnie"
+          }
+        }
+      }
+    },
     "and softmax": {
       "localizations": {
         "pl": {
@@ -1242,12 +1580,42 @@
         }
       }
     },
+    "batch %lld": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "partia %lld"
+          }
+        }
+      }
+    },
+    "best %lld": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "najlepsza %lld"
+          }
+        }
+      }
+    },
     "bound": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "ograniczenie"
+          }
+        }
+      }
+    },
+    "completed, %lld epochs": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ukończona, epoki: %lld"
           }
         }
       }
@@ -1302,6 +1670,58 @@
         }
       }
     },
+    "epoch": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "epoka"
+          }
+        }
+      }
+    },
+    "epoch %lld": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "epoka %lld"
+          }
+        }
+      }
+    },
+    "events.jsonl is invalid at line %lld: %@. Reading stops there; nothing after that line is shown.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "events.jsonl is invalid at line %1$lld: %2$@. Reading stops there; nothing after that line is shown."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "events.jsonl jest niepoprawny w linii %1$lld: %2$@. Czytanie kończy się w tym miejscu; nic po tej linii nie jest pokazane."
+          }
+        }
+      }
+    },
+    "failed in %@: %@: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "failed in %1$@: %2$@: %3$@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "błąd w fazie %1$@: %2$@: %3$@"
+          }
+        }
+      }
+    },
     "input (%lld)": {
       "localizations": {
         "pl": {
@@ -1322,6 +1742,16 @@
         }
       }
     },
+    "interrupted": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "przerwana"
+          }
+        }
+      }
+    },
     "layer %lld": {
       "localizations": {
         "pl": {
@@ -1332,12 +1762,32 @@
         }
       }
     },
+    "log scale": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "skala logarytmiczna"
+          }
+        }
+      }
+    },
     "log scale: 1e-6 … 1": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "skala logarytmiczna: 1e-6 … 1"
+          }
+        }
+      }
+    },
+    "logged batches": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zapisane partie"
           }
         }
       }
@@ -1368,6 +1818,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "brak osobno zapisanego czasu"
+          }
+        }
+      }
+    },
+    "no terminal event": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "brak zdarzenia końcowego"
+          }
+        }
+      }
+    },
+    "none saved": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "brak zapisanych"
           }
         }
       }
@@ -1442,6 +1912,16 @@
         }
       }
     },
+    "patience %lld": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cierpliwość %lld"
+          }
+        }
+      }
+    },
     "planned": {
       "localizations": {
         "pl": {
@@ -1483,12 +1963,68 @@
         }
       }
     },
+    "resumed from epoch %lld (%@)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "resumed from epoch %1$lld (%2$@)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wznowiona od epoki %1$lld (%2$@)"
+          }
+        }
+      }
+    },
+    "session %lld": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sesja %lld"
+          }
+        }
+      }
+    },
     "share of the bound (log scale)": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "część ograniczenia (skala log.)"
+          }
+        }
+      }
+    },
+    "started": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "rozpoczęta"
+          }
+        }
+      }
+    },
+    "stopped early, %lld epochs": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zatrzymana wcześnie, epoki: %lld"
+          }
+        }
+      }
+    },
+    "the last 12 of %lld": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ostatnie 12 z %lld"
           }
         }
       }
@@ -1503,12 +2039,48 @@
         }
       }
     },
+    "train %lld · val %lld · test %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "train %1$lld · val %2$lld · test %3$lld"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "trening %1$lld · walidacja %2$lld · test %3$lld"
+          }
+        }
+      }
+    },
+    "training (epoch mean)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "trening (średnia epoki)"
+          }
+        }
+      }
+    },
     "unavailable: %@": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "niedostępne: %@"
+          }
+        }
+      }
+    },
+    "validation": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "walidacja"
           }
         }
       }
