@@ -179,8 +179,10 @@ def test_backend_state_rejects_malformed_input(arrays, meta):
 # --- import boundaries ----------------------------------------------------
 
 
-# The training backend and, since Phase 2B, the reference inference engine.
-NUMPY_NN_IMPORTERS = {("backends", "numpy_backend.py"), ("backends", "numpy_reference.py")}
+# The training backend, since Phase 2B the reference inference engine and since
+# Phase 4A the training-step recorder (D35).
+NUMPY_NN_IMPORTERS = {("backends", "numpy_backend.py"), ("backends", "numpy_reference.py"),
+                      ("backends", "numpy_steptrace.py")}
 
 
 def test_only_the_numpy_backend_modules_import_numpy_nn():

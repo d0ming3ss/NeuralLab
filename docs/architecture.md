@@ -163,6 +163,17 @@ directories (`tests/test_boundaries.py`).
   unfinished record, and it starts again when the log is replaced (event-log
   recovery).
 
+## Phase 4A
+
+- `nnlab.learning` holds the TrainingStepTrace v1 contract, its bundles and the
+  float64 verifier. Like `nnlab.inference`, it imports no math core and no
+  backend (`tests/test_boundaries.py`).
+- `nnlab.backends.numpy_steptrace` is the only new module that imports the math
+  core. It records by mirroring `train_step` on the backend's observed state, and
+  it proves the mirror bit for bit (D35). The frozen 1A/1B code is unchanged.
+- Step traces live in `<run>/step_traces/`. Runs, checkpoints and event logs are
+  never written (D37). See [learning.md](learning.md).
+
 ## Planned, not implemented
 
 - No IPC and no PyTorch backend (D23, D28).

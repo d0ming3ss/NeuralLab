@@ -21,6 +21,9 @@ same traces; and a native macOS application that displays them.
 | 3B | network view (z and a of every layer from the trace), neuron inspector with derived contributions equal to Python bit for bit ([app](docs/app.md)) | done |
 | 3C | step replay over the trace's stage list; compare view with a Swift port of `verify_trace` that agrees with Python ([app](docs/app.md)) | done |
 | 3D | training lab: charts, epochs, sessions and checkpoints from `events.jsonl`, followed live; strict reader equal to Python's ([app](docs/app.md)) | done |
+| 4A | training-step traces: K optimizer steps value by value (forward, loss, backprop, gradients, Adam state, update), recorder that proves it mirrors the backend, float64 verification, replay bit for bit ([learning](docs/learning.md)) | done |
+| 4B | Swift reader and verifier for step traces | planned |
+| 4C | Learning view in the app | planned |
 
 The MNIST model runs on the Neural Engine from Swift and inside the app, profiled
 with Instruments in both cases, and its traces pass the Python verifier. Training runs only
@@ -105,6 +108,18 @@ reference engine and writes a trace bundle (`trace.json` + `tensors.bin`) to
 `experiments/runs/<run_id>/traces/<trace_id>/`, with every layer's real
 pre-activations and activations. See [docs/inference.md](docs/inference.md).
 
+### Tracing training steps
+
+```bash
+PYTHONPATH=src python -m nnlab.steptrace record --run experiments/runs/<run_id> --source init --steps 8
+```
+
+Re-executes 8 optimizer steps of the run from its initial weights (or after
+`best` / `latest`), with the run's own batches. It writes every value of each
+step to `experiments/runs/<run_id>/step_traces/<trace_id>/` only after all checks
+pass, including a bit-exact replay. Nothing in the run is changed. See
+[docs/learning.md](docs/learning.md).
+
 ### Running on the Neural Engine
 
 ```bash
@@ -154,20 +169,25 @@ src/nnlab/data/       synthetic generators, splits, fingerprints, batching
 src/nnlab/training/   config, seeds, backend contract, metrics, events, trainer,
                       early stopping, checkpoints, run directories
 src/nnlab/inference/  models, inputs, sessions, InferenceTrace, bundles, verification
-src/nnlab/backends/   NumPy training backend, NumPy reference inference engine
+src/nnlab/learning/   TrainingStepTrace, bundles, float64 verification
+src/nnlab/backends/   NumPy training backend, NumPy reference inference engine,
+                      training-step recorder
 src/nnlab/export/     Core ML export, parity, Instruments profiling (coremltools)
 src/nnlab/train.py    training command line
 src/nnlab/infer.py    inference command line
+src/nnlab/steptrace.py training-step trace command line
 apple/NNLabCore/      Swift package: trace bundles, exports, Neural Engine engine,
                       drawing rasteriser, library scanning
 apple/NeuralLab/      SwiftUI app (Xcode project)
 configs/              example configuration
 tests/                unit and integration tests, import-boundary tests
-docs/                 architecture.md, training.md, inference.md, export.md, app.md, results/
+docs/                 architecture.md, training.md, inference.md, learning.md, export.md,
+                      app.md, results/
 ```
 
 See [docs/architecture.md](docs/architecture.md), [docs/training.md](docs/training.md),
-[docs/inference.md](docs/inference.md), [docs/export.md](docs/export.md) and [docs/app.md](docs/app.md).
+[docs/inference.md](docs/inference.md), [docs/learning.md](docs/learning.md),
+[docs/export.md](docs/export.md) and [docs/app.md](docs/app.md).
 
 ## License
 
