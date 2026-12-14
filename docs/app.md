@@ -61,7 +61,7 @@ PYTHONPATH=src python -m nnlab.export.samples experiments/runs/<run_id>/exports/
 
 ![Validation sample the model gets wrong](images/app-validation-error.jpg)
 
-- **Network** (3B; Inference/Network switch in the header): one sample of the trace
+- **Network** (3B; Inference / Network / Replay / Compare switch in the header): one sample of the trace
   drawn as the whole network.
   - `a0` is shown as an image.
   - Each layer's `z` (before ReLU) and `a` (after) are shown as grids in the
@@ -94,6 +94,60 @@ The first two images are window screenshots. The others, and
 `app-network-pl.jpg`, were rendered by the app itself with
 `ImageRenderer` (see *Offscreen rendering* below). The yellow bar in place of the
 "Clear selection" button is how controls appear in an offscreen render.
+
+- **Replay** (3C): steps through the trace's stage list in the recorded order
+  (`input`, `pre.1…3`, `model.input`, `L1.linear` … `post.argmax`). You can play it
+  (0.9 s per stage), step with ←/→, start/stop with space, or click a stage.
+  - On the network, the stage's input blocks are outlined dashed cyan and its
+    output blocks solid green; the other blocks are dimmed.
+  - The stage card shows kind, layer, note and `duration_ns` when one was
+    recorded (only the preprocessing steps have one). Every input and output
+    tensor is shown with its dtype, shape and range. Parameters are marked as
+    not stored in the trace, unavailable tensors with their reason.
+  - The model still ran in a single call; the replay only steps through the
+    values that call recorded. Nothing is recomputed.
+
+![Replay of a misclassified sample at L1.linear: a0 in, z1 out](images/app-replay.jpg)
+
+![Replay in Polish at L1.relu](images/app-replay-pl.jpg)
+
+- **Compare** (3C): `verify_trace` for the trace on screen next to a second trace
+  of the same input.
+  - The second trace is found in `<run>/traces`: a trace of the same model whose
+    raw input row equals this one's, preferring `numpy-reference`. You can also
+    pick one with Choose Reference…. If there is none, the view shows the
+    `python -m nnlab.infer` command that writes it.
+  - For each stage: pass/fail, max error, bound and ratio for the trace on screen,
+    the ratio of the reference, and a log-scale bar of both ratios.
+  - The last column is the largest |difference| between the two traces' outputs
+    of that stage (`a0`, `z1`, `a1`, …, `probabilities`, `prediction`).
+  - Below the table, the top three probabilities of each trace.
+
+![Compare: Neural Engine float16 against the NumPy reference for sample 4](images/app-compare.jpg)
+
+For validation sample 4, the ratios in the window are exactly what
+`nnlab.inference.verify.verify_trace` gives for the same traces. NumPy reference:
+1.2e-3, 5.0e-3, 1.3e-2 for `L1`–`L3.linear` and 1.7e-2 for softmax. Neural
+Engine: 2.0e-4, 2.5e-3, 4.2e-3. The float16 bound is 2¹³ times wider, so the
+Neural Engine uses a smaller share of its bound although its errors are larger.
+
+### Verification in Swift
+
+`NNLabCore.verifyTrace` is a port of `verify_trace`. It checks the same stages with
+the same rules:
+
+- `model.input`: `a0` equals the input cast to the backend precision, or is
+  correctly rounded to it (½ ulp).
+- `L*.linear`: `|z − (a·W + b)| ≤ γ(fan_in+2)·(|a|·|W| + |b|)`.
+- `L*.relu`: exact.
+- `post.softmax`: 32u, and a row-sum bound of C·4u.
+- `post.argmax`: prediction and a stable ranking.
+
+Float16 rounding (`floatToHalf`, ties to even) is portable code. On arm64 it is
+tested against `Float16` for every half value and 200,000 random floats. The
+fixtures' `verify.json` comes from `make_verify.py`, and `VerifyTests` checks it.
+`tests/export` runs `nnlab-trace verify` on float16 traces from the Neural Engine
+and on float32 NumPy traces, and compares the result with Python's.
 
 ### Derived values
 
@@ -173,10 +227,13 @@ the user interface.
 |---|---|
 | `NNLabCore/Drawing.swift` | `DigitRasterizer` (`mnist-com-v1`), `centerOfMass` |
 | `NNLabCore/Derived.swift` | `neuronContributions`, `Contributions.ranked`, `layerValues` |
+| `NNLabCore/Verify.swift` | `verifyTrace` (port of `verify_trace`), `floatToHalf`, `compareTraces` |
 | `NNLabCore/Library.swift` | `Library.scan`, `RunSummary`, `ExportSummary`, `ValidationSamples` (strict reader of `samples.json` + `samples.u8`) |
 | `NeuralLab/AppModel.swift` | `@Observable` state, the engine (loaded off the main thread), inference, trace saving, automation |
+| `NeuralLab/ReplayView.swift` | step replay: controls, stage list, stage card |
+| `NeuralLab/CompareView.swift` | reference lookup, verification table, ratio bars |
 | `NeuralLab/NetworkView.swift` | network canvas (layout, hit testing, connections), neuron inspector, contribution table, history chart |
 | `NeuralLab/*View.swift` | SwiftUI views; they display trace values and do not compute model values |
 
 The logic lives in `NNLabCore` and is covered by its unit tests
-(`DrawingTests`, `LibraryTests`, `DerivedTests`).
+(`DrawingTests`, `LibraryTests`, `DerivedTests`, `VerifyTests`).

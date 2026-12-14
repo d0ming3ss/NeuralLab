@@ -8,6 +8,9 @@
 //   nnlab-trace bench <export> <seconds> [cpuAndNeuralEngine|cpuOnly]
 //                                   call the trace function on full batches for the
 //                                   given time (the workload nnlab.export.profile records)
+//   nnlab-trace verify <export> <bundle>...
+//                                   verify each trace against the export's parameters
+//                                   (port of verify_trace); one canonical JSON line each
 import Foundation
 import NNLabCore
 
@@ -92,6 +95,25 @@ case "bench":
         }
         durations.sort()
         print("{\"calls\":\(calls),\"median_ns\":\(durations[durations.count / 2]),\"units\":\"\(units.rawValue)\",\"evidence\":\"\(engine.evidence["level"]!.stringValue!)\"}")
+    } catch {
+        fail("\(error)")
+    }
+case "verify":
+    guard args.count >= 3 else { fail("usage: nnlab-trace verify <export> <bundle>...", code: 2) }
+    do {
+        let export = try ModelExport.open(URL(fileURLWithPath: args[1]))
+        var allPassed = true
+        for path in args.dropFirst(2) {
+            let trace = try TraceBundle.read(URL(fileURLWithPath: path))
+            let checks = try verifyTrace(trace, modelId: export.modelId, layerSizes: export.layerSizes,
+                                         params: export.params)
+            let ran = checks.compactMap(\.passed)
+            let passed = !ran.isEmpty && ran.allSatisfy { $0 }
+            allPassed = allPassed && passed
+            print(try CanonicalJSON.encodeString(.object(["trace": .string(trace.traceId), "passed": .bool(passed),
+                                                       "checks": .array(checks.map(\.json))])))
+        }
+        if !allPassed { exit(3) }
     } catch {
         fail("\(error)")
     }

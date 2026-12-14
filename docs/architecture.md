@@ -141,9 +141,21 @@ directories (`tests/test_boundaries.py`).
   labelled derived and are bit-identical to `nnlab.inference.derived`, which the
   fixtures check.
 
+## Phase 3C
+
+- The step replay walks `trace.stages` in the recorded order and only displays
+  recorded values. The model still ran in one call; the replay says so.
+- `NNLabCore/Verify.swift` ports `nnlab.inference.verify.verify_trace` (same
+  stages, bounds and pass rules, float16 rounding implemented portably). Pass and
+  fail equal Python's; errors and bounds agree to about 1e-8 relative, because
+  float64 sums run in a different order than NumPy's BLAS.
+- The compare view puts the verification of the trace on screen next to that of
+  a second trace of the same input (normally the NumPy reference in
+  `<run>/traces`) and their elementwise differences.
+
 ## Planned, not implemented
 
-- Phase 3C–3D: step replay and compare view, and the live training lab (it will
+- Phase 3D: the live training lab (it will
   read `events.jsonl`). No IPC and no PyTorch backend (D23, D28).
 - Inference stays ANE-first: Core ML on the Apple Neural Engine as the primary
   path, CPU as the control; NumPy stays the reference.

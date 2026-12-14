@@ -154,6 +154,9 @@ struct NetworkCanvas: View {
     let row: Int
     let contributions: Contributions?
     @Binding var selection: NeuronRef?
+    /// Tensor ids of the replayed stage: its inputs and outputs are outlined, every
+    /// other block is dimmed. nil: no replay.
+    var highlight: (inputs: Set<String>, outputs: Set<String>)? = nil
     static let shownConnections = 16
 
     var body: some View {
@@ -243,6 +246,33 @@ struct NetworkCanvas: View {
             }
         }
         drawSelection(context: &context, layout: layout)
+        if let highlight { drawHighlight(context: &context, layout: layout, highlight) }
+    }
+
+    /// The tensor a block shows; prediction and ranking are shown with the probabilities.
+    static func tensorIds(of block: NetworkLayout.Block) -> Set<String> {
+        switch block.kind {
+        case .input: return ["a0"]
+        case .z: return ["z\(block.layer)"]
+        case .a: return ["a\(block.layer)"]
+        case .probabilities: return ["probabilities", "prediction", "ranking"]
+        }
+    }
+
+    func drawHighlight(context: inout GraphicsContext, layout: NetworkLayout,
+                       _ highlight: (inputs: Set<String>, outputs: Set<String>)) {
+        for block in layout.blocks {
+            let ids = Self.tensorIds(of: block)
+            let frame = CGRect(origin: block.origin, size: block.size).insetBy(dx: -3, dy: -3)
+            if !ids.isDisjoint(with: highlight.outputs) {
+                context.stroke(Path(roundedRect: frame, cornerRadius: 3), with: .color(.green), lineWidth: 2.5)
+            } else if !ids.isDisjoint(with: highlight.inputs) {
+                context.stroke(Path(roundedRect: frame, cornerRadius: 3), with: .color(.cyan),
+                               style: StrokeStyle(lineWidth: 2, dash: [5, 3]))
+            } else {
+                context.fill(Path(frame), with: .color(Color(nsColor: .windowBackgroundColor).opacity(0.72)))
+            }
+        }
     }
 
     func drawSelection(context: inout GraphicsContext, layout: NetworkLayout) {

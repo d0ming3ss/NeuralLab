@@ -1,0 +1,234 @@
+{
+ "derived/traces/858290ce44b944288c79c55d828bb661": [
+  {
+   "bound": null,
+   "max_error": null,
+   "note": "",
+   "passed": true,
+   "stage": "model.input"
+  },
+  {
+   "bound": 0.00015445121527880984,
+   "max_error": 1.1751466049148007e-06,
+   "note": "",
+   "passed": true,
+   "stage": "L1.linear"
+  },
+  {
+   "bound": null,
+   "max_error": 0.0,
+   "note": "",
+   "passed": true,
+   "stage": "L1.relu"
+  },
+  {
+   "bound": 4.9974700951071085e-05,
+   "max_error": 4.861279014889419e-07,
+   "note": "",
+   "passed": true,
+   "stage": "L2.linear"
+  },
+  {
+   "bound": null,
+   "max_error": 0.0,
+   "note": "",
+   "passed": true,
+   "stage": "L2.relu"
+  },
+  {
+   "bound": 7.588393731439589e-07,
+   "max_error": 4.8282515763276024e-08,
+   "note": "",
+   "passed": true,
+   "stage": "L3.linear"
+  },
+  {
+   "bound": 1.9073486328125e-06,
+   "max_error": 4.9864034123991985e-08,
+   "note": "row-sum error 5.96e-08 (bound 7.15e-07)",
+   "passed": true,
+   "stage": "post.softmax"
+  },
+  {
+   "bound": null,
+   "max_error": null,
+   "note": "",
+   "passed": true,
+   "stage": "post.argmax"
+  }
+ ],
+ "traces/3f0f719ed8624ffabcc7421ce16c4c4e": [
+  {
+   "bound": null,
+   "max_error": null,
+   "note": "",
+   "passed": true,
+   "stage": "model.input"
+  },
+  {
+   "bound": 2.3207705826466848e-06,
+   "max_error": 1.59123915821624e-07,
+   "note": "",
+   "passed": true,
+   "stage": "L1.linear"
+  },
+  {
+   "bound": null,
+   "max_error": 0.0,
+   "note": "",
+   "passed": true,
+   "stage": "L1.relu"
+  },
+  {
+   "bound": 2.615790415125066e-06,
+   "max_error": 2.513270125348299e-07,
+   "note": "",
+   "passed": true,
+   "stage": "L2.linear"
+  },
+  {
+   "bound": null,
+   "max_error": 0.0,
+   "note": "",
+   "passed": true,
+   "stage": "L2.relu"
+  },
+  {
+   "bound": 3.5080094878561427e-06,
+   "max_error": 4.3269050031824463e-07,
+   "note": "",
+   "passed": true,
+   "stage": "L3.linear"
+  },
+  {
+   "bound": 1.9073486328125e-06,
+   "max_error": 4.5694850570043855e-08,
+   "note": "row-sum error 5.96e-08 (bound 7.15e-07)",
+   "passed": true,
+   "stage": "post.softmax"
+  },
+  {
+   "bound": null,
+   "max_error": null,
+   "note": "",
+   "passed": true,
+   "stage": "post.argmax"
+  }
+ ],
+ "traces/bd6113c5517648e3b9f8a42153a76fbd": [
+  {
+   "bound": null,
+   "max_error": null,
+   "note": "",
+   "passed": true,
+   "stage": "model.input"
+  },
+  {
+   "bound": 2.0666930800124043e-06,
+   "max_error": 1.777439302408368e-07,
+   "note": "",
+   "passed": true,
+   "stage": "L1.linear"
+  },
+  {
+   "bound": null,
+   "max_error": 0.0,
+   "note": "",
+   "passed": true,
+   "stage": "L1.relu"
+  },
+  {
+   "bound": 2.314432814704325e-06,
+   "max_error": 1.1231981744685982e-07,
+   "note": "",
+   "passed": true,
+   "stage": "L2.linear"
+  },
+  {
+   "bound": null,
+   "max_error": 0.0,
+   "note": "",
+   "passed": true,
+   "stage": "L2.relu"
+  },
+  {
+   "bound": 3.604687260264241e-06,
+   "max_error": 5.7373068429456e-07,
+   "note": "",
+   "passed": true,
+   "stage": "L3.linear"
+  },
+  {
+   "bound": 1.9073486328125e-06,
+   "max_error": 3.301665774113616e-08,
+   "note": "row-sum error 3.35e-08 (bound 7.15e-07)",
+   "passed": true,
+   "stage": "post.softmax"
+  },
+  {
+   "bound": null,
+   "max_error": null,
+   "note": "",
+   "passed": true,
+   "stage": "post.argmax"
+  }
+ ],
+ "traces/daffdf7abba0470a99b9bf59756d765e": [
+  {
+   "bound": null,
+   "max_error": null,
+   "note": "",
+   "passed": true,
+   "stage": "model.input"
+  },
+  {
+   "bound": 2.18151861512897e-06,
+   "max_error": 2.2379062425414986e-07,
+   "note": "",
+   "passed": true,
+   "stage": "L1.linear"
+  },
+  {
+   "bound": null,
+   "max_error": 0.0,
+   "note": "",
+   "passed": true,
+   "stage": "L1.relu"
+  },
+  {
+   "bound": 2.5169513515352795e-06,
+   "max_error": 5.694793259181097e-08,
+   "note": "",
+   "passed": true,
+   "stage": "L2.linear"
+  },
+  {
+   "bound": null,
+   "max_error": 0.0,
+   "note": "",
+   "passed": true,
+   "stage": "L2.relu"
+  },
+  {
+   "bound": 2.035434747533335e-06,
+   "max_error": 2.1319582810264137e-07,
+   "note": "",
+   "passed": true,
+   "stage": "L3.linear"
+  },
+  {
+   "bound": 1.9073486328125e-06,
+   "max_error": 2.8515065864098688e-08,
+   "note": "row-sum error 2.96e-08 (bound 7.15e-07)",
+   "passed": true,
+   "stage": "post.softmax"
+  },
+  {
+   "bound": null,
+   "max_error": null,
+   "note": "",
+   "passed": true,
+   "stage": "post.argmax"
+  }
+ ]
+}

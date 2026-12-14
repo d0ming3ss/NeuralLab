@@ -12,7 +12,7 @@ struct InferenceLabView: View {
             Divider()
             HStack(alignment: .top, spacing: 0) {
                 InputPanel()
-                    .frame(width: model.detailMode == .network ? 250 : 320)
+                    .frame(width: model.detailMode == .lab ? 320 : 250)
                     .padding(16)
                 Divider()
                 ScrollView {
@@ -32,6 +32,11 @@ struct InferenceLabView: View {
                                 OutputSection(trace: trace, row: row)
                             case .network:
                                 NetworkView(trace: trace, row: row)
+                                TraceFooter(trace: trace)
+                            case .replay:
+                                ReplayView(trace: trace, row: row)
+                            case .compare:
+                                CompareView(trace: trace, row: row)
                                 TraceFooter(trace: trace)
                             }
                         } else {
@@ -65,6 +70,8 @@ struct HeaderBar: View {
             Picker("View", selection: $model.detailMode) {
                 Label("Inference", systemImage: "waveform.path.ecg").tag(AppModel.DetailMode.lab)
                 Label("Network", systemImage: "point.3.connected.trianglepath.dotted").tag(AppModel.DetailMode.network)
+                Label("Replay", systemImage: "play.square.stack").tag(AppModel.DetailMode.replay)
+                Label("Compare", systemImage: "square.split.2x1").tag(AppModel.DetailMode.compare)
             }
             .pickerStyle(.segmented)
             .labelsHidden()

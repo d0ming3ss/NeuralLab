@@ -292,6 +292,46 @@ def test_swift_engine_traces_pass_the_python_reader_and_verifier(exported, tmp_p
     assert not batches
 
 
+@needs_coreml
+@pytest.mark.skipif(not any(p.exists() for p in SWIFT), reason="NNLabCore is not built")
+def test_swift_verify_reproduces_python_verify_trace(exported, tmp_path):
+    """nnlab-trace verify (the app's verifier) agrees with verify_trace on float16 traces
+    from the Neural Engine and float32 traces from the NumPy reference."""
+    from nnlab.backends.numpy_reference import ReferenceEngine
+    from nnlab.inference import InferenceSession, array_input, read_trace, steps_from_json, verify_trace, write_trace
+
+    model, directory = exported
+    binary = next(p for p in SWIFT if p.exists())
+    raw = images(11, seed=9)
+    (tmp_path / "images.u8").write_bytes(raw.tobytes())
+    result = subprocess.run([str(binary), "run", str(directory), str(tmp_path / "images.u8"), "2", "3",
+                             str(tmp_path / "traces")], capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
+    session = InferenceSession(ReferenceEngine(model), preprocessing=steps_from_json(STEPS), retain=0)
+    write_trace(session.run(array_input(raw[:5])), tmp_path / "traces")
+    bundles = sorted((tmp_path / "traces").iterdir())
+    result = subprocess.run([str(binary), "verify", str(directory), *map(str, bundles)],
+                            capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
+    lines = [json.loads(line) for line in result.stdout.splitlines()]
+    assert len(lines) == len(bundles) == 3
+    precisions = set()
+    for bundle, line in zip(bundles, lines):
+        trace = read_trace(bundle)
+        precisions.add(trace.backend["precision"])
+        python = verify_trace(trace, model)
+        assert line["trace"] == trace.trace_id and line["passed"] is python.passed is True
+        assert [c["stage"] for c in line["checks"]] == [c.stage for c in python.checks]
+        for swift, py in zip(line["checks"], python.checks):
+            assert swift["passed"] is py.passed, py.stage
+            for key, value in (("max_error", py.max_error), ("bound", py.bound)):
+                if value is None:
+                    assert swift[key] is None
+                else:
+                    assert swift[key] == pytest.approx(value, rel=1e-9, abs=1e-300), (py.stage, key)
+    assert precisions == {"float16", "float32"}
+
+
 def test_profile_workloads_for_the_cli_and_the_app(tmp_path):
     cli = export_profile.workload(Path("/x/nnlab-trace"), tmp_path, 3.0, "cpuOnly", app=False)
     assert cli == ["/x/nnlab-trace", "bench", str(tmp_path), "3.0", "cpuOnly"]

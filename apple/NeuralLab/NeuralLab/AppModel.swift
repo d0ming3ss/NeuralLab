@@ -22,7 +22,7 @@ final class AppModel {
     }
 
     enum DetailMode: Hashable {
-        case lab, network
+        case lab, network, replay, compare
     }
 
     private(set) var runsRoot: URL?
@@ -36,6 +36,8 @@ final class AppModel {
     /// The sample (row) of the trace on screen; traces from files can hold a batch.
     var traceRow = 0
     var selectedNeuron: NeuronRef?
+    /// The stage shown by the step replay.
+    var replayStage = 0
 
     /// The trace on screen and the label of its input, if known.
     private(set) var trace: InferenceTrace?
@@ -222,7 +224,7 @@ final class AppModel {
     }
 
     private func show(_ result: InferenceTrace, label: Int?, origin: String) {
-        if trace?.traceId != result.traceId { traceRow = 0 }
+        if trace?.traceId != result.traceId { traceRow = 0; replayStage = 0 }
         trace = result
         traceLabel = label
         traceOrigin = origin
@@ -261,6 +263,29 @@ final class AppModel {
     }
 
     func dismissMessage() { message = nil }
+
+    func show(message text: String) { message = text }
+
+    /// A second trace of the same input in the run's traces folder: a trace of the same
+    /// model whose raw input row equals this one's, preferring the NumPy reference.
+    func findReference(for item: TraceRow) async -> TraceRow? {
+        guard let run else { return nil }
+        let folder = run.directory.appendingPathComponent("traces")
+        let currentId = item.trace.traceId
+        let sendable = SendableTrace(item.trace, item.row)
+        return await Task.detached(priority: .userInitiated) { () -> TraceRow? in
+            let item = TraceRow(trace: sendable.trace, row: sendable.row)
+            let bundles = (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []
+            var found: [TraceRow] = []
+            for url in bundles.prefix(2000) {
+                guard let candidate = try? TraceBundle.read(url), candidate.traceId != currentId,
+                      let r = matchingRow(candidate, input: item) else { continue }
+                found.append(TraceRow(trace: candidate, row: r))
+            }
+            let reference = found.first { $0.trace.backend["name"]?.stringValue == "numpy-reference" }
+            return reference ?? found.first { $0.trace.backend["name"] != item.trace.backend["name"] } ?? found.first
+        }.value
+    }
 
     // MARK: automation (profiling the app process, D30)
 

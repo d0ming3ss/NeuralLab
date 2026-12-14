@@ -19,6 +19,7 @@ swift test
 .build/release/nnlab-trace read <bundle>...
 .build/release/nnlab-trace run <export> <images.u8> <height> <width> <out> [labels.u8]
 .build/release/nnlab-trace bench <export> <seconds> [cpuAndNeuralEngine|cpuOnly]
+.build/release/nnlab-trace verify <export> <bundle>...
 ```
 
 See [docs/export.md](../../docs/export.md). The test fixtures are regenerated

@@ -18,8 +18,9 @@ same traces; and a native macOS application that displays them.
 | 2E | MNIST reference run: 784-128-64-10, test accuracy 0.9733 ([results](docs/results/mnist-reference.md)) | done |
 | 2F | Core ML export with parity, Swift `NNLabCore` (trace reader/writer, Neural Engine engine), Instruments evidence ([results](docs/results/mnist-ane.md)) | done |
 | 3A | SwiftUI app: library, inference lab (drawing, validation samples, trace files), evidence badge, trace saving, Polish localisation; the app process profiled on the Neural Engine ([app](docs/app.md), [results](docs/results/app-ane.md)) | done |
-| 3B | network view (z and a of every layer from the trace), neuron inspector with derived contributions equal to Python bit for bit ([app](docs/app.md)) | done, awaiting acceptance |
-| 3C–3D | step replay and compare view, live training lab ([proposal](docs/proposals/phase-3-app.md)) | **not implemented** |
+| 3B | network view (z and a of every layer from the trace), neuron inspector with derived contributions equal to Python bit for bit ([app](docs/app.md)) | done |
+| 3C | step replay over the trace's stage list; compare view with a Swift port of `verify_trace` that agrees with Python ([app](docs/app.md)) | done |
+| 3D | live training lab ([proposal](docs/proposals/phase-3-app.md)) | **not implemented** |
 
 The MNIST model runs on the Neural Engine from Swift and inside the app, profiled
 with Instruments in both cases, and its traces pass the Python verifier. Training runs only

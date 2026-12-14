@@ -1,6 +1,46 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ µs recorded": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zapisano %@ µs"
+          }
+        }
+      }
+    },
+    "%@: error": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: błąd"
+          }
+        }
+      }
+    },
+    "%@: ratio": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: stosunek"
+          }
+        }
+      }
+    },
+    "A NumPy reference can be written by Python for dataset samples only. For this input, the table below shows this trace's own verification.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Referencję NumPy Python może zapisać tylko dla próbek ze zbioru danych. Dla tego wejścia tabela poniżej pokazuje weryfikację samego tego śladu."
+          }
+        }
+      }
+    },
     "Best epoch %lld of %lld": {
       "localizations": {
         "pl": {
@@ -31,6 +71,16 @@
         }
       }
     },
+    "Choose Reference…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz referencję…"
+          }
+        }
+      }
+    },
     "Choose Runs Folder…": {
       "localizations": {
         "pl": {
@@ -47,6 +97,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wybierz pakiet śladu (folder z trace.json i tensors.bin)."
+          }
+        }
+      }
+    },
+    "Choose a trace bundle of the same input.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz pakiet śladu tego samego wejścia."
           }
         }
       }
@@ -107,6 +167,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kliknij komórkę z lub a, aby zbadać ten neuron."
+          }
+        }
+      }
+    },
+    "Compare": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porównanie"
+          }
+        }
+      }
+    },
+    "Compare two traces of the same input": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porównanie dwóch śladów tego samego wejścia"
           }
         }
       }
@@ -243,6 +323,16 @@
         }
       }
     },
+    "Errors and bounds are from the Swift port of verify_trace; they equal Python's to about 1e-8 relative.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Błędy i ograniczenia pochodzą ze swiftowego portu verify_trace; zgadzają się z Pythonem z dokładnością względną około 1e-8."
+          }
+        }
+      }
+    },
     "Every cell is a value recorded in the trace (z before ReLU, a after). Colours are scaled per block: blue negative, orange positive, yellow for activations. Click a neuron to inspect it.": {
       "localizations": {
         "pl": {
@@ -294,6 +384,16 @@
         }
       }
     },
+    "First stage": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pierwszy etap"
+          }
+        }
+      }
+    },
     "From pixels to the model input": {
       "localizations": {
         "pl": {
@@ -340,6 +440,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wejście"
+          }
+        }
+      }
+    },
+    "Inputs": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wejścia"
           }
         }
       }
@@ -401,6 +511,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ostatnie wnioskowania: %lld"
+          }
+        }
+      }
+    },
+    "Last stage": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ostatni etap"
           }
         }
       }
@@ -485,6 +605,16 @@
         }
       }
     },
+    "Next stage": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Następny etap"
+          }
+        }
+      }
+    },
     "No Instruments record; run python -m nnlab.export.profile to establish profiled evidence.": {
       "localizations": {
         "pl": {
@@ -551,6 +681,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Brak folderu przebiegów"
+          }
+        }
+      }
+    },
+    "No second trace of this input in the run's traces folder.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W folderze śladów przebiegu nie ma drugiego śladu tego wejścia."
           }
         }
       }
@@ -635,12 +775,32 @@
         }
       }
     },
+    "Outputs": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyjścia"
+          }
+        }
+      }
+    },
     "Parity: %lld val · %lld failures · %lld agree": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "Zgodność: %1$lld wal. · %2$lld błędów · %3$lld zgodnych"
+          }
+        }
+      }
+    },
+    "Pause": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pauza"
           }
         }
       }
@@ -655,12 +815,32 @@
         }
       }
     },
+    "Play": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odtwórz"
+          }
+        }
+      }
+    },
     "Prediction": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "Przewidywanie"
+          }
+        }
+      }
+    },
+    "Previous stage": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poprzedni etap"
           }
         }
       }
@@ -711,6 +891,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Odśwież bibliotekę"
+          }
+        }
+      }
+    },
+    "Replay": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odtwarzanie"
+          }
+        }
+      }
+    },
+    "Replay of one recorded pass": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odtwarzanie jednego zapisanego przebiegu"
           }
         }
       }
@@ -796,12 +996,48 @@
         }
       }
     },
+    "Stage": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etap"
+          }
+        }
+      }
+    },
+    "Stage %lld of %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Stage %1$lld of %2$lld"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etap %1$lld z %2$lld"
+          }
+        }
+      }
+    },
     "Test accuracy %@": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "Dokładność testowa %@"
+          }
+        }
+      }
+    },
+    "That trace does not contain this input.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ten ślad nie zawiera tego wejścia."
           }
         }
       }
@@ -836,6 +1072,16 @@
         }
       }
     },
+    "The stages are shown in the order the trace records them. The model itself ran in a single call (see the model pass time); this replay only steps through its recorded values.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etapy są pokazane w kolejności zapisanej w śladzie. Sam model wykonał się w jednym wywołaniu (zob. czas przebiegu modelu); to odtwarzanie tylko przechodzi po jego zapisanych wartościach."
+          }
+        }
+      }
+    },
     "This export has no validation samples. Add them with:": {
       "localizations": {
         "pl": {
@@ -852,6 +1098,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ten ślad nie opisuje swoich warstw"
+          }
+        }
+      }
+    },
+    "This trace records no stages.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ten ślad nie zapisuje żadnych etapów."
           }
         }
       }
@@ -926,6 +1182,16 @@
         }
       }
     },
+    "Verification needs the export of this trace's model.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weryfikacja wymaga eksportu modelu tego śladu."
+          }
+        }
+      }
+    },
     "View": {
       "localizations": {
         "pl": {
@@ -946,6 +1212,16 @@
         }
       }
     },
+    "Write the NumPy reference trace for this sample with:": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisz ślad referencyjny NumPy dla tej próbki poleceniem:"
+          }
+        }
+      }
+    },
     "Wrong (label %lld)": {
       "localizations": {
         "pl": {
@@ -962,6 +1238,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "i softmax"
+          }
+        }
+      }
+    },
+    "bound": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ograniczenie"
           }
         }
       }
@@ -1026,12 +1312,62 @@
         }
       }
     },
+    "inputs": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wejścia"
+          }
+        }
+      }
+    },
+    "layer %lld": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "warstwa %lld"
+          }
+        }
+      }
+    },
+    "log scale: 1e-6 … 1": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "skala logarytmiczna: 1e-6 … 1"
+          }
+        }
+      }
+    },
+    "max |difference|": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "maks. |różnica|"
+          }
+        }
+      }
+    },
     "model input (%@)": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "wejście modelu (%@)"
+          }
+        }
+      }
+    },
+    "no separate duration recorded": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "brak osobno zapisanego czasu"
           }
         }
       }
@@ -1066,6 +1402,16 @@
         }
       }
     },
+    "outputs": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wyjścia"
+          }
+        }
+      }
+    },
     "parameter": {
       "localizations": {
         "pl": {
@@ -1082,6 +1428,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "parametr W%1$lld[:, %2$lld]"
+          }
+        }
+      }
+    },
+    "parameter, not stored in the trace": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "parametr, nie zapisany w śladzie"
           }
         }
       }
@@ -1106,6 +1462,16 @@
         }
       }
     },
+    "ratio": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "stosunek"
+          }
+        }
+      }
+    },
     "requested": {
       "extractionState": "manual",
       "localizations": {
@@ -1113,6 +1479,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "zażądane"
+          }
+        }
+      }
+    },
+    "share of the bound (log scale)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "część ograniczenia (skala log.)"
+          }
+        }
+      }
+    },
+    "then reload the library (⌘R).": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a potem przeładuj bibliotekę (⌘R)."
+          }
+        }
+      }
+    },
+    "unavailable: %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "niedostępne: %@"
+          }
+        }
+      }
+    },
+    "verify_trace recomputes every stage in float64 from the trace's own inputs and allows a rounding bound that grows with the backend's unit roundoff u: 2⁻¹¹ for float16 on the Neural Engine, 2⁻²⁴ for float32 in NumPy. The ratio is the share of that bound the stage used.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "verify_trace przelicza każdy etap w float64 z wejść zapisanych w samym śladzie i dopuszcza ograniczenie błędu zaokrągleń rosnące z jednostką zaokrąglenia u backendu: 2⁻¹¹ dla float16 na Neural Engine, 2⁻²⁴ dla float32 w NumPy. Stosunek to część tego ograniczenia, którą zużył etap."
           }
         }
       }
