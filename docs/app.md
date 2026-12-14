@@ -1,4 +1,4 @@
-# The macOS app (Phase 3A)
+# The macOS app (Phases 3A–3B)
 
 `apple/NeuralLab` is a SwiftUI app for macOS 15+ (Swift 6, Apple frameworks
 only, D27). It sits on top of the local package `apple/NNLabCore`. It reads
@@ -61,6 +61,56 @@ PYTHONPATH=src python -m nnlab.export.samples experiments/runs/<run_id>/exports/
 
 ![Validation sample the model gets wrong](images/app-validation-error.jpg)
 
+- **Network** (3B; Inference/Network switch in the header): one sample of the trace
+  drawn as the whole network.
+  - `a0` is shown as an image.
+  - Each layer's `z` (before ReLU) and `a` (after) are shown as grids in the
+    trace's own neuron order, followed by the logits and the softmax.
+  - Colours are scaled per block: blue negative, orange positive, black to
+    yellow for activations.
+  - Clicking a neuron selects it. Its 16 largest incoming contributions are then
+    drawn as lines, with width set by |contribution| and colour by sign.
+- **Neuron inspector** (3B), for the selected neuron:
+  - `z` and `a` (observed) and the bias (parameter);
+  - the residual `Σ contributions + b − z`, labelled derived: rounding only, or
+    float16 rounding for a Neural Engine trace;
+  - incoming weights and contributions as images (28×28 for the first layer,
+    otherwise the network's grid);
+  - the 8 largest contributions with input value, weight and contribution,
+    labelled *derived*;
+  - the neuron's `z` and `a` over the last 40 inferences of the session.
+
+![Network view in the app window: a drawn 3, neuron 43 of layer 1 selected](images/app-network-window.jpg)
+
+![Inspector for neuron 26 of layer 2, selected through its a2 cell](images/app-inspector-window.jpg)
+
+The full inspector, rendered offscreen at 900 points:
+
+![Network view and inspector for neuron 37 of layer 1](images/app-network-l1.jpg)
+
+![Output neuron 2 of a misclassified sample (label 8, prediction 2)](images/app-network-output.jpg)
+
+The first two images are window screenshots. The others, and
+`app-network-pl.jpg`, were rendered by the app itself with
+`ImageRenderer` (see *Offscreen rendering* below). The yellow bar in place of the
+"Clear selection" button is how controls appear in an offscreen render.
+
+### Derived values
+
+`NNLabCore.neuronContributions` equals `nnlab.inference.derived.neuron_contributions`
+bit for bit:
+
+```
+contribution[i] = a(l-1)[s, i] · Wl[i, j]   (float32, or float64 for float64 traces)
+residual = Σ contribution (float64, NumPy pairwise) + bl[j] − z_l[s, j]
+```
+
+The fixtures in `Tests/NNLabCoreTests/Fixtures/derived/` come from
+`make_derived.py`. They use a 200-140-9-3 model, so fan-ins below 8, up to 128
+and above 128 exercise every branch of NumPy's pairwise summation. The
+contributions need the parameters of the trace's model. For a trace file made
+with another model, the inspector shows only the observed values.
+
 ## Localisation (D32)
 
 English base strings are kept in `NeuralLab/Localizable.xcstrings` with a full
@@ -102,14 +152,31 @@ quits. The checks are those of `profile.json`:
 The result is written to `profile-app.json` next to `profile.json`. Results:
 [results/app-ane.md](results/app-ane.md).
 
+## Offscreen rendering
+
+When no window can be captured (for example while the screen is locked),
+automation mode renders the views to a PNG:
+
+```
+NeuralLab -automationExport <export> -automationRender <png> \
+  [-automationSample <i>] [-automationNeuron <layer>:<neuron>] [-automationMode network|lab]
+```
+
+It classifies up to 12 earlier samples so the history has content. It then
+classifies sample `i`, selects the neuron and renders the view at 900 points
+wide. The input comes from the validation samples, with the same code path as
+the user interface.
+
 ## Code
 
 | Where | What |
 |---|---|
 | `NNLabCore/Drawing.swift` | `DigitRasterizer` (`mnist-com-v1`), `centerOfMass` |
+| `NNLabCore/Derived.swift` | `neuronContributions`, `Contributions.ranked`, `layerValues` |
 | `NNLabCore/Library.swift` | `Library.scan`, `RunSummary`, `ExportSummary`, `ValidationSamples` (strict reader of `samples.json` + `samples.u8`) |
 | `NeuralLab/AppModel.swift` | `@Observable` state, the engine (loaded off the main thread), inference, trace saving, automation |
+| `NeuralLab/NetworkView.swift` | network canvas (layout, hit testing, connections), neuron inspector, contribution table, history chart |
 | `NeuralLab/*View.swift` | SwiftUI views; they display trace values and do not compute model values |
 
 The logic lives in `NNLabCore` and is covered by its unit tests
-(`DrawingTests`, `LibraryTests`).
+(`DrawingTests`, `LibraryTests`, `DerivedTests`).

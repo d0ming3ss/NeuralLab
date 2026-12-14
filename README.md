@@ -17,8 +17,9 @@ same traces; and a native macOS application that displays them.
 | 2D | MNIST: verified download, strict IDX reading, 55k/5k/10k split, train-only normalization, traces from raw pixels | done |
 | 2E | MNIST reference run: 784-128-64-10, test accuracy 0.9733 ([results](docs/results/mnist-reference.md)) | done |
 | 2F | Core ML export with parity, Swift `NNLabCore` (trace reader/writer, Neural Engine engine), Instruments evidence ([results](docs/results/mnist-ane.md)) | done |
-| 3A | SwiftUI app: library, inference lab (drawing, validation samples, trace files), evidence badge, trace saving, Polish localisation; the app process profiled on the Neural Engine ([app](docs/app.md), [results](docs/results/app-ane.md)) | done, awaiting acceptance |
-| 3B–3D | network view and neuron inspector, step replay and compare view, live training lab ([proposal](docs/proposals/phase-3-app.md)) | **not implemented** |
+| 3A | SwiftUI app: library, inference lab (drawing, validation samples, trace files), evidence badge, trace saving, Polish localisation; the app process profiled on the Neural Engine ([app](docs/app.md), [results](docs/results/app-ane.md)) | done |
+| 3B | network view (z and a of every layer from the trace), neuron inspector with derived contributions equal to Python bit for bit ([app](docs/app.md)) | done, awaiting acceptance |
+| 3C–3D | step replay and compare view, live training lab ([proposal](docs/proposals/phase-3-app.md)) | **not implemented** |
 
 The MNIST model runs on the Neural Engine from Swift and inside the app, profiled
 with Instruments in both cases, and its traces pass the Python verifier. Training runs only
@@ -126,8 +127,9 @@ open build/DerivedData/Build/Products/Debug/NeuralLab.app --args -runsFolder "$P
 ```
 
 Draw a digit or pick a validation sample. The app runs it on the Neural Engine
-and shows every recorded stage and the output. Save Trace writes a bundle that
-the Python verifier accepts. See [docs/app.md](docs/app.md).
+and shows every recorded stage and the output. The Network view shows every
+layer's recorded values. The neuron inspector shows which inputs drove a neuron.
+Save Trace writes a bundle that the Python verifier accepts. See [docs/app.md](docs/app.md).
 
 ![The app](docs/images/app-draw.jpg)
 

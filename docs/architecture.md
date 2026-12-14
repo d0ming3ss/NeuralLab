@@ -133,10 +133,17 @@ directories (`tests/test_boundaries.py`).
 - English and Polish strings live in a String Catalog (D32).
 - See [app.md](app.md).
 
+## Phase 3B
+
+- The network view and neuron inspector display observed trace values and
+  parameters as they are.
+- Contributions `a(l-1)·W` are computed in `NNLabCore/Derived.swift`. They are
+  labelled derived and are bit-identical to `nnlab.inference.derived`, which the
+  fixtures check.
+
 ## Planned, not implemented
 
-- Phase 3B–3D: network view and neuron inspector, step replay and compare view,
-  and the live training lab (it will read `events.jsonl`). No IPC and no PyTorch
-  backend (D23, D28).
+- Phase 3C–3D: step replay and compare view, and the live training lab (it will
+  read `events.jsonl`). No IPC and no PyTorch backend (D23, D28).
 - Inference stays ANE-first: Core ML on the Apple Neural Engine as the primary
   path, CPU as the control; NumPy stays the reference.

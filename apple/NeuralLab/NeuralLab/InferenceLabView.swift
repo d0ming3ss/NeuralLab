@@ -4,29 +4,36 @@ import SwiftUI
 
 struct InferenceLabView: View {
     @Environment(AppModel.self) private var model
-    @State private var row = 0
 
     var body: some View {
+        @Bindable var model = model
         VStack(spacing: 0) {
             HeaderBar()
             Divider()
             HStack(alignment: .top, spacing: 0) {
                 InputPanel()
-                    .frame(width: 320)
+                    .frame(width: model.detailMode == .network ? 250 : 320)
                     .padding(16)
                 Divider()
                 ScrollView {
                     VStack(alignment: .leading, spacing: 20) {
                         if let trace = model.trace {
                             let rows = trace.tensors["input"]?.shape?.first ?? 1
+                            let row = min(model.traceRow, max(rows - 1, 0))
                             if rows > 1 {
-                                Stepper(value: $row, in: 0...(rows - 1)) {
+                                Stepper(value: $model.traceRow, in: 0...(rows - 1)) {
                                     Text("Sample \(row + 1) of \(rows) in this trace")
                                 }
                                 .frame(maxWidth: 320)
                             }
-                            PipelineSection(trace: trace, row: min(row, rows - 1))
-                            OutputSection(trace: trace, row: min(row, rows - 1))
+                            switch model.detailMode {
+                            case .lab:
+                                PipelineSection(trace: trace, row: row)
+                                OutputSection(trace: trace, row: row)
+                            case .network:
+                                NetworkView(trace: trace, row: row)
+                                TraceFooter(trace: trace)
+                            }
                         } else {
                             ContentUnavailableView("No inference yet", systemImage: "scribble.variable",
                                                    description: Text("Draw a digit or pick a validation sample."))
@@ -37,7 +44,6 @@ struct InferenceLabView: View {
                 }
             }
         }
-        .onChange(of: model.trace?.traceId) { row = 0 }
     }
 }
 
@@ -45,6 +51,7 @@ struct HeaderBar: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
+        @Bindable var model = model
         HStack(spacing: 14) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(verbatim: model.run?.name ?? "—").font(.headline)
@@ -54,6 +61,14 @@ struct HeaderBar: View {
                         .textSelection(.enabled)
                 }
             }
+            Spacer()
+            Picker("View", selection: $model.detailMode) {
+                Label("Inference", systemImage: "waveform.path.ecg").tag(AppModel.DetailMode.lab)
+                Label("Network", systemImage: "point.3.connected.trianglepath.dotted").tag(AppModel.DetailMode.network)
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            .fixedSize()
             Spacer()
             if let evidence = model.trace?.backend["device_evidence"] ?? model.engine?.evidence {
                 EvidenceBadge(level: evidence["level"]?.stringValue ?? "?", detail: evidence["detail"]?.stringValue ?? "")

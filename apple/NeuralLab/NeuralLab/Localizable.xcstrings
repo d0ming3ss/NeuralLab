@@ -91,7 +91,28 @@
         }
       }
     },
+    "Clear selection": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyczyść wybór"
+          }
+        }
+      }
+    },
+    "Click a cell of z or a to inspect that neuron.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kliknij komórkę z lub a, aby zbadać ten neuron."
+          }
+        }
+      }
+    },
     "Completed": {
+      "extractionState": "manual",
       "localizations": {
         "pl": {
           "stringUnit": {
@@ -99,8 +120,47 @@
             "value": "Zakończony"
           }
         }
-      },
-      "extractionState": "manual"
+      }
+    },
+    "Contribution": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wkład"
+          }
+        }
+      }
+    },
+    "Contributions": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wkłady"
+          }
+        }
+      }
+    },
+    "Contributions are not available: %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wkłady są niedostępne: %@"
+          }
+        }
+      }
+    },
+    "Contributions need the export of this trace's model.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wkłady wymagają eksportu modelu, którym wykonano ten ślad."
+          }
+        }
+      }
     },
     "Correct (label %lld)": {
       "localizations": {
@@ -133,6 +193,7 @@
       }
     },
     "Crashed": {
+      "extractionState": "manual",
       "localizations": {
         "pl": {
           "stringUnit": {
@@ -140,8 +201,7 @@
             "value": "Przerwany awaryjnie"
           }
         }
-      },
-      "extractionState": "manual"
+      }
     },
     "Draw": {
       "localizations": {
@@ -183,6 +243,16 @@
         }
       }
     },
+    "Every cell is a value recorded in the trace (z before ReLU, a after). Colours are scaled per block: blue negative, orange positive, yellow for activations. Click a neuron to inspect it.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Każda komórka to wartość zapisana w śladzie (z przed ReLU, a po). Kolory są skalowane osobno w każdym bloku: niebieski ujemne, pomarańczowy dodatnie, żółty aktywacje. Kliknij neuron, aby go zbadać."
+          }
+        }
+      }
+    },
     "Every image shows the trace's own values; only the grey scale (black = min, white = max of the image) is chosen for display. a0 is the input as the float16 program received it.": {
       "localizations": {
         "pl": {
@@ -214,6 +284,7 @@
       }
     },
     "Failed": {
+      "extractionState": "manual",
       "localizations": {
         "pl": {
           "stringUnit": {
@@ -221,8 +292,7 @@
             "value": "Nieudany"
           }
         }
-      },
-      "extractionState": "manual"
+      }
     },
     "From pixels to the model input": {
       "localizations": {
@@ -230,6 +300,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Od pikseli do wejścia modelu"
+          }
+        }
+      }
+    },
+    "Incoming weights": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wagi wejściowe"
+          }
+        }
+      }
+    },
+    "Inference": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wnioskowanie"
           }
         }
       }
@@ -265,6 +355,7 @@
       }
     },
     "Interrupted": {
+      "extractionState": "manual",
       "localizations": {
         "pl": {
           "stringUnit": {
@@ -272,8 +363,17 @@
             "value": "Przerwany"
           }
         }
-      },
-      "extractionState": "manual"
+      }
+    },
+    "L%lld (%lld)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L%1$lld (%2$lld)"
+          }
+        }
+      }
     },
     "Label %lld": {
       "localizations": {
@@ -281,6 +381,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Etykieta %lld"
+          }
+        }
+      }
+    },
+    "Largest contributions": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Największe wkłady"
+          }
+        }
+      }
+    },
+    "Last %lld inferences": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ostatnie wnioskowania: %lld"
+          }
+        }
+      }
+    },
+    "Layer %lld · neuron %lld": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warstwa %1$lld · neuron %2$lld"
           }
         }
       }
@@ -311,6 +441,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Przebieg modelu %1$@ µs · preprocessing %2$@ µs · postprocessing %3$@ µs"
+          }
+        }
+      }
+    },
+    "Network": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sieć"
           }
         }
       }
@@ -365,6 +505,16 @@
         }
       }
     },
+    "No inferences yet in this session.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W tej sesji nie było jeszcze wnioskowań."
+          }
+        }
+      }
+    },
     "No misclassified validation sample found.": {
       "localizations": {
         "pl": {
@@ -381,6 +531,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Brak eksportu modelu"
+          }
+        }
+      }
+    },
+    "No neuron selected": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie wybrano neuronu"
           }
         }
       }
@@ -465,6 +625,16 @@
         }
       }
     },
+    "Output neuron %lld (class %lld)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neuron wyjściowy %1$lld (klasa %2$lld)"
+          }
+        }
+      }
+    },
     "Parity: %lld val · %lld failures · %lld agree": {
       "localizations": {
         "pl": {
@@ -525,6 +695,16 @@
         }
       }
     },
+    "ReLU": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ReLU"
+          }
+        }
+      }
+    },
     "Reload Library": {
       "localizations": {
         "pl": {
@@ -536,6 +716,7 @@
       }
     },
     "Running": {
+      "extractionState": "manual",
       "localizations": {
         "pl": {
           "stringUnit": {
@@ -543,8 +724,7 @@
             "value": "Trwa"
           }
         }
-      },
-      "extractionState": "manual"
+      }
     },
     "Runs on the Neural Engine (profiled)": {
       "localizations": {
@@ -592,6 +772,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zapisano w %@"
+          }
+        }
+      }
+    },
+    "Series": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seria"
           }
         }
       }
@@ -656,6 +846,16 @@
         }
       }
     },
+    "This trace does not describe its layers": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ten ślad nie opisuje swoich warstw"
+          }
+        }
+      }
+    },
     "Trace file": {
       "localizations": {
         "pl": {
@@ -706,6 +906,46 @@
         }
       }
     },
+    "Value": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wartość"
+          }
+        }
+      }
+    },
+    "Values recorded in the traces of this session (first sample of each trace, same model).": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wartości zapisane w śladach tej sesji (pierwsza próbka każdego śladu, ten sam model)."
+          }
+        }
+      }
+    },
+    "View": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widok"
+          }
+        }
+      }
+    },
+    "Weight": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waga"
+          }
+        }
+      }
+    },
     "Wrong (label %lld)": {
       "localizations": {
         "pl": {
@@ -716,12 +956,132 @@
         }
       }
     },
+    "and softmax": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "i softmax"
+          }
+        }
+      }
+    },
+    "contribution[i] = %@[i] · W%lld[i, %lld]; their sum plus the bias reproduces z up to rounding.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wkład[i] = %1$@[i] · W%2$lld[i, %3$lld]; ich suma plus bias odtwarza z z dokładnością do zaokrągleń."
+          }
+        }
+      }
+    },
+    "derived": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pochodne"
+          }
+        }
+      }
+    },
+    "derived · float16 rounding on the device": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pochodne · zaokrąglenia float16 na urządzeniu"
+          }
+        }
+      }
+    },
+    "derived · rounding only": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pochodne · tylko zaokrąglenia"
+          }
+        }
+      }
+    },
+    "derived: a%lld · W": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pochodne: a%lld · W"
+          }
+        }
+      }
+    },
+    "input (%lld)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wejście (%lld)"
+          }
+        }
+      }
+    },
     "model input (%@)": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "wejście modelu (%@)"
+          }
+        }
+      }
+    },
+    "observed": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zaobserwowane"
+          }
+        }
+      }
+    },
+    "observed · inactive (ReLU cut z ≤ 0)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zaobserwowane · nieaktywny (ReLU obcięło z ≤ 0)"
+          }
+        }
+      }
+    },
+    "oldest → newest": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "od najstarszych do najnowszych"
+          }
+        }
+      }
+    },
+    "parameter": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "parametr"
+          }
+        }
+      }
+    },
+    "parameter W%lld[:, %lld]": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "parametr W%1$lld[:, %2$lld]"
           }
         }
       }
@@ -747,6 +1107,7 @@
       }
     },
     "requested": {
+      "extractionState": "manual",
       "localizations": {
         "pl": {
           "stringUnit": {
@@ -754,8 +1115,27 @@
             "value": "zażądane"
           }
         }
-      },
-      "extractionState": "manual"
+      }
+    },
+    "z%lld logits": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "z%lld logity"
+          }
+        }
+      }
+    },
+    "Σ positive %@ · Σ negative %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Σ dodatnich %1$@ · Σ ujemnych %2$@"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

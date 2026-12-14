@@ -2,6 +2,7 @@ import AppKit
 import Foundation
 import NNLabCore
 import Observation
+import SwiftUI
 
 /// The app's state: the library folder, the selected export and its engine, and the
 /// most recent traces. Inference runs off the main actor; drawing updates coalesce so
@@ -20,6 +21,10 @@ final class AppModel {
         case drawing, sample, traceFile
     }
 
+    enum DetailMode: Hashable {
+        case lab, network
+    }
+
     private(set) var runsRoot: URL?
     private(set) var runs: [RunSummary] = []
     var selectedExport: ExportSummary? {
@@ -27,6 +32,10 @@ final class AppModel {
     }
     private(set) var engineState: EngineState = .none
     var inputSource: InputSource = .drawing
+    var detailMode: DetailMode = .lab
+    /// The sample (row) of the trace on screen; traces from files can hold a batch.
+    var traceRow = 0
+    var selectedNeuron: NeuronRef?
 
     /// The trace on screen and the label of its input, if known.
     private(set) var trace: InferenceTrace?
@@ -213,6 +222,7 @@ final class AppModel {
     }
 
     private func show(_ result: InferenceTrace, label: Int?, origin: String) {
+        if trace?.traceId != result.traceId { traceRow = 0 }
         trace = result
         traceLabel = label
         traceOrigin = origin
@@ -274,6 +284,10 @@ final class AppModel {
                 FileHandle.standardError.write(Data("automation: the export could not be loaded or has no samples\n".utf8))
                 exit(1)
             }
+            if let output = defaults.string(forKey: "automationRender") {
+                await renderForAutomation(to: URL(fileURLWithPath: output), samples: samples)
+                exit(0)
+            }
             let deadline = Date().addingTimeInterval(seconds)
             var calls = 0, correct = 0
             while Date() < deadline {
@@ -289,5 +303,52 @@ final class AppModel {
             fflush(stdout)
             exit(0)
         }
+    }
+
+    /// With `-automationRender <png>`: classifies validation sample `-automationSample`
+    /// (default 0), selects `-automationNeuron layer:neuron` if given, and renders the
+    /// network view (`-automationMode network`, default) or the inference output offscreen.
+    /// Used to check the views when no window can be captured.
+    private func renderForAutomation(to output: URL, samples: ValidationSamples) async {
+        let defaults = UserDefaults.standard
+        let index = min(max(defaults.integer(forKey: "automationSample"), 0), samples.count - 1)
+        // Fill the history with a few earlier samples first.
+        for k in stride(from: max(index - 12, 0), to: index, by: 1) {
+            guard let input = try? samples.input(k) else { continue }
+            await run(input: input, source: samples.source(k), label: samples.labels[k], origin: "automation")
+        }
+        sampleIndex = index
+        guard let input = try? samples.input(index) else { exit(1) }
+        await run(input: input, source: samples.source(index), label: samples.labels[index],
+                  origin: String(localized: "Validation sample \(index)"))
+        if let spec = defaults.string(forKey: "automationNeuron") {
+            let parts = spec.split(separator: ":").compactMap { Int($0) }
+            if parts.count == 2 { selectedNeuron = NeuronRef(layer: parts[0], neuron: parts[1]) }
+        }
+        guard let trace else { exit(1) }
+        let network = defaults.string(forKey: "automationMode") != "lab"
+        let content = VStack(alignment: .leading, spacing: 20) {
+            if network {
+                NetworkView(trace: trace, row: 0)
+            } else {
+                PipelineSection(trace: trace, row: 0)
+                OutputSection(trace: trace, row: 0)
+            }
+        }
+        .padding(20)
+        .frame(width: 900)
+        .background(Color(nsColor: .windowBackgroundColor))
+        .environment(self)
+        .environment(\.colorScheme, .dark)
+        let renderer = ImageRenderer(content: content)
+        renderer.scale = 2
+        guard let image = renderer.nsImage, let tiff = image.tiffRepresentation,
+              let png = NSBitmapImageRep(data: tiff)?.representation(using: .png, properties: [:]) else {
+            FileHandle.standardError.write(Data("automation: rendering failed\n".utf8))
+            exit(1)
+        }
+        do { try png.write(to: output) } catch { exit(1) }
+        print("{\"rendered\":\"\(output.path)\",\"prediction\":\(trace.predictedClass ?? -1),\"label\":\(samples.labels[index])}")
+        fflush(stdout)
     }
 }

@@ -7,6 +7,8 @@ The Swift side of Neural Network Lab (macOS 15+, Swift 6):
 - model exports from `python -m nnlab.export`, verified on opening;
 - `CoreMLEngine`, which runs an export's `trace` function on the Apple Neural
   Engine and records every layer's real values as a trace, with device evidence;
+- `neuronContributions` (derived per-input contributions, bit-identical to
+  `nnlab.inference.derived`);
 - `DigitRasterizer` (`mnist-com-v1`) for drawn digits, and `Library`, which
   scans run folders and reads an export's validation samples. Both are used by
   the app in `apple/NeuralLab`.
@@ -20,4 +22,5 @@ swift test
 ```
 
 See [docs/export.md](../../docs/export.md). The test fixtures are regenerated
-with `Tests/NNLabCoreTests/Fixtures/make_fixtures.py`.
+with `Tests/NNLabCoreTests/Fixtures/make_fixtures.py`, and the derived-value
+fixtures with `make_derived.py`.
