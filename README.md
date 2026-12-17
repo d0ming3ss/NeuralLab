@@ -22,7 +22,7 @@ same traces; and a native macOS application that displays them.
 | 3C | step replay over the trace's stage list; compare view with a Swift port of `verify_trace` that agrees with Python ([app](docs/app.md)) | done |
 | 3D | training lab: charts, epochs, sessions and checkpoints from `events.jsonl`, followed live; strict reader equal to Python's ([app](docs/app.md)) | done |
 | 4A | training-step traces: K optimizer steps value by value (forward, loss, backprop, gradients, Adam state, update), recorder that proves it mirrors the backend, float64 verification, replay bit for bit ([learning](docs/learning.md)) | done |
-| 4B | Swift reader and verifier for step traces | planned |
+| 4B | Swift reader and float64 verifier for step traces (`nnlab-trace step-verify`), the same verdicts as Python on real traces and 600 mutations ([learning](docs/learning.md#swift-4b)) | done |
 | 4C | Learning view in the app | planned |
 
 The MNIST model runs on the Neural Engine from Swift and inside the app, profiled

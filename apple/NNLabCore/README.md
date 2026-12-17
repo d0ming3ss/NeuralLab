@@ -11,7 +11,10 @@ The Swift side of Neural Network Lab (macOS 15+, Swift 6):
   `nnlab.inference.derived`);
 - `DigitRasterizer` (`mnist-com-v1`) for drawn digits, and `Library`, which
   scans run folders and reads an export's validation samples. Both are used by
-  the app in `apple/NeuralLab`.
+  the app in `apple/NeuralLab`;
+- training-step traces (Phase 4B): `StepTraceBundle`, a strict reader equal to
+  `nnlab.learning.bundle`, and `verifyStepTrace`, the float64 checks of
+  `nnlab.learning.verify` with the same verdicts.
 
 ```bash
 swift build -c release
@@ -21,8 +24,10 @@ swift test
 .build/release/nnlab-trace bench <export> <seconds> [cpuAndNeuralEngine|cpuOnly]
 .build/release/nnlab-trace verify <export> <bundle>...
 .build/release/nnlab-trace events <events.jsonl>...
+.build/release/nnlab-trace step-verify <step trace bundle>...
 ```
 
 See [docs/export.md](../../docs/export.md). The test fixtures are regenerated
-with `Tests/NNLabCoreTests/Fixtures/make_fixtures.py`, and the derived-value
-fixtures with `make_derived.py`.
+with `Tests/NNLabCoreTests/Fixtures/make_fixtures.py`, the derived-value
+fixtures with `make_derived.py`, and the training-step trace fixtures with
+`make_steptrace.py` ([docs/learning.md](../../docs/learning.md)).

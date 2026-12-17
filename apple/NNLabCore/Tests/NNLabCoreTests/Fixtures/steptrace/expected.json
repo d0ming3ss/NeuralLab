@@ -1,0 +1,1510 @@
+{
+ "adam-init": {
+  "checks": [
+   {
+    "bound": 2.0371128832271655e-06,
+    "max_error": 1.9338656631617823e-07,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.L1.linear"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.L1.relu"
+   },
+   {
+    "bound": 1.3482039732502753e-06,
+    "max_error": 8.108391114092228e-08,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.L2.linear"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.L2.relu"
+   },
+   {
+    "bound": 7.275383834983147e-07,
+    "max_error": 8.64538947098481e-08,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.L3.linear"
+   },
+   {
+    "bound": 2.8041828642708954e-06,
+    "max_error": 2.6843521849784224e-08,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.loss"
+   },
+   {
+    "bound": 2.344436166290818e-06,
+    "max_error": 9.756134566885066e-08,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.loss.per_sample"
+   },
+   {
+    "bound": 3.973642985026042e-07,
+    "max_error": 7.435807997113741e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.dlogits"
+   },
+   {
+    "bound": 7.88538382210974e-08,
+    "max_error": 1.1203989069841214e-08,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.D2"
+   },
+   {
+    "bound": 7.919786722288e-08,
+    "max_error": 4.9217971365145274e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.D1"
+   },
+   {
+    "bound": 1.8698287725673617e-07,
+    "max_error": 1.2196215759541218e-08,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.dW1"
+   },
+   {
+    "bound": 1.1690921543308717e-07,
+    "max_error": 7.450580596923828e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.db1"
+   },
+   {
+    "bound": 5.608609527213388e-07,
+    "max_error": 6.204599412029665e-08,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.dW2"
+   },
+   {
+    "bound": 2.9012659631225044e-07,
+    "max_error": 7.450580596923828e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.db2"
+   },
+   {
+    "bound": 4.967401360728536e-07,
+    "max_error": 4.1357500757399634e-08,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.dW3"
+   },
+   {
+    "bound": 3.2763011849741775e-07,
+    "max_error": 2.2351741790771484e-08,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.db3"
+   },
+   {
+    "bound": 0.001,
+    "max_error": 2.354055377269495e-07,
+    "note": "14 entries",
+    "passed": true,
+    "stage": "step 1.gradcheck.W1"
+   },
+   {
+    "bound": 0.001,
+    "max_error": 1.283509083374319e-07,
+    "note": "6 entries",
+    "passed": true,
+    "stage": "step 1.gradcheck.b1"
+   },
+   {
+    "bound": 0.001,
+    "max_error": 2.197245045534267e-06,
+    "note": "12 entries",
+    "passed": true,
+    "stage": "step 1.gradcheck.W2"
+   },
+   {
+    "bound": 0.001,
+    "max_error": 1.232448759430162e-06,
+    "note": "4 entries",
+    "passed": true,
+    "stage": "step 1.gradcheck.b2"
+   },
+   {
+    "bound": 0.001,
+    "max_error": 1.6112779072649014e-07,
+    "note": "11 entries",
+    "passed": true,
+    "stage": "step 1.gradcheck.W3"
+   },
+   {
+    "bound": 0.001,
+    "max_error": 1.9982594529181706e-07,
+    "note": "3 entries",
+    "passed": true,
+    "stage": "step 1.gradcheck.b3"
+   },
+   {
+    "bound": 8.904530091058403e-09,
+    "max_error": 1.4901161277114383e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.adam.m.W1"
+   },
+   {
+    "bound": 4.988536743320753e-11,
+    "max_error": 1.0157242939529826e-11,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.adam.v.W1"
+   },
+   {
+    "bound": 1.6543841055704127e-07,
+    "max_error": 1.9488768709940985e-08,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.adam.W1"
+   },
+   {
+    "bound": 5.845457806685771e-09,
+    "max_error": 3.7252903539730653e-10,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.adam.m.b1"
+   },
+   {
+    "bound": 2.1497513175255563e-11,
+    "max_error": 4.586691866158982e-12,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.adam.v.b1"
+   },
+   {
+    "bound": 2.1457670676651873e-08,
+    "max_error": 1.5187648257086739e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.adam.b1"
+   },
+   {
+    "bound": 2.8043032784808013e-08,
+    "max_error": 1.4901161277114383e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.adam.m.W2"
+   },
+   {
+    "bound": 4.947674531489548e-10,
+    "max_error": 6.665992085576333e-11,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.adam.v.W2"
+   },
+   {
+    "bound": 1.197881463580337e-07,
+    "max_error": 1.8421617342667673e-08,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.adam.W2"
+   },
+   {
+    "bound": 9.628978148157328e-09,
+    "max_error": 1.4901161277114383e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.adam.m.b2"
+   },
+   {
+    "bound": 5.833263111902579e-11,
+    "max_error": 2.031019043268259e-12,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.adam.v.b2"
+   },
+   {
+    "bound": 2.1457672416066925e-08,
+    "max_error": 8.14263982629182e-10,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.adam.b2"
+   },
+   {
+    "bound": 2.3154508710376827e-08,
+    "max_error": 2.9802322554228766e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.adam.m.W3"
+   },
+   {
+    "bound": 3.373046318197377e-10,
+    "max_error": 7.135234558145603e-11,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.adam.v.W3"
+   },
+   {
+    "bound": 2.2755322844674816e-07,
+    "max_error": 1.826847906283291e-08,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.adam.W3"
+   },
+   {
+    "bound": 1.1347431438935015e-08,
+    "max_error": 2.2351741915671575e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.adam.m.b3"
+   },
+   {
+    "bound": 8.101143003193523e-11,
+    "max_error": 1.9880896733569242e-11,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.adam.v.b3"
+   },
+   {
+    "bound": 2.1457672536897214e-08,
+    "max_error": 1.154512069279079e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.adam.b3"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.delta.W1"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.delta.b1"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.delta.W2"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.delta.b2"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.delta.W3"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.delta.b3"
+   },
+   {
+    "bound": 1.5954449769041364e-05,
+    "max_error": 5.998398644457836e-08,
+    "note": "measured tolerance, not a rounding bound",
+    "passed": true,
+    "stage": "step 1.loss_after"
+   },
+   {
+    "bound": 2.252069353202815e-06,
+    "max_error": 2.308194630984417e-07,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.L1.linear"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.L1.relu"
+   },
+   {
+    "bound": 1.8631568527720718e-06,
+    "max_error": 9.404994560924251e-08,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.L2.linear"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.L2.relu"
+   },
+   {
+    "bound": 7.17128322907226e-07,
+    "max_error": 5.214617360138618e-08,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.L3.linear"
+   },
+   {
+    "bound": 2.607171374541876e-06,
+    "max_error": 4.180458201830106e-10,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.loss"
+   },
+   {
+    "bound": 2.271644628198444e-06,
+    "max_error": 8.931759931662953e-08,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.loss.per_sample"
+   },
+   {
+    "bound": 3.973642985026042e-07,
+    "max_error": 8.72849675870313e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.dlogits"
+   },
+   {
+    "bound": 9.133751554188357e-08,
+    "max_error": 3.3597751247782526e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.D2"
+   },
+   {
+    "bound": 3.266025072382884e-08,
+    "max_error": 5.207115627570147e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.D1"
+   },
+   {
+    "bound": 1.705428973643659e-07,
+    "max_error": 8.970211684555807e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.dW1"
+   },
+   {
+    "bound": 1.0233585440490554e-07,
+    "max_error": 3.725290298461914e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.db1"
+   },
+   {
+    "bound": 4.30628011211237e-07,
+    "max_error": 2.6415662546241947e-08,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.dW2"
+   },
+   {
+    "bound": 2.885646023659849e-07,
+    "max_error": 2.0954757928848267e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.db2"
+   },
+   {
+    "bound": 3.421549577421765e-07,
+    "max_error": 2.3555389638829638e-08,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.dW3"
+   },
+   {
+    "bound": 2.9338168650747107e-07,
+    "max_error": 1.862645149230957e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.db3"
+   },
+   {
+    "bound": 0.001,
+    "max_error": 2.0261989800202655e-07,
+    "note": "14 entries",
+    "passed": true,
+    "stage": "step 2.gradcheck.W1"
+   },
+   {
+    "bound": 0.001,
+    "max_error": 3.827024006084104e-07,
+    "note": "6 entries",
+    "passed": true,
+    "stage": "step 2.gradcheck.b1"
+   },
+   {
+    "bound": 0.001,
+    "max_error": 1.279960668023478e-06,
+    "note": "13 entries",
+    "passed": true,
+    "stage": "step 2.gradcheck.W2"
+   },
+   {
+    "bound": 0.001,
+    "max_error": 1.8430180371723153e-07,
+    "note": "4 entries",
+    "passed": true,
+    "stage": "step 2.gradcheck.b2"
+   },
+   {
+    "bound": 0.001,
+    "max_error": 3.2366903451082665e-07,
+    "note": "11 entries",
+    "passed": true,
+    "stage": "step 2.gradcheck.W3"
+   },
+   {
+    "bound": 0.001,
+    "max_error": 5.679435444300669e-07,
+    "note": "3 entries",
+    "passed": true,
+    "stage": "step 2.gradcheck.b3"
+   },
+   {
+    "bound": 9.758856789332526e-09,
+    "max_error": 3.3527612700035014e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.adam.m.W1"
+   },
+   {
+    "bound": 5.005904939107814e-11,
+    "max_error": 1.1018589605180443e-11,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.adam.v.W1"
+   },
+   {
+    "bound": 1.5426324728144245e-07,
+    "max_error": 5.389562152124938e-08,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.adam.W1"
+   },
+   {
+    "bound": 1.0377702297503787e-08,
+    "max_error": 5.587935426876189e-10,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.adam.m.b1"
+   },
+   {
+    "bound": 3.794801905633481e-11,
+    "max_error": 3.9563365943269015e-12,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.adam.v.b1"
+   },
+   {
+    "bound": 2.3720411968891907e-08,
+    "max_error": 3.2359480095500714e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.adam.b1"
+   },
+   {
+    "bound": 3.722371104686317e-08,
+    "max_error": 2.980232227667301e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.adam.m.W2"
+   },
+   {
+    "bound": 5.846430466732231e-10,
+    "max_error": 1.2195531910730306e-11,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.adam.v.W2"
+   },
+   {
+    "bound": 1.1509254900497596e-07,
+    "max_error": 2.6726360125017834e-08,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.adam.W2"
+   },
+   {
+    "bound": 9.653907007134421e-09,
+    "max_error": 6.51925803271669e-10,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.adam.m.b2"
+   },
+   {
+    "bound": 5.888821860861458e-11,
+    "max_error": 3.885023867281762e-12,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.adam.v.b2"
+   },
+   {
+    "bound": 2.114111348651016e-08,
+    "max_error": 2.0815959789199923e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.adam.b2"
+   },
+   {
+    "bound": 2.625212260909393e-08,
+    "max_error": 5.960464483090178e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.adam.m.W3"
+   },
+   {
+    "bound": 3.369801815846223e-10,
+    "max_error": 5.304114829643436e-11,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.adam.v.W3"
+   },
+   {
+    "bound": 2.1966254710348527e-07,
+    "max_error": 3.30159745098868e-08,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.adam.W3"
+   },
+   {
+    "bound": 1.3318038227794204e-08,
+    "max_error": 3.3527612700035014e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.adam.m.b3"
+   },
+   {
+    "bound": 8.699740142526353e-11,
+    "max_error": 7.401830016962041e-12,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.adam.v.b3"
+   },
+   {
+    "bound": 1.7623806105439942e-08,
+    "max_error": 6.075271397065762e-10,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.adam.b3"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.delta.W1"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.delta.b1"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.delta.W2"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.delta.b2"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.delta.W3"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.delta.b3"
+   },
+   {
+    "bound": 1.3599884992212927e-05,
+    "max_error": 7.099202536942073e-08,
+    "note": "measured tolerance, not a rounding bound",
+    "passed": true,
+    "stage": "step 2.loss_after"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "state before equals the previous step's state after",
+    "passed": true,
+    "stage": "step 2.chain"
+   },
+   {
+    "bound": 1.9849020786475757e-06,
+    "max_error": 3.398408683352727e-07,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.L1.linear"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.L1.relu"
+   },
+   {
+    "bound": 7.183598647776978e-07,
+    "max_error": 5.330044006157664e-08,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.L2.linear"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.L2.relu"
+   },
+   {
+    "bound": 5.10630847011142e-07,
+    "max_error": 6.326456514216261e-08,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.L3.linear"
+   },
+   {
+    "bound": 2.5562527641063164e-06,
+    "max_error": 9.192997985074669e-08,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.loss"
+   },
+   {
+    "bound": 2.1495958358890483e-06,
+    "max_error": 6.268833585565403e-08,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.loss.per_sample"
+   },
+   {
+    "bound": 3.973642985026042e-07,
+    "max_error": 5.533359298537377e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.dlogits"
+   },
+   {
+    "bound": 8.530102425837533e-08,
+    "max_error": 5.7469462522163894e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.D2"
+   },
+   {
+    "bound": 6.396932312613918e-08,
+    "max_error": 6.597050350443112e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.D1"
+   },
+   {
+    "bound": 1.9137927628036767e-07,
+    "max_error": 1.4183684449164957e-08,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.dW1"
+   },
+   {
+    "bound": 1.1705354005421569e-07,
+    "max_error": 9.313225746154785e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.db1"
+   },
+   {
+    "bound": 2.2117774023901764e-07,
+    "max_error": 1.7905837035314676e-08,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.dW2"
+   },
+   {
+    "bound": 2.2155176266442644e-07,
+    "max_error": 3.3527612686157227e-08,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.db2"
+   },
+   {
+    "bound": 2.2015502418503512e-07,
+    "max_error": 3.1555464130583744e-08,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.dW3"
+   },
+   {
+    "bound": 2.9605215074272113e-07,
+    "max_error": 1.862645149230957e-08,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.db3"
+   },
+   {
+    "bound": 0.001,
+    "max_error": 1.4467387619451534e-06,
+    "note": "15 entries",
+    "passed": true,
+    "stage": "step 3.gradcheck.W1"
+   },
+   {
+    "bound": 0.001,
+    "max_error": 9.870498690357678e-08,
+    "note": "6 entries",
+    "passed": true,
+    "stage": "step 3.gradcheck.b1"
+   },
+   {
+    "bound": 0.001,
+    "max_error": 1.4478174033849556e-07,
+    "note": "12 entries",
+    "passed": true,
+    "stage": "step 3.gradcheck.W2"
+   },
+   {
+    "bound": 0.001,
+    "max_error": 8.681920081054427e-08,
+    "note": "4 entries",
+    "passed": true,
+    "stage": "step 3.gradcheck.b2"
+   },
+   {
+    "bound": 0.001,
+    "max_error": 6.94866846028881e-07,
+    "note": "11 entries",
+    "passed": true,
+    "stage": "step 3.gradcheck.W3"
+   },
+   {
+    "bound": 0.001,
+    "max_error": 6.312936227550335e-08,
+    "note": "3 entries",
+    "passed": true,
+    "stage": "step 3.gradcheck.b3"
+   },
+   {
+    "bound": 1.835193046417771e-08,
+    "max_error": 2.980232227667301e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.adam.m.W1"
+   },
+   {
+    "bound": 9.116923991253181e-11,
+    "max_error": 6.18272411891628e-12,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.adam.v.W1"
+   },
+   {
+    "bound": 1.5094622343272988e-07,
+    "max_error": 5.886482590256037e-08,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.adam.W1"
+   },
+   {
+    "bound": 1.51926064617669e-08,
+    "max_error": 1.2107193511634584e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.adam.m.b1"
+   },
+   {
+    "bound": 5.946069802081402e-11,
+    "max_error": 3.4612464532967485e-12,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.adam.v.b1"
+   },
+   {
+    "bound": 2.6176364241927078e-08,
+    "max_error": 1.8054020639590718e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.adam.b1"
+   },
+   {
+    "bound": 4.4560221468259445e-08,
+    "max_error": 4.470348369256527e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.adam.m.W2"
+   },
+   {
+    "bound": 6.61002198204612e-10,
+    "max_error": 1.530315917389058e-10,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.adam.v.W2"
+   },
+   {
+    "bound": 1.134263491848045e-07,
+    "max_error": 2.8930758455558703e-08,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.adam.W2"
+   },
+   {
+    "bound": 1.9766099956797232e-08,
+    "max_error": 1.6763806315323038e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.adam.m.b2"
+   },
+   {
+    "bound": 1.3603358463940174e-10,
+    "max_error": 1.6784368382996573e-11,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.adam.v.b2"
+   },
+   {
+    "bound": 2.3855631945631176e-08,
+    "max_error": 1.5251218447864812e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.adam.b2"
+   },
+   {
+    "bound": 3.212141663766488e-08,
+    "max_error": 4.470348369256527e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.adam.m.W3"
+   },
+   {
+    "bound": 3.3677859797865913e-10,
+    "max_error": 3.873576210223356e-11,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.adam.v.W3"
+   },
+   {
+    "bound": 2.130869750268722e-07,
+    "max_error": 5.7119998952970263e-08,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.adam.W3"
+   },
+   {
+    "bound": 1.999098477867278e-08,
+    "max_error": 1.1175870992530257e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.adam.m.b3"
+   },
+   {
+    "bound": 1.4479936836158541e-10,
+    "max_error": 3.4833501209342865e-11,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.adam.v.b3"
+   },
+   {
+    "bound": 2.2140197545642678e-08,
+    "max_error": 1.4888539984214688e-09,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.adam.b3"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.delta.W1"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.delta.b1"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.delta.W2"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.delta.b2"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.delta.W3"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 3.delta.b3"
+   },
+   {
+    "bound": 1.346517565678421e-05,
+    "max_error": 2.8122100204086564e-09,
+    "note": "measured tolerance, not a rounding bound",
+    "passed": true,
+    "stage": "step 3.loss_after"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "state before equals the previous step's state after",
+    "passed": true,
+    "stage": "step 3.chain"
+   }
+  ],
+  "trace_id": "cbfc9ce1f1e847aeb9486fd2620d8847"
+ },
+ "sgd-latest": {
+  "checks": [
+   {
+    "bound": 3.6303859536468426e-15,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.L1.linear"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.L1.relu"
+   },
+   {
+    "bound": 2.3719395864067478e-15,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.L2.linear"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.L2.relu"
+   },
+   {
+    "bound": 1.5888942119150122e-15,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.L3.linear"
+   },
+   {
+    "bound": 4.264651723789893e-15,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.loss"
+   },
+   {
+    "bound": 3.8404714355686894e-15,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.loss.per_sample"
+   },
+   {
+    "bound": 7.401486830834387e-16,
+    "max_error": 2.7755575615628914e-17,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.dlogits"
+   },
+   {
+    "bound": 1.195941452981505e-16,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.D2"
+   },
+   {
+    "bound": 1.0960705592980582e-16,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.D1"
+   },
+   {
+    "bound": 3.829094567348753e-16,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.dW1"
+   },
+   {
+    "bound": 2.2058589934030333e-16,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.db1"
+   },
+   {
+    "bound": 4.819770410873625e-16,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.dW2"
+   },
+   {
+    "bound": 3.923755716285024e-16,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.db2"
+   },
+   {
+    "bound": 3.4694669289459814e-16,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.dW3"
+   },
+   {
+    "bound": 3.5440300452740073e-16,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.db3"
+   },
+   {
+    "bound": 0.001,
+    "max_error": 2.4447042560145524e-09,
+    "note": "13 entries",
+    "passed": true,
+    "stage": "step 1.gradcheck.W1"
+   },
+   {
+    "bound": 0.001,
+    "max_error": 1.6960579684708984e-09,
+    "note": "6 entries",
+    "passed": true,
+    "stage": "step 1.gradcheck.b1"
+   },
+   {
+    "bound": 0.001,
+    "max_error": 5.178808464578351e-10,
+    "note": "14 entries",
+    "passed": true,
+    "stage": "step 1.gradcheck.W2"
+   },
+   {
+    "bound": 0.001,
+    "max_error": 3.3908574183815746e-10,
+    "note": "4 entries",
+    "passed": true,
+    "stage": "step 1.gradcheck.b2"
+   },
+   {
+    "bound": 0.001,
+    "max_error": 4.919496138684637e-10,
+    "note": "11 entries",
+    "passed": true,
+    "stage": "step 1.gradcheck.W3"
+   },
+   {
+    "bound": 0.001,
+    "max_error": 3.6937854740638346e-11,
+    "note": "3 entries",
+    "passed": true,
+    "stage": "step 1.gradcheck.b3"
+   },
+   {
+    "bound": 2.8414130521176496e-16,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.sgd.W1"
+   },
+   {
+    "bound": 2.8947559433207565e-17,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.sgd.b1"
+   },
+   {
+    "bound": 1.8413975677659995e-16,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.sgd.W2"
+   },
+   {
+    "bound": 2.5781976811327328e-17,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.sgd.b2"
+   },
+   {
+    "bound": 4.026090412734115e-16,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.sgd.W3"
+   },
+   {
+    "bound": 2.4137621013891302e-17,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.sgd.b3"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.delta.W1"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.delta.b1"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.delta.W2"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.delta.b2"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.delta.W3"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 1.delta.b3"
+   },
+   {
+    "bound": 1e-05,
+    "max_error": 0.0,
+    "note": "measured tolerance, not a rounding bound",
+    "passed": true,
+    "stage": "step 1.loss_after"
+   },
+   {
+    "bound": 3.466906362992633e-15,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.L1.linear"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.L1.relu"
+   },
+   {
+    "bound": 3.594804659913577e-15,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.L2.linear"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.L2.relu"
+   },
+   {
+    "bound": 1.3549252876788034e-15,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.L3.linear"
+   },
+   {
+    "bound": 4.3445640704015434e-15,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.loss"
+   },
+   {
+    "bound": 3.902422305305204e-15,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.loss.per_sample"
+   },
+   {
+    "bound": 7.401486830834387e-16,
+    "max_error": 1.3877787807814457e-17,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.dlogits"
+   },
+   {
+    "bound": 1.0245287520102467e-16,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.D2"
+   },
+   {
+    "bound": 7.287793233341283e-17,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.D1"
+   },
+   {
+    "bound": 1.5041277654100857e-16,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.dW1"
+   },
+   {
+    "bound": 9.365461082698766e-17,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.db1"
+   },
+   {
+    "bound": 2.857368411931535e-16,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.dW2"
+   },
+   {
+    "bound": 2.331889374958454e-16,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.db2"
+   },
+   {
+    "bound": 2.0251391284644868e-16,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.dW3"
+   },
+   {
+    "bound": 4.680912380003852e-16,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.db3"
+   },
+   {
+    "bound": 0.001,
+    "max_error": 3.0784826033920943e-09,
+    "note": "14 entries",
+    "passed": true,
+    "stage": "step 2.gradcheck.W1"
+   },
+   {
+    "bound": 0.001,
+    "max_error": 2.370489361505844e-10,
+    "note": "6 entries",
+    "passed": true,
+    "stage": "step 2.gradcheck.b1"
+   },
+   {
+    "bound": 0.001,
+    "max_error": 1.989069455399069e-10,
+    "note": "12 entries",
+    "passed": true,
+    "stage": "step 2.gradcheck.W2"
+   },
+   {
+    "bound": 0.001,
+    "max_error": 4.773298495141811e-10,
+    "note": "4 entries",
+    "passed": true,
+    "stage": "step 2.gradcheck.b2"
+   },
+   {
+    "bound": 0.001,
+    "max_error": 8.786208874362638e-10,
+    "note": "10 entries",
+    "passed": true,
+    "stage": "step 2.gradcheck.W3"
+   },
+   {
+    "bound": 0.001,
+    "max_error": 1.8234053780797e-11,
+    "note": "3 entries",
+    "passed": true,
+    "stage": "step 2.gradcheck.b3"
+   },
+   {
+    "bound": 2.82360276480624e-16,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.sgd.W1"
+   },
+   {
+    "bound": 2.746721393792365e-17,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.sgd.b1"
+   },
+   {
+    "bound": 1.8413975677659995e-16,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.sgd.W2"
+   },
+   {
+    "bound": 1.9725417602785055e-17,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.sgd.b2"
+   },
+   {
+    "bound": 3.9945068046968935e-16,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.sgd.W3"
+   },
+   {
+    "bound": 3.627690546888882e-17,
+    "max_error": 0.0,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.sgd.b3"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.delta.W1"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.delta.b1"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.delta.W2"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.delta.b2"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.delta.W3"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "",
+    "passed": true,
+    "stage": "step 2.delta.b3"
+   },
+   {
+    "bound": 1e-05,
+    "max_error": 0.0,
+    "note": "measured tolerance, not a rounding bound",
+    "passed": true,
+    "stage": "step 2.loss_after"
+   },
+   {
+    "bound": null,
+    "max_error": null,
+    "note": "state before equals the previous step's state after",
+    "passed": true,
+    "stage": "step 2.chain"
+   }
+  ],
+  "trace_id": "9d0f4ed8aa9a4d9b8edf135721d31248"
+ }
+}

@@ -14,6 +14,10 @@
 //   nnlab-trace verify <export> <bundle>...
 //                                   verify each trace against the export's parameters
 //                                   (port of verify_trace); one canonical JSON line each
+//   nnlab-trace step-verify <bundle>...
+//                                   read each training-step trace strictly and verify it in
+//                                   float64 (port of verify_step_trace); one canonical JSON
+//                                   line each: {trace, error, passed, checks}
 import Foundation
 import NNLabCore
 
@@ -135,6 +139,28 @@ case "verify":
     } catch {
         fail("\(error)")
     }
+case "step-verify":
+    guard args.count >= 2 else { fail("usage: nnlab-trace step-verify <bundle>...", code: 2) }
+    var allPassed = true
+    for path in args.dropFirst() {
+        var result: [String: JSONValue] = ["trace": .null, "error": .null, "passed": .bool(false), "checks": .array([])]
+        do {
+            let trace = try StepTraceBundle.read(URL(fileURLWithPath: path))
+            let checks = verifyStepTrace(trace)
+            let ran = checks.compactMap(\.passed)
+            let passed = !ran.isEmpty && ran.allSatisfy { $0 }
+            result["trace"] = .string(trace.traceId)
+            result["passed"] = .bool(passed)
+            result["checks"] = .array(checks.map(\.json))
+        } catch let error as StepTraceError {
+            result["error"] = .string(error.description)
+        } catch {
+            fail("\(error)")
+        }
+        allPassed = allPassed && result["passed"] == .bool(true)
+        print(try CanonicalJSON.encodeString(.object(result)))
+    }
+    if !allPassed { exit(3) }
 default:
     fail("unknown command \(command)", code: 2)
 }

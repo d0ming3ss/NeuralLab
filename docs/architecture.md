@@ -174,6 +174,13 @@ directories (`tests/test_boundaries.py`).
 - Step traces live in `<run>/step_traces/`. Runs, checkpoints and event logs are
   never written (D37). See [learning.md](learning.md).
 
+## Phase 4B
+
+- `NNLabCore/StepTrace.swift` and `StepVerify.swift` port the step-trace reader
+  and the float64 verifier. The matrix products use `vDSP_mmulD` (Accelerate).
+- A cross-language test feeds Python and Swift the same bundles: real traces,
+  header faults and seeded mutations. They must reach the same verdicts.
+
 ## Planned, not implemented
 
 - No IPC and no PyTorch backend (D23, D28).

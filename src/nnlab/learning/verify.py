@@ -18,7 +18,7 @@ size, n a fan-in or fan-out, "tiny" = 1e-30 absorbs underflow.
                   and exactly 0 where Z_l ≤ 0 (D_L is dlogits)
     dW{l}, db{l}  |dW_l − A_(l−1)ᵀ·D_l| ≤ γ_(N+2)·(|A|ᵀ·|D|), |db_l − Σ_i D_l| ≤ γ_(N+2)·Σ_i|D_l|
     gradcheck     central differences of the float64 loss (h = 1e-5) on 16 entries per
-                  parameter (8 largest gradients, 8 seeded random): error
+                  parameter (8 largest gradients, 8 spread evenly): error
                   |g − n| / max(|g|, |n|, 1e-4·max(1, |L|)) ≤ GRADCHECK_TOLERANCE;
                   entries whose perturbation flips a ReLU are skipped and counted
     adam.{p}      m' vs β1·m + (1−β1)·g within 4u·(β1|m| + (1−β1)|g|),
@@ -62,6 +62,8 @@ def _bounded(name: str, value: np.ndarray, exact: np.ndarray, bound: np.ndarray,
         return Check(name, False, note=f"shape {value.shape}, expected {exact.shape}")
     error = np.abs(_f64(value) - exact)
     bound = np.broadcast_to(bound, error.shape)
+    if not (np.isfinite(error).all() and np.isfinite(bound).all()):
+        return Check(name, False, note="non-finite expected value or bound")
     ok = bool((error <= bound).all())
     return Check(name, ok, float(error.max(initial=0.0)), float(bound.max(initial=0.0)), note)
 
@@ -87,7 +89,17 @@ def _forward_from(layer: int, z: np.ndarray, params64: dict, num_layers: int):
     return z, patterns
 
 
-def gradient_check(step, num_layers: int, seed: int) -> list[Check]:
+def spread_entries(size: int, count: int) -> np.ndarray:
+    """`count` entries spread evenly over a flattened tensor: floor((k + 1/2)·size/count).
+
+    Deterministic and portable (no random generator), so the Swift port samples the
+    same entries.
+    """
+    count = min(count, size)
+    return np.array([(2 * k + 1) * size // (2 * count) for k in range(count)], dtype=np.int64)
+
+
+def gradient_check(step, num_layers: int) -> list[Check]:
     """Central differences of the float64 loss for sampled parameter entries.
 
     Perturbing W_l[i, j] by h changes only column j of Z_l by h·A_(l−1)[:, i]
@@ -103,7 +115,6 @@ def gradient_check(step, num_layers: int, seed: int) -> list[Check]:
             inputs.append(np.maximum(pre[-1], 0))
     base_loss = _loss64(pre[-1], y)
     floor = GRADCHECK_FLOOR * max(1.0, abs(base_loss))
-    rng = np.random.default_rng(seed)
     checks = []
     for name in parameter_names(num_layers):
         layer = int(name[1:])
@@ -111,7 +122,7 @@ def gradient_check(step, num_layers: int, seed: int) -> list[Check]:
         half = GRADCHECK_ENTRIES // 2
         flat = np.unique(np.concatenate([
             np.argsort(np.abs(grad), axis=None, kind="stable")[-half:],
-            rng.choice(grad.size, size=min(half, grad.size), replace=False),
+            spread_entries(grad.size, half),
         ]))
         z_base = pre[layer - 1]
         _, base_patterns = _forward_from(layer, z_base, params64, num_layers)
@@ -171,7 +182,8 @@ def _optimizer_checks(trace: StepTrace, step, u: float) -> list[Check]:
                         4 * u * (b1 * np.abs(m) + (1 - b1) * np.abs(g)) + TINY)
         v_ok = _bounded(f"adam.v.{name}", v_after, b2 * v + (1 - b2) * g * g,
                         6 * u * (b2 * v + (1 - b2) * g * g) + TINY)
-        update = lr * (_f64(m_after) / (1 - b1 ** t)) / (np.sqrt(_f64(v_after) / (1 - b2 ** t)) + eps)
+        with np.errstate(invalid="ignore"):  # a negative v' gives NaN: the check fails
+            update = lr * (_f64(m_after) / (1 - b1 ** t)) / (np.sqrt(_f64(v_after) / (1 - b2 ** t)) + eps)
         p_ok = _bounded(f"adam.{name}", p_after, p - update,
                         16 * u * np.abs(update) + 2 * u * np.abs(_f64(p_after)) + TINY)
         checks.extend([m_ok, v_ok, p_ok])
@@ -246,7 +258,7 @@ def verify_step(trace: StepTrace, step, *, gradcheck: bool = True) -> list[Check
                                gamma * np.abs(d).sum(axis=0) + TINY))
 
     if gradcheck:
-        checks.extend(gradient_check(step, num_layers, seed=step.global_step))
+        checks.extend(gradient_check(step, num_layers))
     checks.extend(_optimizer_checks(trace, step, u))
 
     for name in parameter_names(num_layers):

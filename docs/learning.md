@@ -156,7 +156,7 @@ the stage where it happens. The exact bounds are in the module docstring.
 | `dlogits` | (softmax64 − onehot)/N within 40u/N |
 | `D{l}` | recurrence within γ(n+2)·(\|D\|·\|W\|ᵀ); exactly 0 where ReLU was inactive |
 | `dW{l}`, `db{l}` | Aᵀ·D and ΣD within γ(N+2) bounds |
-| `gradcheck.{p}` | central differences of the float64 loss on 16 entries per parameter (8 largest, 8 seeded random), relative error ≤ 1e-3 with floor 1e-4·max(1, \|L\|); entries whose perturbation flips a ReLU are skipped and counted |
+| `gradcheck.{p}` | central differences of the float64 loss on 16 entries per parameter (8 largest, 8 spread evenly over the tensor), relative error ≤ 1e-3 with floor 1e-4·max(1, \|L\|); entries whose perturbation flips a ReLU are skipped and counted |
 | `adam.m.{p}`, `adam.v.{p}`, `adam.{p}` (or `sgd.{p}`) | the update formula in float64 within float32 bounds |
 | `delta.{p}` | exact |
 | `chain` | state before = previous state after, bit for bit |
@@ -186,8 +186,47 @@ checked". They never report a pass.
 A replay also needs the source checkpoint file unchanged. A run resumed after
 recording has a new `latest.npz`, and its replay then reports "not checked".
 
-The Swift port (4B) will implement the float64 checks. The bit-exact and replay
-checks stay in Python.
+The bit-exact and replay checks stay in Python: they need the math core, and the
+run with its data.
+
+### Swift (4B)
+
+NNLabCore reads step traces (`StepTraceBundle.read`) and runs the float64 checks
+(`verifyStepTrace`):
+
+```bash
+apple/NNLabCore/.build/release/nnlab-trace step-verify <bundle>...
+```
+
+It prints one canonical JSON line per bundle: `{trace, error, passed, checks}`.
+
+**Same verdicts as Python.** The Swift reader accepts exactly what the Python
+reader accepts, and the Swift verifier reports the same checks with the same
+notes, passing or failing alike. `tests/learning/test_swift_step_reader.py` runs
+both on the same input:
+
+- 3 real traces;
+- 41 hand-written header faults;
+- 350 seeded random header and byte mutations;
+- 200 seeded value mutations.
+
+They agree on every case.
+
+**Errors and bounds.** They agree to 1e-6 relative, except in the gradient check.
+There the finite differences carry noise of up to about 1e-7 in absolute terms,
+four orders of magnitude below the tolerance. NumPy's BLAS and
+`vDSP_mmulD` sum in different orders, and `exp`/`log` come from different
+libraries.
+
+**Changes to Python made for the port:**
+- The gradient check samples its second half of entries evenly over the tensor
+  (`spread_entries`), not with NumPy's random generator, so Swift samples the
+  same entries.
+- A non-finite expected value fails its check with a note in both languages. For
+  example, a negative `v` makes the square root NaN.
+
+On the real traces of this machine, Swift verifies 32 MNIST steps (1535 checks)
+in 0.8 s.
 
 ## Results on this machine
 
@@ -219,3 +258,6 @@ bit-exact checks (`tests/learning/test_step_trace.py`).
 | `src/nnlab/backends/numpy_steptrace.py` | recorder, bit-exact checks, replay (the only new module importing the math core) |
 | `src/nnlab/steptrace.py` | command line |
 | `tests/learning/test_step_trace.py` | recording, contract, reader, mutations, command line |
+| `apple/NNLabCore/Sources/NNLabCore/StepTrace.swift` | Swift reader (4B) |
+| `apple/NNLabCore/Sources/NNLabCore/StepVerify.swift` | Swift float64 verifier (4B) |
+| `tests/learning/test_swift_step_reader.py` | Python and Swift give the same verdicts |
