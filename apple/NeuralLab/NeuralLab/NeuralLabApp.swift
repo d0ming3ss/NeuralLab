@@ -46,7 +46,9 @@ struct DetailView: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        if let run = model.trainingRun {
+        if let run = model.learningRun {
+            LearningView(run: run)
+        } else if let run = model.trainingRun {
             TrainingLabView(run: run)
         } else {
             engineView

@@ -16,6 +16,15 @@ struct LibrarySidebar: View {
                     RunHeader(run: run)
                     Label("Training history", systemImage: "chart.xyaxis.line")
                         .tag(AppModel.SidebarItem.training(run))
+                    Label {
+                        HStack {
+                            Text("Learning")
+                            Spacer()
+                            Text(verbatim: "\(run.stepTraces.count)")
+                                .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                        }
+                    } icon: { Image(systemName: "brain") }
+                    .tag(AppModel.SidebarItem.learning(run))
                     if run.exports.isEmpty {
                         VStack(alignment: .leading, spacing: 4) {
                             Text("Not exported yet:").font(.caption).foregroundStyle(.secondary)

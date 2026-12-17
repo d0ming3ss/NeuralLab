@@ -14,7 +14,9 @@ The Swift side of Neural Network Lab (macOS 15+, Swift 6):
   the app in `apple/NeuralLab`;
 - training-step traces (Phase 4B): `StepTraceBundle`, a strict reader equal to
   `nnlab.learning.bundle`, and `verifyStepTrace`, the float64 checks of
-  `nnlab.learning.verify` with the same verdicts.
+  `nnlab.learning.verify` with the same verdicts;
+- what the app's Learning view shows (Phase 4C): `StepTraceSummary`,
+  `parameterStats`, `batchPredictions`, `neuronGradient`.
 
 ```bash
 swift build -c release

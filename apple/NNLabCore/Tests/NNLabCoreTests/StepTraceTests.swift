@@ -110,3 +110,64 @@ private func firstStep(_ header: JSONValue, _ transform: (JSONValue) -> JSONValu
     #expect(spreadEntries(size: 30, count: 8) == [1, 5, 9, 13, 16, 20, 24, 28])
     #expect(spreadEntries(size: 3, count: 8) == [0, 1, 2])
 }
+
+@Test func neuronContributionsSumToTheObservedGradient() throws {
+    for name in ["adam-init", "sgd-latest"] {
+        let trace = try StepTraceBundle.read(stepFixtures.appendingPathComponent(name))
+        for step in trace.steps {
+            for layer in 1...trace.numLayers {
+                for neuron in 0..<trace.layerSizes[layer] {
+                    let g = neuronGradient(trace, step, layer: layer, neuron: neuron)
+                    #expect(g.sumCheck.passed == true, "\(name) \(layer) \(neuron)")
+                    #expect(g.contributions.count == step.size && g.fanIn == trace.layerSizes[layer - 1])
+                    if g.weightGradient.contains(where: { $0 != 0 }) {
+                        #expect(abs(g.shares.reduce(0, +) - 1) < 1e-4, "\(name) \(layer) \(neuron)")
+                    }
+                    // db_j is the sum of the neuron's errors.
+                    #expect(abs(g.errors.reduce(0, +) - g.biasGradient) <= 1e-6 * max(1, abs(g.biasGradient)))
+                }
+            }
+        }
+    }
+}
+
+@Test func neuronContributionCheckFailsForAChangedGradient() throws {
+    let trace = try StepTraceBundle.read(stepFixtures.appendingPathComponent("adam-init"))
+    let step = trace.steps[0]
+    var values = step.tensors["dW1"]!.floats()
+    values[2 * 6 + 3] *= 1.01          // dW1[2, 3]
+    var tensors = step.tensors
+    tensors["dW1"] = StepTensor(name: "dW1", shape: [5, 6], dtype: .float32,
+                                data: values.withUnsafeBufferPointer { Data(buffer: $0) })
+    let changed = TrainingStep(index: step.index, epoch: step.epoch, batch: step.batch, globalStep: step.globalStep,
+                               rows: step.rows, sourceRows: step.sourceRows, loss: step.loss, lossAfter: step.lossAfter,
+                               optimizerT: step.optimizerT, tensors: tensors)
+    #expect(neuronGradient(trace, changed, layer: 1, neuron: 3).sumCheck.passed == false)
+    #expect(neuronGradient(trace, changed, layer: 1, neuron: 2).sumCheck.passed == true)
+}
+
+@Test func libraryListsStepTraces() throws {
+    let root = FileManager.default.temporaryDirectory.appendingPathComponent("steptrace-\(UUID().uuidString)")
+    let folder = root.appendingPathComponent(StepTraceBundle.directoryName)
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: root) }
+    for name in ["adam-init", "sgd-latest"] {
+        try FileManager.default.copyItem(at: stepFixtures.appendingPathComponent(name), to: folder.appendingPathComponent(name))
+    }
+    try FileManager.default.createDirectory(at: folder.appendingPathComponent(".tmp-x"), withIntermediateDirectories: false)
+    let list = StepTraceSummary.list(in: root)
+    #expect(list.count == 2)
+    let adam = list.first { $0.source == "init" }!
+    #expect(adam.steps == 3 && adam.firstStep == 1 && adam.lastStep == 3 && adam.sourceEpoch == nil && adam.inRun)
+    let sgd = list.first { $0.source == "latest" }!
+    #expect(sgd.steps == 2 && sgd.sourceEpoch == 2)
+}
+
+@Test func batchPredictionsAndParameterStats() throws {
+    let trace = try StepTraceBundle.read(stepFixtures.appendingPathComponent("adam-init"))
+    let step = trace.steps[0]
+    #expect(batchPredictions(trace, step).count == step.size)
+    let stats = parameterStats(trace, step)
+    #expect(stats.map(\.name) == ["W1", "b1", "W2", "b2", "W3", "b3"])
+    #expect(stats.allSatisfy { $0.gradientNorm > 0 && $0.updateNorm > 0 })
+}

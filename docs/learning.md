@@ -228,6 +228,14 @@ libraries.
 On the real traces of this machine, Swift verifies 32 MNIST steps (1535 checks)
 in 0.8 s.
 
+### App (4C)
+
+The app's Learning view shows step traces: see [app.md](app.md#learning-view-4c).
+Its one new check, that the samples' contributions `A[s, :]·D[s, j]` add up to the
+observed `dW[:, j]` of the selected neuron, is `NNLabCore.neuronGradient`. A Swift
+test runs it for every neuron of every step of both fixtures and makes it fail for
+a changed gradient.
+
 ## Results on this machine
 
 All checks passed on every recorded trace:
@@ -260,4 +268,6 @@ bit-exact checks (`tests/learning/test_step_trace.py`).
 | `tests/learning/test_step_trace.py` | recording, contract, reader, mutations, command line |
 | `apple/NNLabCore/Sources/NNLabCore/StepTrace.swift` | Swift reader (4B) |
 | `apple/NNLabCore/Sources/NNLabCore/StepVerify.swift` | Swift float64 verifier (4B) |
+| `apple/NNLabCore/Sources/NNLabCore/Learning.swift` | listing, norms, neuron contributions for the app (4C) |
+| `apple/NeuralLab/NeuralLab/LearningView.swift` | Learning view (4C) |
 | `tests/learning/test_swift_step_reader.py` | Python and Swift give the same verdicts |

@@ -1,4 +1,4 @@
-# The macOS app (Phases 3A–3B)
+# The macOS app (Phases 3A–4C)
 
 `apple/NeuralLab` is a SwiftUI app for macOS 15+ (Swift 6, Apple frameworks
 only, D27). It sits on top of the local package `apple/NNLabCore`. It reads
@@ -281,6 +281,73 @@ and val_loss 0.4600, as the console printed:
 
 ![A smoke run trained while the app was open](images/app-training-real.jpg)
 
+## Learning view (4C)
+
+The **Learning** row of a run opens its training-step traces
+(`python -m nnlab.steptrace record`, see [learning.md](learning.md)). The row shows
+how many the run has; with none, the view prints the command that writes one. The
+view is read-only. Every value is either the trace's own (*observed*) or computed
+from it and labelled *derived*.
+
+- **Header:** the trace (source and step range), step back/forward (epoch, batch,
+  global step), and a badge with the float64 verification of the whole trace
+  (NNLabCore, the Swift port of `nnlab.learning.verify`). The trace is shown at
+  once and verified in the background.
+- **Step overview:**
+  - loss before the step (observed) and after it on the same batch (derived),
+    batch accuracy, Adam's timestep;
+  - gradient flow: `‖dp‖` of every parameter on a log axis, optionally next to the
+    same step position of another trace (`init` against `latest` shows the
+    gradients shrink by about 10× as the model trains);
+  - the loss of every step's batch before and after its step;
+  - a table of `‖dp‖`, `‖Δp‖`, `‖Δp‖/‖dp‖` (how Adam rescales the gradient) and
+    `‖Δp‖/‖p‖`;
+  - the step's checks grouped by stage (forward, loss, backprop, gradcheck,
+    optimizer, update, loss after), with the largest error as a fraction of its
+    bound.
+- **Batch:** every sample as a 28×28 image, with label, prediction (argmax of
+  `Z_L`), per-sample loss, and its share of the selected neuron's gradient. The
+  images are training rows (D39); the test split is never shown.
+- **Neuron:** pick a layer and a neuron (the squares are `|db_j|` of the layer).
+  - Incoming weights before the step, `dW[:, j]`, Adam's `m` and `v` after the
+    step and the update `ΔW[:, j]` as images (28×28 for layer 1). Blue is
+    negative, red positive, on a symmetric scale per image.
+  - The neuron's error `D[s, j]` for each sample. Their sum is `db_j`.
+  - **Contributions add up:** sample `s` adds `c_s = A[s, :]·D[s, j]` to the
+    gradient. The view sums the `c_s` in float64 and checks the sum against the
+    observed `dW[:, j]` within `γ(N+2)·Σ|c_s|` (`NNLabCore.neuronGradient`).
+  - The ten samples with the largest `|share|`, `share = ⟨c_s, dW[:, j]⟩ /
+    ‖dW[:, j]‖²` (the shares sum to 1), with their inputs and contributions on one
+    colour scale.
+  - With more than one step: `‖dW[:, j]‖` and `‖ΔW[:, j]‖` through the steps.
+
+The styling uses Liquid Glass on macOS 26 and later (`glassEffect`,
+`GlassEffectContainer`, `.glass` button styles) for the controls layer: the trace
+picker, the step stepper, metric pills and the verification badge. Content stays
+on plain cards. On macOS 15 the same views fall back to materials.
+
+![Step 1 of the init trace, gradients compared with the epoch-10 trace](images/app-learning-overview.jpg)
+
+What the screenshots show (MNIST reference run, 784-128-64-10, Adam lr 0.001,
+batch 128):
+
+- At the initial weights the network predicts 0 for 114 of the 128 samples of the
+  first batch (20 correct, loss 2.976). One step lowers the loss of that batch to
+  2.157. After 8 steps the batches are 64/128 correct (loss 1.439 → 1.307 for the
+  eighth). At epoch 11 they are 125–128/128.
+
+![The first batch: almost every prediction is 0](images/app-learning-batch.jpg)
+
+- Adam's first step is `−lr·sign(g)` (with `m̂ = g`, `v̂ = g²`): the update image
+  of a layer-1 neuron is two colours, and its largest value is the learning rate,
+  0.001. The gradient itself has the shape of the digits that drove it.
+
+![Neuron 0 of layer 1 at step 1](images/app-learning-neuron.jpg)
+
+![The samples that made up this gradient](images/app-learning-contributions.jpg)
+
+![Neuron view in Polish](images/app-learning-neuron-pl.jpg)
+
 ## Offscreen rendering
 
 When no window can be captured (for example while the screen is locked),
@@ -305,8 +372,10 @@ the user interface.
 | `NNLabCore/Verify.swift` | `verifyTrace` (port of `verify_trace`), `floatToHalf`, `compareTraces` |
 | `NNLabCore/Events.swift` | `readEvents` (port of `read_events`), `checkOrder`, `EventLogFollower` |
 | `NNLabCore/TrainingHistory.swift` | sessions, logged batches, epochs, validations, checkpoints, outcome |
-| `NNLabCore/Library.swift` | `Library.scan`, `RunSummary`, `ExportSummary`, `ValidationSamples` (strict reader of `samples.json` + `samples.u8`) |
+| `NNLabCore/Library.swift` | `Library.scan`, `RunSummary` (with its step traces), `ExportSummary`, `ValidationSamples` (strict reader of `samples.json` + `samples.u8`) |
+| `NNLabCore/Learning.swift` | `StepTraceSummary` (listing), `parameterStats`, `batchPredictions`, `neuronGradient` (per-sample contributions and their sum check) |
 | `NeuralLab/AppModel.swift` | `@Observable` state, the engine (loaded off the main thread), inference, trace saving, automation |
+| `NeuralLab/LearningView.swift` | Learning view (4C): trace session, header, step overview, batch, neuron; Liquid Glass helpers |
 | `NeuralLab/TrainingLabView.swift` | `TrainingMonitor` (polling), header and status, charts, epoch table, sessions, checkpoints |
 | `NeuralLab/ReplayView.swift` | step replay: controls, stage list, stage card |
 | `NeuralLab/CompareView.swift` | reference lookup, verification table, ratio bars |

@@ -46,6 +46,8 @@ public struct RunSummary: Sendable, Identifiable, Hashable {
     public let testAccuracy: Double?
     public let exports: [ExportSummary]
     public let traceCount: Int
+    /// Training-step traces in step_traces/ (Phase 4), newest first.
+    public let stepTraces: [StepTraceSummary]
 
     public static func == (a: RunSummary, b: RunSummary) -> Bool { a.directory == b.directory }
     public func hash(into hasher: inout Hasher) { hasher.combine(directory) }
@@ -86,7 +88,7 @@ public enum Library {
             bestValue: manifest["best_value"]?.doubleValue,
             monitor: config?["early_stopping"]?["monitor"]?.stringValue ?? "val_loss",
             testAccuracy: test?["test_accuracy"]?.doubleValue,
-            exports: exports, traceCount: traces)
+            exports: exports, traceCount: traces, stepTraces: StepTraceSummary.list(in: directory))
     }
 
     public static func export(_ directory: URL) -> ExportSummary? {

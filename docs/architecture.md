@@ -181,6 +181,17 @@ directories (`tests/test_boundaries.py`).
 - A cross-language test feeds Python and Swift the same bundles: real traces,
   header faults and seeded mutations. They must reach the same verdicts.
 
+## Phase 4C
+
+- `NNLabCore/Learning.swift` lists a run's step traces from their headers and
+  computes what the Learning view shows: parameter norms, batch predictions, and
+  per-sample contributions to one neuron's gradient, whose sum is checked
+  against the observed `dW`.
+- `NeuralLab/LearningView.swift` is the view. It reads and displays; the only
+  computation in it is formatting and colour scales. Liquid Glass styles the
+  controls on macOS 26+, with material fallbacks on macOS 15. See
+  [app.md](app.md#learning-view-4c).
+
 ## Planned, not implemented
 
 - No IPC and no PyTorch backend (D23, D28).

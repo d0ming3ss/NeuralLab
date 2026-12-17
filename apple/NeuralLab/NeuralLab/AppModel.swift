@@ -30,6 +30,7 @@ final class AppModel {
     enum SidebarItem: Hashable {
         case export(ExportSummary)
         case training(RunSummary)
+        case learning(RunSummary)
     }
 
     private(set) var runsRoot: URL?
@@ -40,6 +41,7 @@ final class AppModel {
     private(set) var engineState: EngineState = .none
     /// The run whose training lab is on screen; the selected export stays loaded meanwhile.
     var trainingRun: RunSummary?
+    var learningRun: RunSummary?
     private var folderNames: [String] = []
     private var folderWatch: Task<Void, Never>?
     var inputSource: InputSource = .drawing
@@ -79,12 +81,16 @@ final class AppModel {
     }
 
     var sidebarSelection: SidebarItem? {
-        get { trainingRun.map(SidebarItem.training) ?? selectedExport.map(SidebarItem.export) }
+        get {
+            learningRun.map(SidebarItem.learning) ?? trainingRun.map(SidebarItem.training)
+                ?? selectedExport.map(SidebarItem.export)
+        }
         set {
             switch newValue {
-            case let .training(run)?: trainingRun = run
-            case let .export(export)?: trainingRun = nil; selectedExport = export
-            case nil: trainingRun = nil
+            case let .training(run)?: trainingRun = run; learningRun = nil
+            case let .learning(run)?: learningRun = run; trainingRun = nil
+            case let .export(export)?: trainingRun = nil; learningRun = nil; selectedExport = export
+            case nil: trainingRun = nil; learningRun = nil
             }
         }
     }
@@ -126,6 +132,7 @@ final class AppModel {
         runs = Library.scan(runsRoot)
         folderNames = Self.names(in: runsRoot)
         if let training = trainingRun { trainingRun = runs.first { $0.directory == training.directory } }
+        if let learning = learningRun { learningRun = runs.first { $0.directory == learning.directory } }
         watchFolder()
         if let selected = selectedExport {
             selectedExport = runs.flatMap(\.exports).first { $0.directory == selected.directory }

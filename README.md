@@ -23,7 +23,7 @@ same traces; and a native macOS application that displays them.
 | 3D | training lab: charts, epochs, sessions and checkpoints from `events.jsonl`, followed live; strict reader equal to Python's ([app](docs/app.md)) | done |
 | 4A | training-step traces: K optimizer steps value by value (forward, loss, backprop, gradients, Adam state, update), recorder that proves it mirrors the backend, float64 verification, replay bit for bit ([learning](docs/learning.md)) | done |
 | 4B | Swift reader and float64 verifier for step traces (`nnlab-trace step-verify`), the same verdicts as Python on real traces and 600 mutations ([learning](docs/learning.md#swift-4b)) | done |
-| 4C | Learning view in the app | planned |
+| 4C | Learning view in the app: step overview, batch, neuron gradients and the samples that made them, checked contributions, Liquid Glass, Polish ([app](docs/app.md#learning-view-4c)) | done |
 
 The MNIST model runs on the Neural Engine from Swift and inside the app, profiled
 with Instruments in both cases, and its traces pass the Python verifier. Training runs only

@@ -11,6 +11,16 @@
         }
       }
     },
+    "%@ · steps %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · kroki %2$@"
+          }
+        }
+      }
+    },
     "%@: error": {
       "localizations": {
         "pl": {
@@ -77,6 +87,36 @@
         }
       }
     },
+    "%lld of %lld checks passed": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld z %2$lld testów zaliczonych"
+          }
+        }
+      }
+    },
+    "%lld of %lld float64 checks": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld z %2$lld testów float64"
+          }
+        }
+      }
+    },
+    "%lld training samples (rows of the training split). Share: the sample's part of the gradient of neuron %lld in layer %lld (derived, set in the Neuron view).": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld próbek treningowych (wiersze zbioru treningowego). Udział: część gradientu neuronu %2$lld w warstwie %3$lld pochodząca od próbki (wyliczone; neuron wybierasz w widoku Neuron)."
+          }
+        }
+      }
+    },
     "A NumPy reference can be written by Python for dataset samples only. For this input, the table below shows this trace's own verification.": {
       "localizations": {
         "pl": {
@@ -107,12 +147,62 @@
         }
       }
     },
+    "Adam m after": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adam m po kroku"
+          }
+        }
+      }
+    },
+    "Adam timestep": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krok czasowy Adama"
+          }
+        }
+      }
+    },
+    "Adam v after": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adam v po kroku"
+          }
+        }
+      }
+    },
+    "After checkpoint %@ (epoch %lld) · %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Po checkpoincie %1$@ (epoka %2$lld) · %3$@"
+          }
+        }
+      }
+    },
     "Bad rounds": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "Złe rundy"
+          }
+        }
+      }
+    },
+    "Batch": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batch"
           }
         }
       }
@@ -143,6 +233,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tylko CPU"
+          }
+        }
+      }
+    },
+    "Change": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zmiana"
           }
         }
       }
@@ -277,6 +377,16 @@
         }
       }
     },
+    "Compare gradients with": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porównaj gradienty z"
+          }
+        }
+      }
+    },
     "Compare two traces of the same input": {
       "localizations": {
         "pl": {
@@ -318,12 +428,32 @@
         }
       }
     },
+    "Contributions add up": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wkłady się sumują"
+          }
+        }
+      }
+    },
     "Contributions are not available: %@": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "Wkłady są niedostępne: %@"
+          }
+        }
+      }
+    },
+    "Contributions do not add up": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wkłady się nie sumują"
           }
         }
       }
@@ -344,6 +474,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Poprawnie (etykieta %lld)"
+          }
+        }
+      }
+    },
+    "Correct in the batch": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trafione w batchu"
           }
         }
       }
@@ -375,6 +515,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Przerwany awaryjnie"
+          }
+        }
+      }
+    },
+    "D": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D"
+          }
+        }
+      }
+    },
+    "D[s, j] = ∂L/∂z_j for sample s (derived from the observed dlogits; for the output layer it is dlogits). Their sum is db_j = %@ (observed).": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D[s, j] = ∂L/∂z_j dla próbki s (wyliczone z zapisanych dlogits; dla warstwy wyjściowej to dlogits). Ich suma to db_j = %@ (zapisane)."
           }
         }
       }
@@ -425,6 +585,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Czas"
+          }
+        }
+      }
+    },
+    "Each sample adds A[s, :]·D[s, j] to the neuron's incoming gradient. Summed over the batch in float64 they must equal the observed dW[:, j] within the rounding bound of the float32 product.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Każda próbka dodaje A[s, :]·D[s, j] do gradientu wag wejściowych neuronu. Zsumowane po batchu w float64 muszą równać się zapisanemu dW[:, j] w granicy błędu zaokrągleń iloczynu float32."
+          }
+        }
+      }
+    },
+    "Each stage recomputed in float64 from the trace's own inputs to it; the bar is the largest error as a fraction of its rounding bound (or tolerance).": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Każdy etap przeliczony w float64 z wejść zapisanych w śladzie; pasek to największy błąd jako ułamek ograniczenia zaokrągleń (lub tolerancji)."
           }
         }
       }
@@ -521,6 +701,26 @@
         }
       }
     },
+    "Every stage of every step recomputed in float64 (NNLabCore, the Swift port of nnlab.learning.verify): forward, loss, backpropagation, gradient check, optimizer update.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Każdy etap każdego kroku przeliczony w float64 (NNLabCore, port nnlab.learning.verify do Swifta): przejście w przód, strata, propagacja wsteczna, test gradientu, aktualizacja optymalizatora."
+          }
+        }
+      }
+    },
+    "Every step lowers the loss of the batch it saw; the next batch is new data.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Każdy krok obniża stratę batcha, który widział; następny batch to nowe dane."
+          }
+        }
+      }
+    },
     "Export %@": {
       "localizations": {
         "pl": {
@@ -568,6 +768,56 @@
           "stringUnit": {
             "state": "translated",
             "value": "Od pikseli do wejścia modelu"
+          }
+        }
+      }
+    },
+    "From the initial weights · %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Od wag początkowych · %@"
+          }
+        }
+      }
+    },
+    "Gradient": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gradient"
+          }
+        }
+      }
+    },
+    "Gradient flow: ‖dp‖ per parameter": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przepływ gradientu: ‖dp‖ dla parametrów"
+          }
+        }
+      }
+    },
+    "Highest loss first": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najpierw największa strata"
+          }
+        }
+      }
+    },
+    "How the network learns": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jak sieć się uczy"
           }
         }
       }
@@ -703,12 +953,42 @@
         }
       }
     },
+    "Layer": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warstwa"
+          }
+        }
+      }
+    },
+    "Layer %lld": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warstwa %lld"
+          }
+        }
+      }
+    },
     "Layer %lld · neuron %lld": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "Warstwa %1$lld · neuron %2$lld"
+          }
+        }
+      }
+    },
+    "Learning": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uczenie"
           }
         }
       }
@@ -753,6 +1033,36 @@
         }
       }
     },
+    "Loss after, same batch": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strata po, ten sam batch"
+          }
+        }
+      }
+    },
+    "Loss before the step": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strata przed krokiem"
+          }
+        }
+      }
+    },
+    "Loss of each batch, before and after its step": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strata każdego batcha przed i po jego kroku"
+          }
+        }
+      }
+    },
     "Model pass %@ µs · preprocessing %@ µs · postprocessing %@ µs": {
       "localizations": {
         "pl": {
@@ -789,6 +1099,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Neural Network Lab"
+          }
+        }
+      }
+    },
+    "Neuron": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neuron"
+          }
+        }
+      }
+    },
+    "Neuron %lld of %lld": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neuron %1$lld z %2$lld"
           }
         }
       }
@@ -903,6 +1233,16 @@
         }
       }
     },
+    "No step traces yet": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak śladów kroków"
+          }
+        }
+      }
+    },
     "No terminal event: still running elsewhere, or the session ended without one": {
       "localizations": {
         "pl": {
@@ -929,6 +1269,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Brak próbek walidacyjnych: python -m nnlab.export.samples"
+          }
+        }
+      }
+    },
+    "Norm": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Norma"
+          }
+        }
+      }
+    },
+    "Norm of each parameter's gradient (log scale). Small values in early layers would mean the error barely reaches them.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Norma gradientu każdego parametru (skala logarytmiczna). Małe wartości we wczesnych warstwach oznaczałyby, że błąd ledwie do nich dociera."
           }
         }
       }
@@ -999,6 +1359,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wyjścia"
+          }
+        }
+      }
+    },
+    "Parameter": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parametr"
           }
         }
       }
@@ -1093,6 +1463,16 @@
         }
       }
     },
+    "Ranked by |share| = |⟨c_s, dW[:, j]⟩| / ‖dW[:, j]‖² (derived). c_s is the sample's contribution A[s, :]·D[s, j]; shares sum to 1. Orange pushes the weights along the gradient, blue against it. The contributions share one colour scale, so their sizes compare.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Według |udziału| = |⟨c_s, dW[:, j]⟩| / ‖dW[:, j]‖² (wyliczone). c_s to wkład próbki A[s, :]·D[s, j]; udziały sumują się do 1. Pomarańczowe pchają wagi zgodnie z gradientem, niebieskie przeciw. Wkłady mają wspólną skalę kolorów, więc ich wielkości można porównać."
+          }
+        }
+      }
+    },
     "ReLU": {
       "localizations": {
         "pl": {
@@ -1109,6 +1489,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tylko do odczytu: laboratorium czyta events.jsonl przebiegu, który zapisuje nnlab.train. Każda linia jest sprawdzana jak w nnlab.training.events.read_events; nic nie jest interpolowane."
+          }
+        }
+      }
+    },
+    "Reading the step trace…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wczytywanie śladu kroków…"
+          }
+        }
+      }
+    },
+    "Record optimizer steps of this run, value by value (a short CPU computation; the run is not changed):": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisz kroki optymalizatora tego przebiegu, wartość po wartości (krótkie obliczenie na CPU; przebieg nie jest zmieniany):"
           }
         }
       }
@@ -1160,6 +1560,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Działa na Neural Engine (sprofilowane)"
+          }
+        }
+      }
+    },
+    "Sample": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Próbka"
           }
         }
       }
@@ -1254,6 +1664,16 @@
         }
       }
     },
+    "Squares: |db_j| of every neuron of the layer (observed). Click one.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kwadraty: |db_j| każdego neuronu warstwy (zapisane). Kliknij jeden."
+          }
+        }
+      }
+    },
     "Stage": {
       "localizations": {
         "pl": {
@@ -1276,6 +1696,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Etap %1$lld z %2$lld"
+          }
+        }
+      }
+    },
+    "Step": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krok"
+          }
+        }
+      }
+    },
+    "Step %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krok %@"
+          }
+        }
+      }
+    },
+    "Step overview": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przegląd kroku"
+          }
+        }
+      }
+    },
+    "Step trace": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ślad kroków"
           }
         }
       }
@@ -1310,6 +1770,16 @@
         }
       }
     },
+    "The batch of step %lld": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batch kroku %lld"
+          }
+        }
+      }
+    },
     "The drawing is scaled into a 20×20 box and centred by its centre of mass in 28×28, like MNIST digits (mnist-com-v1). Drawn digits are not MNIST samples, so expect lower accuracy.": {
       "localizations": {
         "pl": {
@@ -1330,6 +1800,36 @@
         }
       }
     },
+    "The gradient changes with every batch; Adam's update is steadier, because it divides by the running size of the gradient.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gradient zmienia się z każdym batchem; aktualizacja Adama jest stabilniejsza, bo dzieli przez bieżącą wielkość gradientu."
+          }
+        }
+      }
+    },
+    "The neuron's error for each sample": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Błąd neuronu dla każdej próbki"
+          }
+        }
+      }
+    },
+    "The samples that made up this gradient": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Próbki, z których powstał ten gradient"
+          }
+        }
+      }
+    },
     "The stages are shown in the order the trace records them. The model itself ran in a single call (see the model pass time); this replay only steps through its recorded values.": {
       "localizations": {
         "pl": {
@@ -1340,12 +1840,32 @@
         }
       }
     },
+    "The step trace could not be read": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się odczytać śladu kroków"
+          }
+        }
+      }
+    },
     "This export has no validation samples. Add them with:": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "Ten eksport nie ma próbek walidacyjnych. Dodaj je poleceniem:"
+          }
+        }
+      }
+    },
+    "This neuron through the %lld steps": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ten neuron przez %lld kroków"
           }
         }
       }
@@ -1376,6 +1896,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ten ślad nie zapisuje żadnych etapów."
+          }
+        }
+      }
+    },
+    "Trace": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ślad"
           }
         }
       }
@@ -1420,6 +1950,16 @@
         }
       }
     },
+    "Training runs in NumPy on the CPU; a step trace is a re-execution of the run's own steps, checked bit for bit when it was recorded. Observed values are the training code's own; derived values are computed from them and labelled.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trening działa w NumPy na CPU; ślad kroków to ponowne wykonanie własnych kroków przebiegu, sprawdzone bit w bit przy zapisie. Wartości zapisane pochodzą z kodu treningu; wartości wyliczone są z nich obliczone i oznaczone."
+          }
+        }
+      }
+    },
     "Training · last record %lld s ago": {
       "localizations": {
         "pl": {
@@ -1436,6 +1976,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nieznany dowód urządzenia"
+          }
+        }
+      }
+    },
+    "Update": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualizacja"
           }
         }
       }
@@ -1510,12 +2060,52 @@
         }
       }
     },
+    "Verification failed": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weryfikacja nieudana"
+          }
+        }
+      }
+    },
     "Verification needs the export of this trace's model.": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "Weryfikacja wymaga eksportu modelu tego śladu."
+          }
+        }
+      }
+    },
+    "Verification of this step": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weryfikacja tego kroku"
+          }
+        }
+      }
+    },
+    "Verified": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zweryfikowano"
+          }
+        }
+      }
+    },
+    "Verifying…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weryfikacja…"
           }
         }
       }
@@ -1540,6 +2130,36 @@
         }
       }
     },
+    "Weights before": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wagi przed"
+          }
+        }
+      }
+    },
+    "What the step did to each parameter": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Co krok zrobił z każdym parametrem"
+          }
+        }
+      }
+    },
+    "When": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiedy"
+          }
+        }
+      }
+    },
     "Write the NumPy reference trace for this sample with:": {
       "localizations": {
         "pl": {
@@ -1560,12 +2180,42 @@
         }
       }
     },
+    "a continuation the run never trained": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kontynuacja, której przebieg nie trenował"
+          }
+        }
+      }
+    },
     "aborted": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "przerwana awaryjnie"
+          }
+        }
+      }
+    },
+    "after %@ (epoch %lld)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "po %1$@ (epoka %2$lld)"
+          }
+        }
+      }
+    },
+    "after the step": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "po kroku"
           }
         }
       }
@@ -1586,6 +2236,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "partia %lld"
+          }
+        }
+      }
+    },
+    "before the step": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "przed krokiem"
           }
         }
       }
@@ -1620,6 +2280,16 @@
         }
       }
     },
+    "contribution c_s": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wkład c_s"
+          }
+        }
+      }
+    },
     "contribution[i] = %@[i] · W%lld[i, %lld]; their sum plus the bias reproduces z up to rounding.": {
       "localizations": {
         "pl": {
@@ -1636,6 +2306,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "pochodne"
+          }
+        }
+      }
+    },
+    "derived · %@.delta[:, %lld]": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wyliczone · %1$@.delta[:, %2$lld]"
           }
         }
       }
@@ -1670,6 +2350,16 @@
         }
       }
     },
+    "dp: gradient (observed, MLP.backward). Δp: the update, after − before (derived). ‖Δp‖ / ‖dp‖ shows how Adam rescales the gradient per parameter; ‖Δp‖ / ‖p‖ is the relative size of the change.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dp: gradient (zapisany, MLP.backward). Δp: aktualizacja, po − przed (wyliczona). ‖Δp‖ / ‖dp‖ pokazuje, jak Adam przeskalowuje gradient każdego parametru; ‖Δp‖ / ‖p‖ to względna wielkość zmiany."
+          }
+        }
+      }
+    },
     "epoch": {
       "localizations": {
         "pl": {
@@ -1686,6 +2376,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "epoka %lld"
+          }
+        }
+      }
+    },
+    "epoch %lld · batch %lld · %lld of %lld": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "epoka %1$lld · batch %2$lld · %3$lld z %4$lld"
           }
         }
       }
@@ -1722,12 +2422,42 @@
         }
       }
     },
+    "float64 recomputation of every stage": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "przeliczenie każdego etapu w float64"
+          }
+        }
+      }
+    },
+    "initial weights": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wagi początkowe"
+          }
+        }
+      }
+    },
     "input (%lld)": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "wejście (%lld)"
+          }
+        }
+      }
+    },
+    "input to the layer": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wejście warstwy"
           }
         }
       }
@@ -1748,6 +2478,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "przerwana"
+          }
+        }
+      }
+    },
+    "label %lld · pred %lld": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "etykieta %1$lld · pred %2$lld"
           }
         }
       }
@@ -1842,6 +2582,16 @@
         }
       }
     },
+    "nothing": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "niczym"
+          }
+        }
+      }
+    },
     "observed": {
       "localizations": {
         "pl": {
@@ -1852,12 +2602,62 @@
         }
       }
     },
+    "observed · %@.before[:, %lld]": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zapisane · %1$@.before[:, %2$lld]"
+          }
+        }
+      }
+    },
+    "observed · A%lld": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zapisane · A%lld"
+          }
+        }
+      }
+    },
+    "observed · d%@[:, %lld]": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zapisane · d%1$@[:, %2$lld]"
+          }
+        }
+      }
+    },
     "observed · inactive (ReLU cut z ≤ 0)": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "zaobserwowane · nieaktywny (ReLU obcięło z ≤ 0)"
+          }
+        }
+      }
+    },
+    "observed · m.%@.after": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zapisane · m.%@.after"
+          }
+        }
+      }
+    },
+    "observed · v.%@.after": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zapisane · v.%@.after"
           }
         }
       }
@@ -2029,12 +2829,32 @@
         }
       }
     },
+    "the run performed these steps": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "przebieg wykonał te kroki"
+          }
+        }
+      }
+    },
     "then reload the library (⌘R).": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "a potem przeładuj bibliotekę (⌘R)."
+          }
+        }
+      }
+    },
+    "this trace": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ten ślad"
           }
         }
       }
@@ -2111,6 +2931,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Σ dodatnich %1$@ · Σ ujemnych %2$@"
+          }
+        }
+      }
+    },
+    "‖dW[:, j]‖ gradient": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‖dW[:, j]‖ gradient"
+          }
+        }
+      }
+    },
+    "‖dp‖": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‖dp‖"
+          }
+        }
+      }
+    },
+    "‖ΔW[:, j]‖ update": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‖ΔW[:, j]‖ aktualizacja"
           }
         }
       }
